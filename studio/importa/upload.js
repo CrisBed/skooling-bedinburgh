@@ -11,12 +11,16 @@ async function digest(value) {
   return hex(await globalThis.crypto.subtle.digest('SHA-256', bytes));
 }
 
-export async function createUploadId(file, owner) {
+export async function createUploadManifest(file, owner, chunkSize = DEFAULT_CHUNK_SIZE) {
   if (!(file instanceof Blob) || !file.size) throw new Error('Scegli un backup Skooling non vuoto.');
-  const sample = 64 * 1024;
-  const first = await digest(file.slice(0, Math.min(sample, file.size)));
-  const last = await digest(file.slice(Math.max(0, file.size - sample), file.size));
-  return digest([owner, file.name || 'backup.skooling', file.size, file.lastModified || 0, first, last].join('\0'));
+  const hashes = [];
+  for (let start = 0; start < file.size; start += chunkSize) hashes.push(await digest(file.slice(start, Math.min(start + chunkSize, file.size))));
+  const id = await digest([owner, file.size, chunkSize, ...hashes].join('\0'));
+  return { id, hashes };
+}
+
+export async function createUploadId(file, owner, chunkSize = DEFAULT_CHUNK_SIZE) {
+  return (await createUploadManifest(file, owner, chunkSize)).id;
 }
 
 function assertState(state) {
@@ -36,21 +40,24 @@ export async function uploadBackup({
 } = {}) {
   if (!(file instanceof Blob) || !file.size) throw new Error('Scegli un backup Skooling non vuoto.');
   if (!Number.isSafeInteger(chunkSize) || chunkSize <= 0) throw new Error('Dimensione dei blocchi non valida.');
-  const id = await createUploadId(file, owner || 'owner');
+  const manifest = await createUploadManifest(file, owner || 'owner', chunkSize);
+  const id = manifest.id;
   const chunkCount = Math.ceil(file.size / chunkSize);
-  let state = assertState(await api.importState(id));
+  let state = await api.importState(id);
+  if (state?.stato === 'errore' && !(state.blocchiRicevuti || []).length) state = null;
+  else state = assertState(state);
   if (state?.stato === 'completata') {
     onProgress({ fase: 'completata', valore: 1, stato: state });
     return state;
   }
-  const received = new Set(state?.blocchiRicevuti || []);
+  const received = new Set((state?.blocchiRicevuti || []).filter(index => state.hashBlocchi?.[index] === manifest.hashes[index]));
   onProgress({ fase: 'caricamento', valore: Number(state?.bytesRicevuti || 0) / file.size, stato: state });
 
   for (let index = 0; index < chunkCount; index += 1) {
     if (received.has(index)) continue;
     const start = index * chunkSize;
     const blob = file.slice(start, Math.min(start + chunkSize, file.size));
-    const hash = await digest(blob);
+    const hash = manifest.hashes[index];
     state = assertState(await api.importChunk({
       id,
       fileSize: file.size,

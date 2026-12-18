@@ -12,6 +12,11 @@ function fileOf(text, properties = {}) {
   return blob;
 }
 
+async function sha256(text) {
+  const bytes = new TextEncoder().encode(text);
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 test('l’identificatore è stabile per lo stesso file e separato per owner', async () => {
   const file = fileOf('contenuto');
   const first = await createUploadId(file, 'alice');
@@ -20,14 +25,22 @@ test('l’identificatore è stabile per lo stesso file e separato per owner', as
   assert.match(first, /^[a-f0-9]{64}$/);
 });
 
+test('l’identificatore distingue due backup con estremi uguali e centro diverso', async () => {
+  const edge = 'a'.repeat(64 * 1024);
+  const first = fileOf(`${edge}centro-a${edge}`);
+  const second = fileOf(`${edge}centro-b${edge}`);
+  assert.notEqual(await createUploadId(first, 'alice'), await createUploadId(second, 'alice'));
+});
+
 test('la ripresa salta i blocchi già ricevuti e invia soltanto quelli mancanti', async () => {
   const file = fileOf('abcdefghij');
+  const firstHash = await sha256('abcd');
   const sent = [];
   let polls = 0;
   const api = {
     async importState() {
       polls += 1;
-      if (polls === 1) return { stato: 'caricamento', blocchiRicevuti: [0], bytesRicevuti: 4 };
+      if (polls === 1) return { stato: 'caricamento', blocchiRicevuti: [0], hashBlocchi: { 0: firstHash }, bytesRicevuti: 4 };
       return {
         stato: 'completata', blocchiRicevuti: [0, 1, 2], bytesRicevuti: 10,
         avanzamentoImportazione: 1, conteggiAttesi: { libri: 1 }, conteggiImportati: { libri: 1 }, corrisponde: true,
