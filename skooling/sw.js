@@ -1,6 +1,7 @@
-const CACHE = 'skooling-b1-shell-2026-12-18b3';
+const CACHE = 'skooling-b2-shell-2026-12-18b4';
 const SHELL = [
-  '/', '/armonia.css', '/armonia.js', '/studio/', '/accesso.js', '/scintille.js', '/skooling/sezioni.css',
+  '/', '/armonia.css', '/armonia.js', '/studio/', '/studio/importa/', '/studio/importa/app.js', '/studio/importa/upload.js',
+  '/accesso.js', '/skooling-config.js', '/scintille.js', '/skooling/sezioni.css',
   '/skooling/model.js', '/skooling/id.js', '/skooling/store.js', '/skooling/api.js', '/skooling/sync.js',
   '/skooling/disegno.js', '/skooling/musica.js', '/libri/', '/libri/app.js', '/quaderni/', '/quaderni/app.js',
   '/vendor/pdf.mjs', '/vendor/pdf.worker.mjs', '/vendor/openjpeg.wasm', '/vendor/jbig2.wasm', '/vendor/qcms_bg.wasm',
@@ -15,7 +16,7 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('skooling-b1-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('skooling-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', event => {

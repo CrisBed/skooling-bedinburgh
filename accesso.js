@@ -1,7 +1,7 @@
 /* Scuola di Bedinburgh: si entra con le stesse password delle Carte (solo Cristian e Gabriel).
    Usa lo stesso server e lo stesso token "carte-token": chi è già entrato nelle Carte entra subito. */
 (function () {
-  var API = "https://api-production-d018e720.up.railway.app";
+  var CARTE_API = "https://api-production-d018e720.up.railway.app";
   var KEY = "carte-token";
   var ENTRY = document.currentScript && document.currentScript.dataset.entry;
   var avviata = false;
@@ -20,6 +20,10 @@
 
   function tok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function provaLocale() { return ["localhost", "127.0.0.1"].indexOf(location.hostname) >= 0 && new URLSearchParams(location.search).get("prova-locale") === "1"; }
+  function skoolingApi() {
+    if (["localhost", "127.0.0.1"].indexOf(location.hostname) >= 0) return "http://127.0.0.1:8787";
+    return String(window.SKOOLING_API || CARTE_API).replace(/\/$/, "");
+  }
   function apri(profilo) {
     var proprietario = profilo && profilo.u;
     try {
@@ -38,7 +42,8 @@
   }
   function me(t) {
     var endpoint = ENTRY ? "/api/skooling/me" : "/api/me";
-    return fetch(API + endpoint, { headers: { Authorization: "Bearer " + t } })
+    var base = ENTRY ? skoolingApi() : CARTE_API;
+    return fetch(base + endpoint, { headers: { Authorization: "Bearer " + t } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return j && (j.admin || j.owner || j.u) ? j : null; })
       .catch(function () { return "offline"; });
@@ -60,7 +65,7 @@
       e.preventDefault();
       var err = document.getElementById("pe");
       err.textContent = "Controllo...";
-      fetch(API + "/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+      fetch(CARTE_API + "/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: document.getElementById("pm").value, codice: document.getElementById("pp").value }) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
@@ -100,7 +105,7 @@
    Il tasto riscarica pagina, script e stili senza la copia vecchia del telefono.
    Quando si pubblica una modifica alla Scuola, cambiare VER qui e in /scuola/versione.txt. */
 (function () {
-  var VER = "2026-12-18b3";
+  var VER = "2026-12-18b4";
   function rinfresca() {
     var urls = [location.pathname];
     document.querySelectorAll("script[src],link[rel=stylesheet]").forEach(function (el) {

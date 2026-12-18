@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FFD700">
+  <meta name="robots" content="noindex">
+  <title>Importa il tuo backup | Skooling</title>
+  <link rel="stylesheet" href="/armonia.css">
+  <script src="/skooling-config.js"></script>
+  <script src="/accesso.js" data-entry="/studio/importa/app.js" defer></script>
+  <script src="/armonia.js"></script>
+  <style>
+    *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--giallo);color:#222;font-size:18px;line-height:1.55;overflow-x:clip}
+    .importa-box{max-width:760px;margin:18px auto 48px;padding:22px;background:var(--bianco);border:var(--bordo);box-shadow:8px 8px 0 var(--a-studio);border-radius:18px}
+    .importa-box form{display:grid;gap:14px}.importa-box label{font-weight:700}.importa-box input[type=file]{width:100%;padding:12px;background:#fff;border:3px solid #222;border-radius:12px}
+    .importa-box button{justify-self:start;background:var(--a-studio);border:3px solid #222;border-radius:12px;box-shadow:3px 3px 0 #222;padding:8px 18px;font:24px Bangers,Impact,sans-serif;cursor:pointer}
+    .importa-box button:disabled{opacity:.55;cursor:wait}.importa-box progress{width:100%;height:28px;accent-color:var(--a-studio)}
+    .nota-sicurezza{background:#fff4b8;border:3px solid #222;border-radius:12px;padding:10px 14px}.esito{margin-top:22px;border:3px solid #222;border-radius:14px;padding:14px}.esito.ok{background:#dcffe8}.esito.errore{background:#ffe0e8}
+    .esito h2{font:36px/1 Bangers,Impact,sans-serif;margin:0 0 6px}.tabella-wrap{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:2px solid #222;padding:7px 9px;text-align:right}th:first-child{text-align:left}
+  </style>
+</head>
+<body style="--c:var(--a-studio)">
+  <section class="ar-testata"><h1>Importa il tuo backup</h1><p>Scegli il file .skooling. Il caricamento riprende dal blocco mancante se la rete si interrompe.</p></section>
+  <main class="importa-box">
+    <p class="nota-sicurezza"><strong>Il backup resta tuo.</strong> Il server lo importa soltanto nell’account con cui sei entrato. Non chiudere questa pagina durante l’importazione finale.</p>
+    <form id="import-form">
+      <label for="backup-file">File .skooling</label>
+      <input id="backup-file" type="file" accept=".skooling,application/octet-stream" required>
+      <button id="import-button" type="submit">Carica e importa</button>
+      <progress id="import-progress" max="100" value="0" hidden>0%</progress>
+      <p id="import-message" aria-live="polite">Nessun file scelto.</p>
+    </form>
+    <section id="import-result" hidden aria-live="polite"></section>
+  </main>
+  <footer class="ar-piede"><a href="/studio/">Torna a Studio</a></footer>
+</body>
+</html>
