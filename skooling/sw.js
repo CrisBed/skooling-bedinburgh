@@ -1,6 +1,6 @@
-const CACHE = 'skooling-b1-shell-2026-12-18b1';
+const CACHE = 'skooling-b1-shell-2026-12-18b2';
 const SHELL = [
-  '/', '/accesso.js', '/scintille.js', '/skooling/sezioni.css',
+  '/', '/armonia.css', '/armonia.js', '/studio/', '/accesso.js', '/scintille.js', '/skooling/sezioni.css',
   '/skooling/model.js', '/skooling/id.js', '/skooling/store.js', '/skooling/api.js', '/skooling/sync.js',
   '/skooling/disegno.js', '/skooling/musica.js', '/libri/', '/libri/app.js', '/quaderni/', '/quaderni/app.js',
   '/vendor/pdf.mjs', '/vendor/pdf.worker.mjs', '/vendor/openjpeg.wasm', '/vendor/jbig2.wasm', '/vendor/qcms_bg.wasm',

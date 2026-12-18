@@ -81,6 +81,7 @@ function paperType(type) {
 
 function openNotebook(selected) {
   notebook = selected;
+  try { localStorage.setItem('skooling-ultimo-quaderno', JSON.stringify({ id: notebook.id, titolo: notebook.titolo || '' })); } catch {}
   notebookPages = pages.filter(page => page.idQuaderno === notebook.id).sort((a, b) => Number(a.numero) - Number(b.numero));
   pageIndex = Math.max(0, notebookPages.length - 1);
   notebooksView.hidden = true;
@@ -166,6 +167,8 @@ setStatus(notebooks.length ? 'Controllo aggiornamenti…' : 'Cerco i quaderni…
 const initialSync = await Sync.run().catch(() => null);
 await loadData();
 showNotebooks();
+const apri = new URLSearchParams(location.search).get('apri');
+if (apri) { const scelto = notebooks.find(item => item.id === apri); if (scelto) openNotebook(scelto); }
 if (initialSync && !initialSync.offline) setStatus(`${notebooks.length} quaderni, sincronizzato`);
 else setStatus(`Offline, ${await Store.pendingCount()} modifiche in coda`);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/skooling/sw.js', { scope: '/' }).catch(() => {});

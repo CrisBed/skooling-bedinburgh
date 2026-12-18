@@ -1,0 +1,32 @@
+/* Armonia di Skooling (regola di Cristian del 18/12/2026, vedi ARMONIA.md): un solo menu, quattro aree, un solo stile. */
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap");
+:root{--giallo:#FFD700;--rosa:#FF69B4;--azzurro:#00D4FF;--verde:#2ECC71;--oro:#FFB800;--scuro:#1a1a2e;--bianco:#FFFDF7;--bordo:4px solid #222;--ombra:6px 6px 0 #222;
+  --a-studio:#00D4FF;--a-missioni:#FF69B4;--a-allenamento:#2ECC71;--a-tesoro:#FFB800}
+body{font-family:"Comic Neue",system-ui,sans-serif!important}
+/* le vecchie barre di ogni pagina lasciano il posto a quella unica */
+body>.top,body>header.top,body>.bb-top{display:none!important}
+.ar-bar{position:sticky;top:0;z-index:50;background:var(--scuro);color:var(--bianco);border-bottom:4px solid #222;padding:10px max(14px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ar-bar .ar-marchio{font:30px/1 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--giallo);text-decoration:none}
+.ar-bar nav{display:flex;gap:8px;flex-wrap:wrap}
+.ar-bar nav a{display:inline-flex;align-items:center;gap:6px;font:700 17px "Comic Neue",sans-serif;color:var(--bianco);text-decoration:none;padding:6px 12px;border:3px solid transparent;border-radius:12px}
+.ar-bar nav a .ar-pallino{width:12px;height:12px;border-radius:50%;border:2px solid #222;background:var(--c)}
+.ar-bar nav a[aria-current="page"]{background:var(--c);color:#222;border-color:var(--bianco)}
+.ar-bar nav a[aria-current="page"] .ar-pallino{display:none}
+/* briciola: da ogni pagina si torna all'area, sempre nello stesso punto */
+.ar-briciola{max-width:1100px;margin:14px auto 0;padding:0 18px;font-weight:700}
+.ar-briciola a{display:inline-block;background:var(--bianco);border:3px solid #222;box-shadow:3px 3px 0 var(--c,#222);border-radius:999px;padding:4px 14px;text-decoration:none;color:#222}
+/* schede uguali in tutto il sito */
+.ar-griglia{max-width:1100px;margin:0 auto;padding:16px 18px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.ar-scheda{background:var(--bianco);border:var(--bordo);box-shadow:8px 8px 0 var(--c,#222);border-radius:18px;padding:20px 22px;text-decoration:none;color:#222;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.ar-scheda:hover,.ar-scheda:focus-visible{transform:translate(-3px,-3px);outline:none}
+.ar-scheda .ar-tag{align-self:flex-start;background:var(--scuro);color:var(--giallo);font-weight:700;border-radius:999px;padding:2px 12px;font-size:15px}
+.ar-scheda h2,.ar-scheda h3{font:38px/1.05 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:0}
+.ar-scheda p{margin:0}
+.ar-scheda .ar-vai{margin-top:auto;align-self:flex-start;background:var(--c,var(--rosa));border:3px solid #222;border-radius:12px;padding:6px 16px;font:22px Bangers,sans-serif;box-shadow:3px 3px 0 #222}
+.ar-testata{max-width:1100px;margin:0 auto;padding:30px 18px 4px}
+.ar-testata h1{font:clamp(54px,10vw,92px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:0;color:var(--scuro);text-shadow:5px 5px 0 var(--c,var(--rosa))}
+.ar-testata p{font-size:20px;margin:6px 0 0;max-width:40em}
+.ar-sotto{max-width:1100px;margin:0 auto;padding:10px 18px 0;font:40px/1.05 Bangers,Impact,sans-serif;letter-spacing:.02em;color:var(--scuro)}
+.ar-piede{background:var(--scuro);color:var(--bianco);text-align:center;padding:20px 18px;font-size:16px}
+.ar-piede a{color:var(--giallo)}
+@media(max-width:560px){.ar-bar nav a{font-size:15px;padding:5px 8px}.ar-bar .ar-marchio{font-size:26px}}

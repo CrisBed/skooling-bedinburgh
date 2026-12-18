@@ -100,7 +100,7 @@
    Il tasto riscarica pagina, script e stili senza la copia vecchia del telefono.
    Quando si pubblica una modifica alla Scuola, cambiare VER qui e in /scuola/versione.txt. */
 (function () {
-  var VER = "2026-12-18b1";
+  var VER = "2026-12-18b2";
   function rinfresca() {
     var urls = [location.pathname];
     document.querySelectorAll("script[src],link[rel=stylesheet]").forEach(function (el) {

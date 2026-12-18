@@ -1,8 +1,8 @@
 @font-face{font-family:SkoolingMusica;src:url('/vendor/SkoolingMusica.woff2') format('woff2');font-display:block}
-:root{color-scheme:light;--giallo:#FFD700;--rosa:#FF2E88;--azzurro:#00D4FF;--verde:#1F9D55;--notte:#1A1A2E;--carta:#FFFDF7;--inchiostro:#222;--bordo:4px solid var(--inchiostro);--ombra:7px 7px 0 var(--inchiostro)}
+:root{color-scheme:light;--giallo:#FFD700;--rosa:#FF69B4;--azzurro:#00D4FF;--verde:#2ECC71;--notte:#1A1A2E;--carta:#FFFDF7;--inchiostro:#222;--bordo:4px solid var(--inchiostro);--ombra:7px 7px 0 var(--inchiostro)}
 *{box-sizing:border-box;min-width:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-body{margin:0;background:var(--giallo);color:var(--inchiostro);font:18px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--giallo);color:var(--inchiostro);font:18px/1.45 "Comic Neue",system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3,.fumetto{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em;line-height:1.04}
 button,a,input{font:inherit}
 button,a{touch-action:manipulation}
@@ -61,3 +61,7 @@ button,a{touch-action:manipulation}
 .nota-offline{font-size:15px;margin-top:8px;text-align:center;font-weight:700}
 @media(max-width:760px){.testata{grid-template-columns:1fr}.stato{justify-self:start}.foglio-wrap{grid-template-columns:1fr}.astuccio{position:static;grid-template-columns:repeat(4,1fr)}.astuccio h2,.colori{grid-column:1/-1}.scaffale{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 13px}.barra-libro{grid-template-columns:1fr auto}.barra-libro h1{grid-column:1/-1;grid-row:1}.foglio.pdf{min-height:45vh}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* armonia quaderni */
+#subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+#subjects .gruppo-materia{margin:0}

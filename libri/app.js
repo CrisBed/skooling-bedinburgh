@@ -72,6 +72,7 @@ async function showShelf() {
 
 async function openBook(selected) {
   book = selected;
+  try { localStorage.setItem('skooling-ultimo-libro', JSON.stringify({ id: book.id, titolo: book.titolo || '' })); } catch {}
   pageNumber = Math.max(1, Number((await Store.get('letture', book.id))?.pagina || book.ultimaPagina || 1));
   library.hidden = true;
   reader.hidden = false;
@@ -185,6 +186,8 @@ await showShelf();
 setStatus(books.length ? 'Controllo aggiornamenti…' : 'Cerco i libri…');
 const initialSync = await Sync.run().catch(() => null);
 await showShelf();
+const apri = new URLSearchParams(location.search).get('apri');
+if (apri) { const scelto = books.find(item => item.id === apri); if (scelto) openBook(scelto); }
 if (initialSync && !initialSync.offline) setStatus(`${books.length} libri, sincronizzato`);
 else setStatus(`Offline, ${await Store.pendingCount()} modifiche in coda`);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/skooling/sw.js', { scope: '/' }).catch(() => {});
