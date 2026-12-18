@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --test && node --check skooling/store.js && node --check skooling/api.js && node --check skooling/sync.js && node --check libri/app.js && node --check quaderni/app.js"
+    "check": "node --test && node --check accesso.js && node --check skooling/model.js && node --check skooling/store.js && node --check skooling/api.js && node --check skooling/sync.js && node --check skooling/sw.js && node --check skooling/disegno.js && node --check skooling/musica.js && node --check libri/app.js && node --check quaderni/app.js"
   }
 }

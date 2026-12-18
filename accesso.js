@@ -3,6 +3,8 @@
 (function () {
   var API = "https://api-production-d018e720.up.railway.app";
   var KEY = "carte-token";
+  var ENTRY = document.currentScript && document.currentScript.dataset.entry;
+  var avviata = false;
   var root = document.documentElement;
   root.classList.add("chiuso");
   var st = document.createElement("style");
@@ -17,14 +19,31 @@
   document.head.appendChild(st);
 
   function tok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function apri() { root.classList.remove("chiuso"); var p = document.getElementById("porta"); if (p) { p.remove(); if (window.Scintille) window.Scintille.sincronizza(); } }
-  function me(t) {
-    return fetch(API + "/api/me", { headers: { Authorization: "Bearer " + t } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return !!(j && (j.admin || j.owner)); })
-      .catch(function () { return false; });
+  function provaLocale() { return ["localhost", "127.0.0.1"].indexOf(location.hostname) >= 0 && new URLSearchParams(location.search).get("prova-locale") === "1"; }
+  function apri(profilo) {
+    var proprietario = profilo && profilo.u;
+    try {
+      if (proprietario) localStorage.setItem("skooling-owner", proprietario);
+      proprietario = proprietario || localStorage.getItem("skooling-owner");
+    } catch (e) {}
+    if (ENTRY && !proprietario) { porta("Serve una verifica online per associare questo dispositivo."); return; }
+    root.classList.remove("chiuso");
+    var p = document.getElementById("porta");
+    if (p) p.remove();
+    if (window.Scintille) window.Scintille.sincronizza();
+    if (ENTRY && !avviata) {
+      avviata = true;
+      import(ENTRY).catch(function () { avviata = false; porta("Skooling non riesce ad avviarsi. Ricarica la pagina."); });
+    }
   }
-  function porta() {
+  function me(t) {
+    var endpoint = ENTRY ? "/api/skooling/me" : "/api/me";
+    return fetch(API + endpoint, { headers: { Authorization: "Bearer " + t } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && (j.admin || j.owner || j.u) ? j : null; })
+      .catch(function () { return "offline"; });
+  }
+  function porta(messaggio) {
     if (document.getElementById("porta")) return;
     var d = document.createElement("div");
     d.id = "porta";
@@ -36,6 +55,7 @@
       '<button>Entra</button><p class="err" id="pe" aria-live="polite"></p>' +
       '<small><a href="https://bedinburgh.net/">Torna a Bedinburgh</a></small></form>';
     document.body.appendChild(d);
+    if (messaggio) document.getElementById("pe").textContent = messaggio;
     d.querySelector("form").addEventListener("submit", function (e) {
       e.preventDefault();
       var err = document.getElementById("pe");
@@ -45,28 +65,42 @@
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           if (!x.ok || !x.j.token) { err.textContent = (x.j && x.j.errore) || "Mail o password sbagliata."; return; }
-          return me(x.j.token).then(function (ok) {
-            if (!ok) { err.textContent = "Questa parte è solo per Gabriel e papà."; return; }
+          return me(x.j.token).then(function (profilo) {
+            if (!profilo || profilo === "offline") { err.textContent = "Questa parte è solo per Gabriel e papà."; return; }
             try { localStorage.setItem(KEY, x.j.token); } catch (e2) {}
-            apri();
+            apri(profilo);
           });
         })
         .catch(function () { err.textContent = "Connessione assente: riprova."; });
     });
   }
   function avvia() {
+    if (provaLocale()) {
+      try { localStorage.setItem(KEY, "skooling-prova-locale"); } catch (e) {}
+      apri({ u: "gabriel" });
+      return;
+    }
     var t = tok();
     if (!t) { porta(); return; }
-    me(t).then(function (ok) { if (ok) apri(); else porta(); });
+    me(t).then(function (profilo) {
+      if (profilo === "offline") apri(null);
+      else if (profilo) apri(profilo);
+      else porta();
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia); else avvia();
+  document.addEventListener("skooling:auth-expired", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    root.classList.add("chiuso");
+    porta("Accesso scaduto. Entra di nuovo: le modifiche locali restano salvate.");
+  });
 })();
 
 /* Tasto Aggiorna (come nelle Carte) e aggiornamento automatico della Scuola.
    Il tasto riscarica pagina, script e stili senza la copia vecchia del telefono.
    Quando si pubblica una modifica alla Scuola, cambiare VER qui e in /scuola/versione.txt. */
 (function () {
-  var VER = "2026-12-17b";
+  var VER = "2026-12-18b1";
   function rinfresca() {
     var urls = [location.pathname];
     document.querySelectorAll("script[src],link[rel=stylesheet]").forEach(function (el) {

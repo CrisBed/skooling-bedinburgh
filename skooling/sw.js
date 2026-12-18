@@ -1,4 +1,4 @@
-const CACHE = 'skooling-b1-shell-v1';
+const CACHE = 'skooling-b1-shell-2026-12-18b1';
 const SHELL = [
   '/', '/accesso.js', '/scintille.js', '/skooling/sezioni.css',
   '/skooling/model.js', '/skooling/id.js', '/skooling/store.js', '/skooling/api.js', '/skooling/sync.js',
@@ -21,8 +21,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    if (response.ok && url.origin === location.origin && SHELL.includes(url.pathname)) caches.open(CACHE).then(cache => cache.put(event.request, response.clone()));
+  const cached = () => caches.match(event.request, { ignoreSearch: true });
+  if (url.origin !== location.origin || !SHELL.includes(url.pathname)) {
+    event.respondWith(fetch(event.request).catch(cached));
+    return;
+  }
+  event.respondWith(fetch(event.request).then(response => {
+    if (response.ok) caches.open(CACHE).then(cache => cache.put(url.pathname, response.clone()));
     return response;
-  })));
+  }).catch(cached));
 });

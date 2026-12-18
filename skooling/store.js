@@ -1,4 +1,4 @@
-import { itemKey, shouldApplyRemote } from './model.js';
+import { itemKey, ownerDatabaseName, sameQueuedVersion, shouldApplyRemote } from './model.js';
 
 const VERSION = 1;
 let databasePromise;
@@ -25,11 +25,11 @@ function database() {
 
 export const Store = {
   async init(owner) {
-    if (!/^[a-z0-9-]{1,30}$/.test(owner || '')) throw new Error('Profilo Skooling non valido.');
+    const name = ownerDatabaseName(owner);
     if (ownerName && ownerName !== owner) throw new Error('Questo pannello appartiene a un altro profilo. Ricarica la pagina.');
     ownerName = owner;
     if (!databasePromise) databasePromise = new Promise((resolve, reject) => {
-      const request = indexedDB.open(`bedinburgh-skooling-${owner}`, VERSION);
+      const request = indexedDB.open(name, VERSION);
       request.onupgradeneeded = () => {
         const db = request.result;
         if (!db.objectStoreNames.contains('items')) {
@@ -97,7 +97,7 @@ export const Store = {
     sent.forEach((local, index) => {
       const request = queue.get(local.key);
       request.onsuccess = () => {
-        if (request.result?.aggiornato !== local.aggiornato) return;
+        if (!sameQueuedVersion(request.result, local)) return;
         const remote = { ...serverItems[index], key: itemKey(serverItems[index].store, serverItems[index].id) };
         if (remote.cancellato) items.delete(remote.key);
         else items.put(remote);

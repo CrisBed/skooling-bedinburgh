@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FFD700">
+  <title>Quaderni | Scuola di Bedinburgh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bangers&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skooling/sezioni.css">
+  <script src="/scintille.js" defer></script>
+  <script src="/accesso.js" data-entry="/quaderni/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/">Scuola di Bedinburgh</a>
+    <nav aria-label="Sezioni della Scuola"><a href="/">Missioni</a><a href="/libri/">Libri</a><a href="/quaderni/" aria-current="page">Quaderni</a></nav>
+  </header>
+  <main class="contenitore">
+    <section id="notebooks">
+      <header class="testata"><div><h1>Quaderni</h1><p>Ogni materia ha il suo posto. Apri un quaderno e continua da lì.</p></div><div class="stato" id="sync-status" aria-live="polite">Preparo i quaderni…</div></header>
+      <p class="messaggio" id="empty" hidden>Nessun quaderno è ancora arrivato su questo dispositivo. Collegati una volta alla rete per scaricarli.</p>
+      <div class="materie" id="subjects" aria-live="polite"></div>
+    </section>
+    <section class="workspace" id="editor" hidden>
+      <header class="barra-libro"><button class="bottone azzurro" id="close-notebook">Quaderni</button><h1 id="notebook-title">Quaderno</h1><span class="stato" id="notebook-subject"></span></header>
+      <div class="foglio-wrap">
+        <div class="foglio quaderno" id="paper"><canvas class="disegno" id="page-canvas" aria-label="Pagina del quaderno"></canvas></div>
+        <aside class="astuccio" aria-label="Astuccio">
+          <h2>Astuccio</h2>
+          <button class="strumento" data-tool="penna" aria-pressed="true">Penna</button>
+          <button class="strumento" data-tool="evidenziatore" aria-pressed="false">Evidenzia</button>
+          <button class="strumento" data-tool="gomma" aria-pressed="false">Gomma</button>
+          <button class="strumento" id="undo">Annulla</button>
+          <div class="colori" aria-label="Colori"><button class="colore" style="--colore:#1f2937" data-color="#1f2937" aria-pressed="false"><span class="sr-only">Nero</span></button><button class="colore" style="--colore:#2457d6" data-color="#2457d6" aria-pressed="true"><span class="sr-only">Blu</span></button><button class="colore" style="--colore:#db3a34" data-color="#db3a34" aria-pressed="false"><span class="sr-only">Rosso</span></button></div>
+        </aside>
+      </div>
+      <div class="pagine"><button class="bottone" id="previous">Pagina prima</button><strong id="page-label">Pagina 1</strong><button class="bottone primario" id="next">Pagina dopo</button><button class="bottone verde" id="add-page">Aggiungi pagina</button></div>
+      <p class="nota-offline">La penna scrive. Un dito sposta il foglio. Le modifiche senza rete restano in coda.</p>
+    </section>
+  </main>
+</body>
+</html>
