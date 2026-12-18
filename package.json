@@ -1,0 +1,10 @@
+{
+  "name": "skooling-bedinburgh",
+  "version": "4.0.0-phase-b1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node --check skooling/store.js && node --check skooling/api.js && node --check skooling/sync.js && node --check libri/app.js && node --check quaderni/app.js"
+  }
+}
