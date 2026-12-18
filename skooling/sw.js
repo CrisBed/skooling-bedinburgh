@@ -1,9 +1,12 @@
-const CACHE = 'skooling-b2-shell-2026-12-18b4';
+const CACHE = 'skooling-c-shell-2026-12-18c1';
 const SHELL = [
   '/', '/armonia.css', '/armonia.js', '/studio/', '/studio/importa/', '/studio/importa/app.js', '/studio/importa/upload.js',
   '/accesso.js', '/skooling-config.js', '/scintille.js', '/skooling/sezioni.css',
   '/skooling/model.js', '/skooling/id.js', '/skooling/store.js', '/skooling/api.js', '/skooling/sync.js',
-  '/skooling/disegno.js', '/skooling/musica.js', '/libri/', '/libri/app.js', '/quaderni/', '/quaderni/app.js',
+  '/skooling/disegno.js', '/skooling/musica.js', '/skooling/studio-model.js', '/skooling/diario-model.js', '/skooling/studio-page.js',
+  '/libri/', '/libri/app.js', '/quaderni/', '/quaderni/app.js',
+  '/compiti/', '/compiti/app.js', '/orario/', '/orario/app.js', '/ricordare/', '/ricordare/app.js',
+  '/diario/', '/diario/app.js', '/diario/contenuti.js', '/home.js',
   '/vendor/pdf.mjs', '/vendor/pdf.worker.mjs', '/vendor/openjpeg.wasm', '/vendor/jbig2.wasm', '/vendor/qcms_bg.wasm',
 ];
 

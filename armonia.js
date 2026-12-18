@@ -7,7 +7,7 @@
     { id: "allenamento", nome: "Allenamento", href: "/allenamento/", c: "var(--a-allenamento)" },
     { id: "tesoro", nome: "Tesoro", href: "/tesoro/", c: "var(--a-tesoro)" }
   ];
-  var MAPPA = { libri: "studio", quaderni: "studio", studio: "studio",
+  var MAPPA = { libri: "studio", quaderni: "studio", compiti: "studio", orario: "studio", ricordare: "studio", diario: "studio", studio: "studio",
     allenatore: "allenamento", allenamento: "allenamento",
     scintille: "tesoro", tesoro: "tesoro" };
   var primo = location.pathname.split("/").filter(Boolean)[0] || "";

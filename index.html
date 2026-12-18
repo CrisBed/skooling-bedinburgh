@@ -10,7 +10,8 @@ if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skooling, la Scuola di Bedinburgh</title>
 <meta name="robots" content="noindex">
-<script src="/accesso.js"></script>
+<script src="/skooling-config.js"></script>
+<script src="/accesso.js" data-entry="/home.js"></script>
 <script src="/scintille.js"></script>
 <script src="/armonia.js"></script>
 <link rel="stylesheet" href="/armonia.css">
@@ -18,7 +19,7 @@ if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location
 <meta name="claude:search" content="Sezione scuola del sito Bedinburgh: una pagina a fumetto che raccoglie gli allenamenti di studio di seconda media, la lezione interattiva sulle aree e l'allenatore di tabelline, quadrati e cubi. Si sceglie una scheda e si parte.">
 <meta name="description" content="La scuola di Bedinburgh: lezioni interattive e allenatori per la seconda media. Aree di rettangolo, quadrato e parallelogramma, tabelline, quadrati e cubi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--giallo:#FFD700;--rosa:#FF69B4;--azzurro:#00D4FF;--verde:#2ECC71;--scuro:#1a1a2e;--bianco:#FFFDF7;--bordo:4px solid #222;--ombra:6px 6px 0 #222}
 *{box-sizing:border-box;min-width:0}
@@ -29,8 +30,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<!-- Home di Skooling: solo le cose di oggi e le quattro aree. Regola di armonia: ARMONIA.md.
-     Il blocco "Oggi a scuola" qui sotto si aggiorna ogni giorno come prima. -->
+<!-- Home di Skooling: solo ciò che serve oggi e le quattro aree. Regola di armonia: ARMONIA.md. -->
 <style>
 .hero{max-width:1100px;margin:0 auto;padding:28px 18px 14px}
 .hero h1{font:clamp(48px,9vw,84px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:0;color:var(--scuro);text-shadow:4px 4px 0 var(--rosa)}
@@ -51,19 +51,12 @@ a{color:inherit}
 @media(max-width:760px){.oggi{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="oggi" aria-label="Oggi a scuola">
-<div class="box">
-<h2>Oggi a scuola, giovedì 17/12</h2>
-<p>Hai fatto la verifica di musica su jazz e rock e poi pop, reggae e rap; in tecnologia latte, formaggi e vino; in geografia le presentazioni sulla Francia; in storia l'unità 2; nel Book talk la fanzine. Il prof Sabato ti ha detto: nel one-page meno testo, più parole tue.</p>
-<h2>Cosa fare, passo passo</h2>
-<ol>
-<li><span class="quando">Per venerdì 18/12:</span> test sui verbi irregolari segnati a pag. 201 (Missione verbi). Matematica: cartellina di disegno ed esercizi, controlla sul diario le pagine.</li>
-<li><span class="quando">Per lunedì 21/12:</span> verifica su Dante (Missione Dante). Porta il libro di storia e leggi le pagine 110 e 111: non è un'interrogazione, ma devi saper dire cosa ricordi.</li>
-<li><span class="quando">Zaino di lunedì 21/12:</span> one-page mancanti del Book talk e il libro che stai leggendo (I draghi del crepuscolo d'autunno).</li>
-<li><span class="quando">Per martedì 22/12:</span> interrogazione sulle radici fino a 20 (Missione radici) e su una terzina di Dante. Controlla sul diario se c'è anche la poesia a memoria.</li>
-<li><span class="quando">Per mercoledì 23/12:</span> verifica di grammatica sugli schemi fatti in classe: lunedì il prof li ripassa con voi.</li>
-<li><span class="quando">Per il primo giovedì di gennaio:</span> tecnologia, pagine 225 e 228.</li>
-<li><span class="quando">Ripasso di oggi:</span> la Francia (Missione Francia).</li>
-</ol>
+<div class="box" id="home-today">
+<h2>Compiti di domani</h2>
+<div id="home-tomorrow"><p>Preparo i compiti…</p></div>
+<h2>Verifiche vicine</h2>
+<div id="home-exams"><p>Controllo le date…</p></div>
+<p><a class="quando" href="/ricordare/">Controlla anche zaino e cose da portare</a></p>
 </div>
 <div>
 <div id="scintille"></div>

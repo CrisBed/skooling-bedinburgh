@@ -17,16 +17,22 @@ if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location
 <style>body{margin:0;background:var(--giallo);color:#222;font-size:18px;line-height:1.55;overflow-x:clip}*{box-sizing:border-box;min-width:0}.ar-scheda-piccola{max-width:390px;padding:14px 18px;gap:4px}.ar-scheda-piccola h2{font-size:30px}.ar-scheda-piccola .ar-vai{font-size:18px;padding:4px 12px}</style>
 </head>
 <body style="--c:var(--a-studio)">
-<section class="ar-testata"><h1>Studio</h1><p>I tuoi libri e i tuoi quaderni, sempre aggiornati su ogni dispositivo. Presto qui anche compiti, orario e cose da ricordare.</p></section>
-<main class="ar-griglia">
+<section class="ar-testata"><h1>Studio</h1><p>Libri, quaderni e la settimana di scuola, aggiornati su ogni dispositivo.</p></section>
+<main>
+<div class="ar-griglia">
+<a class="ar-scheda" href="/compiti/"><span class="ar-tag">Per giorno di consegna</span><h2>Compiti</h2><p>Aggiungi, modifica e spunta i compiti. Funziona anche senza rete.</p><span class="ar-vai">Apri i compiti!</span></a>
+<a class="ar-scheda" href="/orario/"><span class="ar-tag">La tua settimana</span><h2>Orario</h2><p>Le materie di ogni ora, modificabili quando la scuola cambia programma.</p><span class="ar-vai">Apri l’orario!</span></a>
+<a class="ar-scheda" href="/ricordare/"><span class="ar-tag">Prima di uscire</span><h2>Da ricordare</h2><p>Verifiche vicine, cose da portare e lo zaino del prossimo giorno.</p><span class="ar-vai">Controlla!</span></a>
+<a class="ar-scheda" href="/diario/"><span class="ar-tag">Una sorpresa al giorno</span><h2>Diario</h2><p>Quiz, curiosità, parole e sfide che seguono Gabriel su ogni dispositivo.</p><span class="ar-vai">Apri il diario!</span></a>
 <a class="ar-scheda" href="/libri/"><span class="ar-tag">Scaffale personale</span><h2>Libri</h2><p>Apri i libri di scuola, riprendi dall'ultima pagina e scrivi sopra con Apple Pencil.</p><span class="ar-vai">Apri lo scaffale!</span></a>
 <a class="ar-scheda" href="/quaderni/"><span class="ar-tag">Fogli per materia</span><h2>Quaderni</h2><p>Sfoglia i quaderni, continua a scrivere e aggiungi una pagina quando serve.</p><span class="ar-vai">Apri i quaderni!</span></a>
 <a class="ar-scheda ar-scheda-piccola" href="/studio/importa/"><span class="ar-tag">Trasloco sicuro</span><h2>Importa il tuo backup</h2><p>Carica un file .skooling nel tuo account.</p><span class="ar-vai">Importa</span></a>
-</main>
+</div>
 <h2 class="ar-sotto">Per capire meglio</h2>
-<main class="ar-griglia">
+<div class="ar-griglia">
 <a class="ar-scheda" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer"><span class="ar-tag">Fonte da studiare</span><h2>NotebookLM</h2><p>Carica una fonte e fatti fare domande, schemi e riassunti.</p><span class="ar-vai">Apri!</span></a>
 <a class="ar-scheda" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span class="ar-tag">Spiegazione diversa</span><h2>Chiedi a Gemini</h2><p>Quando una cosa non è chiara, fattela spiegare in un altro modo.</p><span class="ar-vai">Apri!</span></a>
+</div>
 </main>
 <footer class="ar-piede"><a href="https://bedinburgh.net/">Bedinburgh</a>, la Capitale Mondiale delle Cavolate.</footer>
 </body>

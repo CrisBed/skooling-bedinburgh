@@ -44,3 +44,10 @@ test('la shell usa la rete quando è disponibile', async () => {
 test('la shell ripiega sulla cache quando manca la rete', async () => {
   assert.equal((await workerHarness(new Error('offline'))).body, 'vecchio');
 });
+
+test('la shell offline comprende tutte le sezioni della Fase C', async () => {
+  const source = await readFile(new URL('../skooling/sw.js', import.meta.url), 'utf8');
+  for (const path of ['/compiti/', '/orario/', '/ricordare/', '/diario/', '/home.js', '/skooling/studio-model.js', '/skooling/diario-model.js']) {
+    assert.match(source, new RegExp(`['"]${path.replaceAll('/', '\\/')}['"]`), path);
+  }
+});

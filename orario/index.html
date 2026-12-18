@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#FFD700">
+  <title>Orario | Skooling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/skooling/sezioni.css"><link rel="stylesheet" href="/armonia.css">
+  <script src="/skooling-config.js"></script><script src="/accesso.js" data-entry="/orario/app.js" defer></script><script src="/armonia.js"></script>
+</head>
+<body style="--c:var(--a-studio)">
+  <main class="contenitore sezione-studio">
+    <header class="testata"><div><h1>Orario</h1><p>La settimana di Gabriel, ora per ora. Tocca un’ora per cambiarla.</p></div><div class="stato" id="sync-status" aria-live="polite">Preparo la settimana…</div></header>
+    <p class="messaggio" id="schedule-empty" hidden>L’orario non è ancora arrivato. Importa il backup oppure compila le ore qui sotto.</p>
+    <div id="schedule" class="settimana" aria-live="polite"></div>
+  </main>
+</body>
+</html>
