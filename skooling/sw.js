@@ -1,4 +1,4 @@
-const CACHE = 'skooling-b1-shell-2026-12-18b2';
+const CACHE = 'skooling-b1-shell-2026-12-18b3';
 const SHELL = [
   '/', '/armonia.css', '/armonia.js', '/studio/', '/accesso.js', '/scintille.js', '/skooling/sezioni.css',
   '/skooling/model.js', '/skooling/id.js', '/skooling/store.js', '/skooling/api.js', '/skooling/sync.js',
@@ -22,11 +22,13 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
   const cached = () => caches.match(event.request, { ignoreSearch: true });
+  // rete prima e sempre ricontrollata col server: niente pagine vecchie dalla cache del browser
+  const fresca = () => event.request.mode === 'navigate' ? fetch(event.request.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(event.request, { cache: 'no-cache' });
   if (url.origin !== location.origin || !SHELL.includes(url.pathname)) {
-    event.respondWith(fetch(event.request).catch(cached));
+    event.respondWith(fresca().catch(cached));
     return;
   }
-  event.respondWith(fetch(event.request).then(response => {
+  event.respondWith(fresca().then(response => {
     if (response.ok) caches.open(CACHE).then(cache => cache.put(url.pathname, response.clone()));
     return response;
   }).catch(cached));
