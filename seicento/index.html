@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione Seicento</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione Seicento della Scuola di Bedinburgh: storia, pagine 110-111, il Seicento fra crisi e sviluppo: carestie, guerre, epidemie, economia-mondo, colonie e tratta degli schiavi, rivoluzione scientifica e barocco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5.5vw,40px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.ripasso li{margin:4px 0}
+
+.idee li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Storia · nuova del 21/12 · pagine 110 e 111</p>
+<h1>Missione <span>Seicento</span></h1>
+<p>Il prof vuole che arrivi in classe con qualche idea sulle pagine 110 e 111: il riassunto del capitolo "Il Seicento fra crisi e sviluppo". Qui c'è tutto quello che ti serve per dire la tua.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco" open><summary><b>Il capitolo in 4 idee</b></summary>
+<ol class="ripasso">
+<li><b>Carestie, guerre, epidemie.</b> Nel Seicento l'Europa vive un periodo di crisi, perché le tre disgrazie arrivano una dopo l'altra e si alimentano a vicenda. Ma la crisi spinge anche a cambiare e innovare.</li>
+<li><b>Nasce l'economia-mondo.</b> In tutto il mondo: l'Europa, al centro di tutto, domina le periferie del globo, cioè le colonie.</li>
+<li><b>Dalle colonie alla tratta degli schiavi.</b> In America del Nord i coloni europei, a partire dai padri pellegrini del 1620, occupano le terre e cacciano via le popolazioni native. Poi arrivano gli schiavi africani con il commercio triangolare.</li>
+<li><b>Scienza e arte.</b> In Europa nascono le Accademie delle Scienze, perché gli scienziati possano incontrarsi e scambiarsi informazioni. Galileo, Newton, il metodo sperimentale; nell'arte il barocco, che vuole stupire.</li>
+</ol></details>
+<details class="blocco"><summary><b>Le tue idee per il testo: carestie, epidemie e guerre si alimentano fra loro</b></summary>
+<ol class="idee">
+<li><b>Le carestie</b> sono periodi di fame, quando i raccolti vanno male per freddo, piogge o siccità.</li>
+<li><b>Le epidemie</b> si diffondono col contagio fra persone, la sporcizia e i topi, soprattutto nelle città affollate.</li>
+<li><b>Carestie ed epidemie:</b> chi mangia poco è debole e si ammala più facilmente.</li>
+<li><b>Le guerre:</b> gli eserciti distruggono i campi e rubano il cibo, e i soldati in marcia portano le malattie da un posto all'altro.</li>
+<li><b>La tua frase per fare bella figura:</b> è un circolo vizioso, ogni disgrazia fa crescere le altre. Però la crisi ha spinto anche a migliorare igiene, strade e agricoltura.</li>
+</ol></details>
+<section class="blocco">
+<h3>Interrogazione a raffica</h3>
+<p class="mut">26 domande. Quando sbagli ti spiego e la domanda torna dopo.</p>
+<div class="domanda" id="q"></div>
+<div class="opz" id="o"></div>
+<p class="esito" id="e" aria-live="polite"></p>
+<div class="barra"><div id="bar"></div></div>
+<p><button class="s" id="nuova">Ricomincia</button></p>
+</section>
+</div>
+<footer class="piede"><a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var D=[
+ ["Il Seicento in Europa è un secolo di...",["crisi","pace e abbondanza","grandi scoperte geografiche"],"Di crisi: carestie, guerre ed epidemie arrivano una dopo l'altra."],
+ ["Le tre calamità del Seicento sono...",["carestie, guerre ed epidemie","terremoti, alluvioni e incendi","tasse, scioperi e rivolte"],"Carestie, guerre ed epidemie, e si alimentano a vicenda."],
+ ["Chi mangia poco durante una carestia...",["si ammala più facilmente","diventa più forte","non prende mai la peste"],"Il corpo è debole, quindi le epidemie si diffondono meglio."],
+ ["Perché le guerre peggiorano carestie ed epidemie?",["Gli eserciti distruggono i campi e i soldati portano le malattie","Le guerre fanno crescere i raccolti","I soldati curano i malati"],"Campi distrutti e cibo rubato portano fame; gli eserciti in marcia portano i contagi."],
+ ["Nel Seicento gli eserciti diventano...",["molto più numerosi e costosi","più piccoli","tutti di cavalieri"],"Più numerosi, quindi servono molte più risorse e denaro."],
+ ["La democratizzazione della guerra vuol dire che...",["con i cannoni non serve più un lungo addestramento","tutti votano per fare la guerra","le guerre finiscono"],"Dietro un cannone tutti i combattenti valgono più o meno uguale."],
+ ["Il libro dice che la crisi è stata anche...",["uno stimolo per cambiare e innovare","la fine dell'Europa","un periodo senza novità"],"La crisi spinge a cercare soluzioni nuove."],
+ ["Cosa migliora nel Seicento, nonostante la crisi?",["igiene pubblica, strade e tecniche agricole","solo le armi","niente di niente"],"Igiene, vie di comunicazione, agricoltura, soprattutto nel Centro-Nord Europa."],
+ ["L'economia-mondo ha al centro...",["l'Europa, soprattutto quella del Nord","l'Africa","la Cina"],"Il centro dominante è l'Europa del Nord."],
+ ["Nell'economia-mondo le periferie povere sono...",["le colonie","le capitali europee","le banche"],"Le colonie, che mandano materie prime al centro."],
+ ["Banchieri e mercanti fanno fortuna...",["prestando denaro a interesse a re e nobili","coltivando i campi","facendo i soldati"],"Prestano soldi ai sovrani, che ne hanno bisogno per le guerre."],
+ ["In Centro e Sud America Spagnoli e Portoghesi...",["creano grandi imperi coloniali","si fermano solo sulla costa","non arrivano mai"],"Occupano territori vastissimi."],
+ ["In America del Nord emigrano soprattutto...",["Inglesi, Olandesi e Francesi","Spagnoli e Portoghesi","Italiani e Greci"],"E ci vanno a vivere stabilmente con le famiglie."],
+ ["I padri pellegrini erano...",["puritani inglesi arrivati nel 1620","marinai spagnoli","monaci italiani"],"Un gruppo di puritani inglesi, nel 1620."],
+ ["I coloni trattano i nativi americani...",["prima in pace, poi li cacciano dalle terre migliori","sempre da amici","come re"],"All'inizio rapporti pacifici, poi occupano le terre fertili."],
+ ["Il commercio triangolare serviva a...",["portare schiavi africani in America","vendere triangoli","portare spezie in Cina"],"Merci dall'Europa all'Africa, schiavi in America, prodotti delle piantagioni in Europa."],
+ ["La rivoluzione scientifica cambia...",["il modo di osservare e studiare la natura","solo la moda","le regole del calcio"],"Si mettono in dubbio le vecchie credenze e si sperimenta."],
+ ["Il metodo sperimentale si lega soprattutto a...",["Galileo Galilei","Dante Alighieri","Cristoforo Colombo"],"Galileo: osservare, fare esperimenti, verificare."],
+ ["Isaac Newton formula...",["la legge della gravitazione universale","la teoria dei colori dei semafori","il metodo per fare il pane"],"La gravitazione universale, in Inghilterra."],
+ ["Le Accademie delle Scienze servono...",["agli scienziati per incontrarsi e scambiarsi informazioni","a insegnare a combattere","a vendere libri"],"Sono luoghi di incontro e scambio."],
+ ["Lo stile barocco è...",["ricco di ornamenti e fatto per stupire","semplice e senza decorazioni","solo in bianco e nero"],"Irregolare, stravagante, pieno di decorazioni: deve meravigliare."],
+ ["Nel Seicento nascono a teatro e in musica...",["la commedia dell'arte e il melodramma","il cinema e il rock","il rap e il jazz"],"Commedia dell'arte e melodramma."],
+ ["Vero o falso: la Spagna non fu toccata dalla peste.",["Falso","Vero"],"Falso: anche la Spagna fu colpita dalla peste."],
+ ["Vero o falso: i neonati morivano molto e le donne facevano più figli di oggi.",["Vero","Falso"],"Vero."],
+ ["I trovatelli erano...",["bambini abbandonati dai genitori","bambini persi e poi ritrovati","bambini bravi a trovare le cose"],"Bambini abbandonati, spesso lasciati agli ospedali o ai conventi."],
+ ["I lazzaretti erano...",["luoghi dove si isolavano i malati contagiosi","piccole chiese per chiedere la grazia","negozi di medicine"],"Servivano a tenere separati i malati di peste."]];
+var coda=[],att,giuste=0;
+function parti(){coda=mischia(D.slice());giuste=0;prossima()}
+function prossima(){$("bar").style.width=(giuste/D.length*100)+"%";
+ if(!coda.length){$("q").textContent="Interrogazione finita!";$("o").innerHTML="";$("e").className="esito ok";$("e").textContent="Le hai fatte tutte. Il Seicento è tuo: lunedì in classe vai sicuro.";Scintille.aggiungi(30,"missione Seicento","seicento-fine");Scintille.medaglia("seicento");return}
+ att=coda.shift();$("q").textContent=att[0];$("e").textContent="";var o=$("o");o.innerHTML="";
+ mischia(att[1].slice()).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){
+  if(r===att[1][0]){giuste++;$("e").className="esito ok";$("e").textContent="Giusto! "+att[2];Scintille.aggiungi(2,"storia","seicento|"+att[0]);setTimeout(prossima,1300)}
+  else{Scintille.togli(2,"storia");$("e").className="esito no";$("e").textContent="No. "+att[2]+" Torna fra poco.";coda.splice(Math.min(3,coda.length),0,att);setTimeout(prossima,2600)}
+ };o.appendChild(b)});
+}
+$("nuova").onclick=parti;parti();
+})();
+</script>
+</body>
+</html>
