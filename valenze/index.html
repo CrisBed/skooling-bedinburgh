@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione valenze</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione valenze della Scuola di Bedinburgh: ripasso per la verifica di grammatica di mercoledì 23/12, schemi valenziali, frase ed enunciato, verbi zerovalenti, monovalenti, bivalenti, trivalenti, transitivi e intransitivi, oggetto diretto e indiretto, pronomi deboli con la linea curva, soggetto sottinteso tra parentesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5.5vw,40px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.ripasso li{margin:4px 0}
+
+.idee li{margin:6px 0}
+</style>
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Grammatica · verifica di mercoledì 23/12 · ripasso del 21/12</p>
+<h1>Missione <span>valenze</span></h1>
+<p>Mercoledì c'è la verifica sugli schemi. Il prof ha detto cosa ci sarà: frase ed enunciato, valenze, transitivi e intransitivi, oggetti diretti e indiretti, un pronome debole con la linea curva, il soggetto sottinteso tra parentesi. Qui ripassi tutto.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco" open><summary><b>Le 6 regole del prof</b></summary>
+<ol class="ripasso">
+<li><b>Frase o enunciato?</b> La frase ha sempre il verbo, anche "Piove". Senza verbo è solo un enunciato: "Un etto di mortadella".</li>
+<li><b>Le valenze.</b> Conta di quanti argomenti ha bisogno il verbo: zerovalente (piove), monovalente (Luca dorme), bivalente (Luca mangia la mela), trivalente (Luca dà il libro a Marta), tetravalente (I volontari hanno trasportato l'uomo dall'ospedale a casa).</li>
+<li><b>Transitivo o intransitivo.</b> Transitivo regge l'oggetto diretto, senza preposizione: io mangio la carbonara. Intransitivo no, serve la preposizione: io vado in bicicletta.</li>
+<li><b>Diretto prima.</b> Se c'è un oggetto diretto, lo dici subito: è sempre il secondo argomento. "Ho visto loro" è diretto, "a loro" sarebbe indiretto.</li>
+<li><b>Pronomi deboli con la linea curva.</b> Mi, ti, gli, le, lo, li vengono prima del verbo: li colleghi con la curva e scrivi mi = a me, gli = a lui, le = a lei, lo = esso. Se nella frase c'è scritto "a me", allora riga dritta.</li>
+<li><b>Soggetto sottinteso tra parentesi.</b> "(io) glielo avevo detto": se non lo metti tra parentesi è errore in verifica. Prima disegna cerchi e linee, poi scrivi dentro.</li>
+</ol></details>
+<section class="blocco">
+<h3>Interrogazione a raffica</h3>
+<p class="mut">22 domande. Quando sbagli ti spiego e la domanda torna dopo.</p>
+<div class="domanda" id="q"></div>
+<div class="opz" id="o"></div>
+<p class="esito" id="e" aria-live="polite"></p>
+<div class="barra"><div id="bar"></div></div>
+<p><button class="s" id="nuova">Ricomincia</button></p>
+</section>
+</div>
+<footer class="piede"><a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var D=[
+ ["\"Un etto di mortadella\" è...",["un enunciato","una frase","un verbo"],"Un enunciato: non c'è il verbo. La frase sarebbe \"Mi dia un etto di mortadella\"."],
+ ["Una frase deve avere sempre...",["il verbo","il soggetto scritto","l'oggetto diretto"],"Il verbo, anche quando è zerovalente come \"piove\"."],
+ ["\"Piove\" è un verbo...",["zerovalente","monovalente","bivalente"],"Zerovalente: non ha bisogno di nessun argomento."],
+ ["\"Luca dorme\": il verbo è...",["monovalente","zerovalente","trivalente"],"Monovalente: serve solo il soggetto."],
+ ["\"Luca mangia la mela\": il verbo è...",["bivalente","monovalente","trivalente"],"Bivalente: soggetto e oggetto diretto."],
+ ["\"Luca dà il libro a Marta\": il verbo è...",["trivalente","bivalente","zerovalente"],"Trivalente: soggetto, oggetto diretto (il libro) e oggetto indiretto (a Marta)."],
+ ["\"I volontari hanno trasportato l'uomo dall'ospedale a casa\": il verbo è...",["tetravalente","trivalente","bivalente"],"Tetravalente: i volontari, l'uomo, dall'ospedale, a casa. Il prof l'ha fatta in classe."],
+ ["Un verbo transitivo...",["regge l'oggetto diretto","non regge mai oggetti","vuole sempre la preposizione"],"Transitivo: io mangio la carbonara, senza preposizione."],
+ ["\"Andare\" è un verbo...",["intransitivo","transitivo","zerovalente"],"Intransitivo: non puoi dire \"io vado\" con un oggetto diretto, serve la preposizione: in bicicletta."],
+ ["L'oggetto diretto si riconosce perché...",["non ha la preposizione","ha sempre \"a\" davanti","è sempre una persona"],"Niente preposizione: mangio la mela."],
+ ["L'oggetto indiretto ha...",["la preposizione","il verbo dentro","sempre il nome di una persona"],"La preposizione: a Marta, da me, dall'ospedale."],
+ ["Nello schema, se c'è un oggetto diretto...",["lo dici subito, è il secondo argomento","lo metti per ultimo","non lo scrivi"],"Il secondo argomento è sempre l'oggetto diretto."],
+ ["\"Ho visto loro\": \"loro\" è...",["oggetto diretto","oggetto indiretto","soggetto"],"Diretto: ho visto chi? loro. Il prof l'ha corretto in classe."],
+ ["\"Lelio mi ha detto una bugia\": \"mi\" vuol dire...",["a me","io","me stesso"],"Mi = a me. È un oggetto indiretto."],
+ ["Un pronome debole nello schema si collega con...",["la linea curva","la riga dritta","un cerchio rosso"],"La linea curva, perché si pronuncia prima del verbo."],
+ ["Se nella frase c'è scritto \"a me\" e non \"mi\"...",["si usa la riga dritta","si usa la linea curva","non si scrive"],"Riga dritta: la curva serve solo per il pronome debole \"mi\"."],
+ ["Quali sono pronomi deboli?",["mi, gli, lo, li","a lui, a lei, a loro","io, tu, egli"],"Deboli: vengono prima del verbo, mi ha detto, li ho portati. Forti: a lui, a lei, a loro."],
+ ["\"Gli\" vuol dire...",["a lui","a lei","loro"],"Gli = a lui. \"Le\" invece vuol dire a lei."],
+ ["\"Marta lo ha avvisato del pericolo\": \"lo\" è...",["oggetto diretto","oggetto indiretto","soggetto"],"Lo = lui, oggetto diretto. \"Del pericolo\" è l'oggetto indiretto."],
+ ["\"Glielo avevo detto\": il soggetto è...",["io, sottinteso, tra parentesi","glielo","nessuno, non c'è"],"(io): sottinteso, e va tra parentesi, se no è errore in verifica."],
+ ["In \"avevo detto\" la parola \"avevo\" è...",["l'ausiliare","un altro verbo con il suo schema","l'oggetto diretto"],"L'ausiliare avere: il verbo è tutto intero, \"avevo detto\", voce del verbo dire."],
+ ["Il consiglio del prof per fare gli schemi:",["prima cerchi, linee e collegamenti, poi scrivi dentro","prima scrivi tutte le parole","fai lo schema solo a voce"],"Prima il disegno, poi le parole dentro: si sbaglia meno."]];
+var coda=[],att,giuste=0;
+function parti(){coda=mischia(D.slice());giuste=0;prossima()}
+function prossima(){$("bar").style.width=(giuste/D.length*100)+"%";
+ if(!coda.length){$("q").textContent="Interrogazione finita!";$("o").innerHTML="";$("e").className="esito ok";$("e").textContent="Le hai fatte tutte. Mercoledì gli schemi li fai a occhi chiusi.";Scintille.aggiungi(30,"missione valenze","valenze-fine");Scintille.medaglia("valenze");return}
+ att=coda.shift();$("q").textContent=att[0];$("e").textContent="";var o=$("o");o.innerHTML="";
+ mischia(att[1].slice()).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){
+  if(r===att[1][0]){giuste++;$("e").className="esito ok";$("e").textContent="Giusto! "+att[2];Scintille.aggiungi(2,"grammatica","valenze|"+att[0]);setTimeout(prossima,1300)}
+  else{Scintille.togli(2,"grammatica");$("e").className="esito no";$("e").textContent="No. "+att[2]+" Torna fra poco.";coda.splice(Math.min(3,coda.length),0,att);setTimeout(prossima,2600)}
+ };o.appendChild(b)});
+}
+$("nuova").onclick=parti;parti();
+})();
+</script>
+</body>
+</html>

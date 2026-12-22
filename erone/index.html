@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione Erone</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione Erone della Scuola di Gabriel: area del triangolo, formule inverse, formula di Erone passo passo e quadrati lampo dei numeri che finiscono in 5 e in 0, dalla lezione del 18/12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.giochi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.giochi button[aria-pressed=true]{background:var(--rosa);color:#fff}
+.gioco{display:none}.gioco.on{display:block}
+.domanda{font:400 clamp(26px,6vw,44px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.grande{font-size:clamp(48px,12vw,96px)}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.gradini{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.gradini li{border:2px solid #222;border-radius:12px;padding:6px 12px;background:#fff}
+.gradini li.ora{background:#fff0f6;font-weight:700}
+.gradini li.ok{background:#eafbf1;color:var(--verde)}
+.tri{width:100%;max-width:360px;display:block;margin:6px auto}
+.tri text{font:700 18px "Atkinson Hyperlegible",sans-serif;fill:#222}
+.ripasso li{margin:6px 0}
+</style>
+
+
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Geometria e aritmetica · lezione del 18/12 · compiti per martedì 22/12</p>
+<h1>Missione <span>Erone</span></h1>
+<p>Venerdì con la prof Tolu: area del triangolo, formula di Erone quando hai solo i tre lati, e due trucchi per fare i quadrati a mente. L'enunciato e la formula di Erone li devi saper dire e scrivere.</p>
+</header>
+<div id="scintille"></div>
+
+<details class="blocco" open><summary><b>Le schede da sapere</b></summary>
+<ol class="ripasso">
+<li><b>Area del triangolo:</b> base per altezza diviso 2. <span class="formula" style="display:inline-block;font-size:20px;padding:2px 10px">A = b × h : 2</span> Non dimenticare il diviso 2!</li>
+<li><b>Formule inverse:</b> base = A × 2 : h. Altezza = A × 2 : b.</li>
+<li><b>Esempio della lezione:</b> base 84 dm, altezza tre quarti della base. Altezza = 84 : 4 × 3 = 63 dm. Area = 84 × 63 : 2 = 2646 dm², cioè 26,46 m².</li>
+<li><b>Enunciato di Erone:</b> l'area di un triangolo di cui conosci i tre lati è uguale alla radice quadrata del prodotto del semiperimetro per le differenze tra il semiperimetro e ciascun lato.</li>
+<li><b>Formula di Erone:</b> <span class="formula" style="display:inline-block;font-size:20px;padding:2px 10px">A = √( p × (p − a) × (p − b) × (p − c) )</span> dove p è il semiperimetro, a, b, c sono i lati.</li>
+<li><b>I passi:</b> 1) sommi i lati, è il perimetro; 2) diviso 2, è il semiperimetro p; 3) fai p meno ogni lato; 4) moltiplichi p per le tre differenze; 5) fai la radice quadrata (con le tavole numeriche se non è un quadrato perfetto).</li>
+<li><b>Esempio della lezione:</b> lati 20, 16 e 10 cm. Perimetro 46, p = 23. 23 × 3 × 7 × 13 = 6279. √6279 è tra 79 e 80, circa 79,24 cm².</li>
+<li><b>Quadrati che finiscono in 5:</b> moltiplichi le decine per il numero dopo e attacchi 25. 35² → 3 × 4 = 12 → 1225. 95² → 9 × 10 = 90 → 9025.</li>
+<li><b>Quadrati che finiscono in 0:</b> fai il quadrato senza zeri e metti il doppio degli zeri. 30² → 9 e due zeri → 900. 400² → 16 e quattro zeri → 160000.</li>
+<li><b>Stime di radici:</b> cerchi i quadrati perfetti prima e dopo. √50 è tra 7 (49) e 8 (64). Se arrotondi a due cifre e la terza è minore di 5, la seconda resta: √282 = 16,79.</li>
+</ol></details>
+
+<div class="giochi" role="group" aria-label="Scegli il gioco">
+<button data-g="gradini" aria-pressed="true">Erone a gradini</button>
+<button data-g="lampo" aria-pressed="false">Quadrati lampo</button>
+<button data-g="raffica" aria-pressed="false">Interrogazione a raffica</button>
+</div>
+
+<section class="gioco on blocco" id="g-gradini">
+<h3>Erone a gradini</h3>
+<p class="mut">Cinque triangoli, quattro gradini ciascuno. Scrivi il numero e premi Invio. Se sbagli ti do un aiuto e riprovi.</p>
+<svg class="tri" viewBox="0 0 360 200" aria-hidden="true"><polygon points="30,180 330,180 210,30" fill="#fff0f6" stroke="#222" stroke-width="4"/><text id="la" x="170" y="198" text-anchor="middle"></text><text id="lb" x="292" y="100"></text><text id="lc" x="90" y="100" text-anchor="end"></text></svg>
+<div class="domanda" id="gr-q">Lati: ...</div>
+<ol class="gradini" id="gr-g"></ol>
+<p class="riga"><input type="text" id="gr-r" inputmode="numeric" aria-label="Risposta"> <button class="p" id="gr-ok">Controlla</button></p>
+<p class="esito" id="gr-e" aria-live="polite"></p>
+<div class="barra"><div id="gr-bar"></div></div>
+</section>
+
+<section class="gioco blocco" id="g-lampo">
+<h3>Quadrati lampo</h3>
+<p class="mut">12 quadrati di numeri che finiscono in 5 o in 0. Hai 12 secondi per ciascuno. Usa i trucchi delle schede. Il record resta.</p>
+<div class="barra"><div id="lp-t" style="width:100%"></div></div>
+<div class="domanda grande" id="lp-q" aria-live="polite">Pronto?</div>
+<p class="riga"><input type="text" id="lp-r" inputmode="numeric" aria-label="Risposta"> <button class="p" id="lp-via">Parti</button></p>
+<p class="esito" id="lp-e" aria-live="polite"></p>
+</section>
+
+<section class="gioco blocco" id="g-raffica">
+<h3>Interrogazione a raffica</h3>
+<p class="mut">14 domande su triangoli, Erone e quadrati. Quando sbagli ti spiego e la domanda torna dopo.</p>
+<div class="domanda" id="rf-q"></div>
+<div class="opz" id="rf-o"></div>
+<p class="esito" id="rf-e" aria-live="polite"></p>
+<div class="barra"><div id="rf-bar"></div></div>
+<p><button class="s" id="rf-nuova">Ricomincia</button></p>
+</section>
+</div>
+<footer class="piede"><a href="/">Torna alla Scuola</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function num(s){return Number(String(s).replace(/\s/g,"").replace(/\./g,"").replace(",","."))}
+// scelta del gioco
+[].forEach.call(document.querySelectorAll(".giochi button"),function(b){b.onclick=function(){
+ [].forEach.call(document.querySelectorAll(".giochi button"),function(x){x.setAttribute("aria-pressed",x===b)});
+ [].forEach.call(document.querySelectorAll(".gioco"),function(g){g.classList.toggle("on",g.id==="g-"+b.dataset.g)});
+}});
+
+// ERONE A GRADINI: triangoli con area intera, controllati il 18/12
+var TRI=[[13,14,15],[5,12,13],[10,13,13],[9,10,17],[7,15,20],[13,20,21],[6,8,10],[5,5,6],[11,13,20],[12,16,20],[17,25,26]];
+var giro=[],t,passo,fatti=0,errGiro=0;
+function nuovoGiro(){giro=mischia(TRI.slice()).slice(0,5);fatti=0;errGiro=0;prossimoTri()}
+function prossimoTri(){
+ $("gr-bar").style.width=(fatti/5*100)+"%";
+ if(!giro.length){$("gr-q").textContent="Cinque triangoli fatti!";$("gr-g").innerHTML="";$("gr-e").className="esito ok";$("gr-e").textContent="Erone ormai è un tuo amico.";Scintille.aggiungi(30,"Erone a gradini","erone-gradini-fine");if(errGiro===0)Scintille.medaglia("erone");$("gr-ok").textContent="Rigioca";$("gr-ok").onclick=function(){$("gr-ok").textContent="Controlla";$("gr-ok").onclick=controlla;nuovoGiro()};return}
+ var l=giro.shift(),p=l[0]+l[1]+l[2],s=p/2,P=s*(s-l[0])*(s-l[1])*(s-l[2]);
+ t={l:l,p:p,s:s,P:P,A:Math.round(Math.sqrt(P))};passo=0;
+ $("la").textContent=l[0]+" cm";$("lb").textContent=l[1]+" cm";$("lc").textContent=l[2]+" cm";
+ $("gr-q").textContent="Lati "+l[0]+", "+l[1]+" e "+l[2]+" cm";disegna();$("gr-e").textContent="";$("gr-r").value="";$("gr-r").focus();
+}
+function etichette(){return["Perimetro (somma dei lati)","Semiperimetro p (perimetro diviso 2)","Prodotto p × (p−"+t.l[0]+") × (p−"+t.l[1]+") × (p−"+t.l[2]+")","Area: radice quadrata del prodotto"]}
+function valori(){return[t.p,t.s,t.P,t.A]}
+function aiuti(){return[t.l[0]+" + "+t.l[1]+" + "+t.l[2],t.p+" : 2",t.s+" × "+(t.s-t.l[0])+" × "+(t.s-t.l[1])+" × "+(t.s-t.l[2]),"quale numero moltiplicato per se stesso fa "+t.P+"?"]}
+function disegna(){var e=etichette(),v=valori(),h="";for(var i=0;i<4;i++){h+='<li class="'+(i<passo?"ok":i===passo?"ora":"")+'">'+e[i]+(i<passo?" = <b>"+v[i]+"</b>"+(i===3?" cm²":""):"")+"</li>"}$("gr-g").innerHTML=h}
+function controlla(){
+ if(!t)return;var r=num($("gr-r").value);if(!$("gr-r").value.trim())return;
+ if(r===valori()[passo]){Scintille.aggiungi(2,"Erone","erone|"+t.l.join("-")+"|"+passo);passo++;$("gr-e").className="esito ok";$("gr-e").textContent="Giusto!";$("gr-r").value="";
+  if(passo===4){fatti++;disegna();setTimeout(prossimoTri,1400)}else disegna()}
+ else{errGiro++;Scintille.togli(2,"Erone");$("gr-e").className="esito no";$("gr-e").textContent="Non ancora. Aiuto: "+aiuti()[passo]+".";$("gr-r").select()}
+}
+$("gr-ok").onclick=controlla;$("gr-r").addEventListener("keydown",function(ev){if(ev.key==="Enter")$("gr-ok").click()});
+nuovoGiro();
+
+// QUADRATI LAMPO
+var BASI=[15,25,35,45,55,65,75,85,95,105,20,30,40,50,60,70,80,90,200,300,400,500,120,110];
+var lq=[],lc,lt,giuste,attivo=false,timer;
+function lampoVia(){lq=mischia(BASI.slice()).slice(0,12);giuste=0;attivo=true;$("lp-via").textContent="Ricomincia";$("lp-e").textContent="";lampoNext()}
+function lampoNext(){
+ clearInterval(timer);
+ if(!lq.length){attivo=false;$("lp-q").textContent=giuste+" su 12";$("lp-e").className="esito "+(giuste>=10?"ok":"no");$("lp-e").textContent=giuste===12?"Tutti giusti, sei un fulmine!":"Ripassa i trucchi nelle schede e riprova.";Scintille.aggiungi(20,"Quadrati lampo","erone-lampo-fine");Scintille.record("quadrati-lampo",giuste);if(giuste===12)Scintille.medaglia("lampo");return}
+ lc=lq.shift();lt=120;$("lp-q").textContent=lc+"²";$("lp-r").value="";$("lp-r").focus();
+ timer=setInterval(function(){lt--;$("lp-t").style.width=(lt/120*100)+"%";if(lt<=0){clearInterval(timer);$("lp-e").className="esito no";$("lp-e").textContent="Tempo! "+lc+"² = "+(lc*lc)+". "+trucco(lc);lq.push(lc);setTimeout(lampoNext,2600)}},100);
+}
+function trucco(n){if(n%10===5){var d=(n-5)/10;return d+" × "+(d+1)+" = "+(d*(d+1))+", poi attacchi 25."}var z=0,m=n;while(m%10===0){m/=10;z++}return m+"² = "+(m*m)+", poi "+(z*2)+" zeri."}
+function lampoOk(){
+ if(!attivo||!$("lp-r").value.trim())return;clearInterval(timer);
+ if(num($("lp-r").value)===lc*lc){giuste++;$("lp-e").className="esito ok";$("lp-e").textContent="Giusto! "+trucco(lc);Scintille.aggiungi(2,"quadrati","quadrato|"+lc);setTimeout(lampoNext,1200)}
+ else{Scintille.togli(2,"quadrati");$("lp-e").className="esito no";$("lp-e").textContent="No: "+lc+"² = "+(lc*lc)+". "+trucco(lc)+" Torna dopo.";lq.push(lc);setTimeout(lampoNext,2800)}
+}
+$("lp-via").onclick=lampoVia;$("lp-r").addEventListener("keydown",function(ev){if(ev.key==="Enter")lampoOk()});
+
+// INTERROGAZIONE A RAFFICA
+var D=[
+ ["L'area del triangolo si calcola con...",["base × altezza : 2","base × altezza","base + altezza : 2"],"Base per altezza diviso 2."],
+ ["Se conosci area e altezza, la base è...",["area × 2 : altezza","area : altezza","area × altezza"],"Base = A × 2 : h."],
+ ["Se conosci area e base, l'altezza è...",["area × 2 : base","area : 2 : base","base : area"],"Altezza = A × 2 : b."],
+ ["Base 10 cm, altezza 6 cm: l'area è...",["30 cm²","60 cm²","16 cm²"],"10 × 6 = 60, diviso 2 = 30 cm²."],
+ ["La formula di Erone si usa quando conosci...",["i tre lati","base e altezza","solo un angolo"],"Quando hai i tre lati ma non l'altezza."],
+ ["Nella formula di Erone, p è...",["il semiperimetro","il perimetro","pi greco"],"p è il semiperimetro: perimetro diviso 2."],
+ ["Il primo passo con Erone è...",["sommare i lati e dividere per 2","fare la radice di un lato","moltiplicare i tre lati"],"Prima il perimetro, poi la metà: il semiperimetro."],
+ ["L'ultimo passo con Erone è...",["fare la radice quadrata del prodotto","dividere per 2","sommare le differenze"],"Alla fine si estrae la radice quadrata."],
+ ["Lati 20, 16 e 10 cm: il semiperimetro è...",["23 cm","46 cm","13 cm"],"20 + 16 + 10 = 46, diviso 2 = 23."],
+ ["Altezza tre quarti di una base di 84 dm. L'altezza è...",["63 dm","21 dm","112 dm"],"84 : 4 = 21, per 3 = 63 dm."],
+ ["2646 dm² in metri quadrati sono...",["26,46 m²","264,6 m²","2,646 m²"],"Da dm² a m² si divide per 100."],
+ ["25² fa...",["625","525","650"],"2 × 3 = 6, poi attacchi 25: 625."],
+ ["30² fa...",["900","90","9000"],"3² = 9 e due zeri: 900."],
+ ["√50 è compresa tra...",["7 e 8","5 e 6","25 e 26"],"49 = 7² e 64 = 8²: √50 sta tra 7 e 8."]];
+var coda=[],att,okR=0;
+function rfParti(){coda=mischia(D.slice());okR=0;rfNext()}
+function rfNext(){$("rf-bar").style.width=(okR/D.length*100)+"%";
+ if(!coda.length){$("rf-q").textContent="Interrogazione finita!";$("rf-o").innerHTML="";$("rf-e").className="esito ok";$("rf-e").textContent="Martedì sei pronto per i triangoli.";Scintille.aggiungi(30,"raffica Erone","erone-raffica-fine");return}
+ att=coda.shift();$("rf-q").textContent=att[0];$("rf-e").textContent="";var o=$("rf-o");o.innerHTML="";
+ mischia(att[1].slice()).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){
+  if(r===att[1][0]){okR++;$("rf-e").className="esito ok";$("rf-e").textContent="Giusto! "+att[2];Scintille.aggiungi(2,"geometria","eroneq|"+att[0]);setTimeout(rfNext,1300)}
+  else{Scintille.togli(2,"geometria");$("rf-e").className="esito no";$("rf-e").textContent="No. "+att[2]+" Torna fra poco.";coda.splice(Math.min(3,coda.length),0,att);setTimeout(rfNext,2600)}
+ };o.appendChild(b)});
+}
+$("rf-nuova").onclick=rfParti;rfParti();
+})();
+</script>
+</body>
+</html>
