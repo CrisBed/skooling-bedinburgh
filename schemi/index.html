@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione schemi radiali</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione schemi radiali della Scuola di Bedinburgh: grammatica valenziale, disegnare lo schema della frase nucleare, i 7 modelli, nucleo, soggetto, oggetto diretto e indiretto, preposizione nel pallino, pronome debole con la linea curva, soggetto sottinteso tra parentesi. Esercizi guidati e su carta con papà.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.frase{font:400 clamp(26px,6vw,40px)/1.2 Bangers,Impact,sans-serif;text-align:center;margin:10px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:center}
+.opz button{font-size:19px}
+button[aria-pressed=true]{background:var(--giallo)}
+button:disabled{opacity:.45;cursor:default}
+.modelli{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin:10px 0}
+.modelli>*{background:#fff;border:var(--bordo);border-radius:12px;padding:6px;text-align:center;font-size:16px;line-height:1.3;font-weight:700}
+.modelli button{box-shadow:3px 3px 0 #222}
+.modelli svg{width:100%;display:block}
+.sk{width:100%;max-width:600px;display:block;margin:6px auto;touch-action:manipulation}
+.sk text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;fill:#222}
+.sk [role=button]{cursor:pointer}
+.sk [role=button]:focus{outline:none}
+.sk [role=button]:focus-visible .forma{stroke-width:7}
+.gruppo{font-weight:700;margin:12px 0 4px}
+.elenco{display:flex;flex-wrap:wrap;gap:8px}
+.elenco button{font-size:16px;text-align:left}
+.elenco .ok{background:#dff7e8}
+.passo{font-size:20px;font-weight:700;margin:12px 0 4px;text-align:center}
+.linee{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}
+.linee div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.voce{background:#e8fbff;border-left:5px solid #0088aa;border-radius:10px;padding:8px 14px;margin:10px 0}
+.regole li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Grammatica · per la verifica di mercoledì 23/12</p>
+<h1>Missione <span>schemi radiali</span></h1>
+<p>Qui gli schemi li disegni tu: trovi il verbo, scegli il modello, metti ogni parola al suo posto. Puoi farli da solo sullo schermo oppure su carta con papà.</p>
+</header>
+<div id="scintille"></div>
+<div class="opz" style="justify-content:flex-start;margin-top:16px"><button id="mS" aria-pressed="true">Sullo schermo</button><button id="mC" aria-pressed="false">Su carta con papà</button></div>
+
+<details class="blocco"><summary><b>Come si disegna: le regole del prof</b></summary>
+<ol class="regole">
+<li><b>Parti dal verbo.</b> È il nucleo, sta al centro in <b>rosso</b>. L'ausiliare va insieme: "ha detto" è un verbo solo.</li>
+<li><b>Prima il disegno, poi le parole.</b> Cerchi, linee e pallini, e solo dopo scrivi dentro.</li>
+<li><b>Linee rosse</b> dal verbo agli argomenti, <b>cerchi azzurri</b> per gli argomenti, <b>pallino nero</b> per la preposizione.</li>
+<li><b>La preposizione sta fuori</b>, nel pallino sulla linea. L'articolo invece resta dentro il cerchio col nome: "la casa". Anche "dei dolci", quando vuol dire "alcuni dolci", sta tutto dentro.</li>
+<li><b>L'oggetto diretto viene prima</b> degli indiretti: è il secondo argomento.</li>
+<li><b>Pronome debole</b> (mi, ti, gli, le, lo, li, ci): linea <b>curva</b>, cerchio piccolo e scrivi cosa significa, mi = a me. Niente pallino.</li>
+<li><b>Soggetto sottinteso tra parentesi:</b> (io). Senza parentesi in verifica è errore.</li>
+<li><b>Ordine logico, non quello della frase.</b> In "Mi piace viaggiare" il soggetto è "viaggiare".</li>
+</ol></details>
+<details class="blocco"><summary><b>I 7 modelli della frase nucleare</b></summary><div class="modelli" id="tavola"></div></details>
+
+<div id="schermo">
+<section class="blocco" id="lavoro">
+<div class="frase" id="fr"></div>
+<p class="passo" id="passo"></p>
+<div id="zona"></div>
+<p class="esito" id="e" aria-live="polite"></p>
+<div class="opz" id="az"></div>
+</section>
+<section class="blocco"><h3>Le frasi</h3><p class="mut" id="conta"></p><div id="lista"></div></section>
+</div>
+
+<section class="blocco" id="carta" hidden>
+<h3>Su carta con papà</h3>
+<p class="mut">Gabriel disegna lo schema sul foglio e lo spiega a voce. Poi papà scopre la soluzione e controllate insieme. Qui non si vincono e non si perdono Scintille.</p>
+<div class="frase" id="cf"></div>
+<div id="cs"></div>
+<div class="opz" id="ca"></div>
+<p class="mut" id="cc" aria-live="polite"></p>
+</section>
+</div>
+<footer class="piede"><a href="/valenze/">Vai alle domande della Missione valenze</a> · <a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,txt,cl){var n=document.createElement(t);if(txt!=null)n.textContent=txt;if(cl)n.className=cl;return n}
+function mischia(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* modelli: d = oggetti diretti, i = oggetti indiretti */
+var MOD=[null,{s:0,d:0,i:0,n:"zerovalente"},{s:1,d:0,i:0,n:"monovalente"},{s:1,d:1,i:0,n:"bivalente",x:"con oggetto diretto"},{s:1,d:0,i:1,n:"bivalente",x:"con oggetto indiretto"},{s:1,d:1,i:1,n:"trivalente",x:"un diretto e un indiretto"},{s:1,d:0,i:2,n:"trivalente",x:"due indiretti"},{s:1,d:1,i:2,n:"tetravalente",x:"un diretto e due indiretti"}];
+/* v = verbo; s = soggetto; d = diretto; i = indiretti [preposizione, nome]; {c:..} = pronome debole, linea curva; x = tessere di troppo */
+var F=[
+{g:0,id:"nevica",f:"Nevica.",v:"Nevica",m:1},
+{g:0,id:"furetto",f:"Il furetto dorme.",v:"dorme",m:2,s:"il furetto",x:["furetto"]},
+{g:0,id:"sbadigliava",f:"Sbadigliava.",v:"Sbadigliava",m:2,s:"(egli)",x:["egli"]},
+{g:0,id:"luisa",f:"Luisa pulisce la casa.",v:"pulisce",m:3,s:"Luisa",d:"la casa",x:["casa"]},
+{g:0,id:"gelato",f:"Il gelato piace ai bambini.",v:"piace",m:4,s:"il gelato",i:[["ai","bambini"]],x:["ai bambini"]},
+{g:0,id:"acqua",f:"L'acqua trabocca dal vaso.",v:"trabocca",m:4,s:"l'acqua",i:[["dal","vaso"]],x:["dal vaso"]},
+{g:1,id:"martello",f:"Mario diede un martello a Fabio.",v:"diede",m:5,s:"Mario",d:"un martello",i:[["a","Fabio"]],x:["a Fabio"]},
+{g:1,id:"dolci",f:"Piera ha spedito dei dolci ai cugini.",v:"ha spedito",m:5,s:"Piera",d:"dei dolci",i:[["ai","cugini"]],x:["dei","dolci"]},
+{g:1,id:"pacco",f:"Questo pacco va a lui.",v:"va",m:4,s:"questo pacco",i:[["a","lui"]],x:["a lui"]},
+{g:1,id:"lettera",f:"Questa lettera arriverà a voi.",v:"arriverà",m:4,s:"questa lettera",i:[["a","voi"]],x:["a voi"]},
+{g:1,id:"passata",f:"Sei passata dalla città alla campagna.",v:"Sei passata",m:6,s:"(tu)",i:[["dalla","città"],["alla","campagna"]],x:["tu"]},
+{g:1,id:"ditta",f:"La ditta ha trasferito la sede da Londra a Parigi.",v:"ha trasferito",m:7,s:"la ditta",d:"la sede",i:[["da","Londra"],["a","Parigi"]]},
+{g:1,id:"volontari",f:"I volontari hanno trasportato l'uomo dall'ospedale a casa.",v:"hanno trasportato",m:7,s:"i volontari",d:"l'uomo",i:[["dall'","ospedale"],["a","casa"]]},
+{g:1,id:"comodino",f:"Giulio trasferisce il comodino dalla camera alla cucina.",v:"trasferisce",m:7,s:"Giulio",d:"il comodino",i:[["dalla","camera"],["alla","cucina"]]},
+{g:2,id:"viaggiare",f:"Mi piace viaggiare.",v:"piace",m:4,s:"viaggiare",i:[{c:"mi = a me"}],x:["mi = io"]},
+{g:2,id:"bugia",f:"Lelio mi ha detto una bugia.",v:"ha detto",m:5,s:"Lelio",d:"una bugia",i:[{c:"mi = a me"}],x:["mi = io"]},
+{g:2,id:"sara",f:"Sara gli ha spedito il pacco.",v:"ha spedito",m:5,s:"Sara",d:"il pacco",i:[{c:"gli = a lui"}],x:["gli = a lei"]},
+{g:2,id:"pericolo",f:"Marta lo ha avvisato del pericolo.",v:"ha avvisato",m:5,s:"Marta",d:{c:"lo = lui"},i:[["del","pericolo"]],x:["lo = a lui"]},
+{g:2,id:"fiori",f:"Questi fiori le sono arrivati da me.",v:"sono arrivati",m:6,s:"questi fiori",i:[{c:"le = a lei"},["da","me"]],x:["le = loro"]},
+{g:2,id:"bici",f:"Ti ho prestato la bici.",v:"ho prestato",m:5,s:"(io)",d:"la bici",i:[{c:"ti = a te"}],x:["io"]},
+{g:2,id:"regalo",f:"Ci hanno regalato un furetto.",v:"hanno regalato",m:5,s:"(essi)",d:"un furetto",i:[{c:"ci = a noi"}],x:["essi","ci = noi"]},
+{g:2,id:"viste",f:"Le ho viste.",v:"ho viste",m:3,s:"(io)",d:{c:"le = loro"},x:["io","le = a loro"]},
+{g:3,id:"glielo",f:"Glielo avevo detto.",v:"avevo detto",m:5,s:"(io)",d:{c:"lo = esso"},i:[{c:"gli = a lui"}],x:["io","gli = esso"]}];
+var GR=["Riscaldamento","Come in classe","Come la verifica: pronome debole e soggetto sottinteso","Livello boss: due pronomi insieme. In verifica non c'è"];
+
+/* posizioni nel disegno 462 x 450: soggetto in alto a sinistra, diretto in alto a destra, indiretti sotto */
+function posti(m){var M=MOD[m],p=[];if(M.s)p.push({k:"s",x:80,y:88,l:"soggetto"});
+ if(M.d)p.push({k:"d",x:M.i?370:385,y:M.i?82:235,l:"ogg. diretto"});
+ if(M.i===1)p.push({k:"i0",x:M.d?370:385,y:M.d?365:235,l:"ogg. indiretto"});
+ if(M.i===2){if(M.d)p.push({k:"i0",x:388,y:228,l:"ogg. indiretto"},{k:"i1",x:305,y:385,l:"ogg. indiretto"});
+  else p.push({k:"i0",x:370,y:82,l:"ogg. indiretto"},{k:"i1",x:370,y:365,l:"ogg. indiretto"})}
+ return p}
+var VX=160,VY=235;
+function S(t,a){var n=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)n.setAttribute(k,a[k]);return n}
+function scrivi(g,x,y,t,max,dim){if(!t)return;var r=[t];if(t.length>max&&t.indexOf(" ")>0&&t.indexOf("=")<0){var w=t.split(" "),b=1,best=99;for(var q=1;q<w.length;q++){var L=Math.max(w.slice(0,q).join(" ").length,w.slice(q).join(" ").length);if(L<best){best=L;b=q}}r=[w.slice(0,b).join(" "),w.slice(b).join(" ")]}
+ var lung=Math.max.apply(null,r.map(function(z){return z.length}));if(lung>max)dim=dim*max/lung;
+ r.forEach(function(z,n){var e=S("text",{x:x,y:y+(n-(r.length-1)/2)*(dim+1)+dim*.35,"text-anchor":"middle","font-size":dim.toFixed(1)});e.textContent=z;g.appendChild(e)})}
+/* st: {v:testo,s:{t},d:{t,c},i0:{t,p,c}}; tocca(k,parte) rende i posti toccabili; seg = posti sbagliati */
+function disegna(m,st,op){op=op||{};st=st||{};var mini=op.mini,svg=S("svg",{viewBox:"0 0 462 450","class":"sk"});
+ if(mini)svg.setAttribute("aria-hidden","true");else{svg.setAttribute("role",op.tocca?"group":"img");svg.setAttribute("aria-label",op.alt||"Schema radiale")}
+ var P=posti(m);
+ P.forEach(function(p){var q=st[p.k]||{},d;
+  if(q.c){var mx=(VX+p.x)/2,my=(VY+p.y)/2,dx=p.x-VX,dy=p.y-VY,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,a=95;d="M"+VX+" "+VY+"C"+(VX+dx*.35+nx*a)+" "+(VY+dy*.35+ny*a)+" "+(VX+dx*.62-nx*a)+" "+(VY+dy*.62-ny*a)+" "+p.x+" "+p.y}
+  else d="M"+VX+" "+VY+"L"+p.x+" "+p.y;
+  svg.appendChild(S("path",{d:d,fill:"none",stroke:"#d6001c","stroke-width":mini?9:5}))});
+ function posto(k,parte,x,y,nome,testo,forma,max,dim,col){var g=S("g",{});if(op.tocca){g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("data-k",k+"."+parte);g.setAttribute("aria-label",nome+": "+(testo||"vuoto"));g.onclick=function(){op.tocca(k,parte)};g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();op.tocca(k,parte)}}}
+  forma.setAttribute("class","forma");g.appendChild(forma);if(!mini)scrivi(g,x,y,testo,max,dim);if(col)Array.prototype.forEach.call(g.querySelectorAll("text"),function(t){t.style.fill=col});svg.appendChild(g)}
+ var V=S("ellipse",{cx:VX,cy:VY,rx:68,ry:44,fill:"#fff",stroke:"#d6001c","stroke-width":mini?9:5});svg.appendChild(V);
+ if(!mini){scrivi(svg,VX,VY,st.v,11,20);scrivi(svg,76,VY+66,"nucleo",30,17);scrivi(svg,76,VY+86,"verbo "+MOD[m].n,30,17)}
+ P.forEach(function(p){var q=st[p.k]||{},rosso=op.seg&&op.seg.indexOf(p.k)>=0,rx=q.c?58:70,ry=q.c?26:36;
+  posto(p.k,"t",p.x,p.y,p.l,q.t,S("ellipse",{cx:p.x,cy:p.y,rx:rx,ry:ry,fill:rosso?"#ffd9e6":"#fff",stroke:"#0077c8","stroke-width":mini?9:4}),q.c?11:12,q.c?19:20);
+  if(!mini)scrivi(svg,p.x,p.y>300?p.y+ry+13:p.y-ry-13,p.l,30,17);
+  if(p.k.charAt(0)==="i"&&!q.c){var x=(VX+p.x)/2,y=(VY+p.y)/2;
+   var pieno=q.p||mini||!op.tocca;posto(p.k,"p",x,y,"pallino della preposizione",q.p,S("circle",{cx:x,cy:y,r:mini?17:23,fill:pieno?"#222":"#fff",stroke:rosso?"#c4005a":"#222","stroke-width":4,"stroke-dasharray":pieno?"none":"5 4"}),5,15,q.p?"#fff":null)}});
+ return svg}
+function giusto(o){return typeof o==="string"?{t:o}:Array.isArray(o)?{p:o[0],t:o[1]}:{t:o.c,c:true}}
+function soluzione(f){var r={v:f.v};if(f.s)r.s={t:f.s};if(f.d)r.d=giusto(f.d);(f.i||[]).forEach(function(o,n){r["i"+n]=giusto(o)});return r}
+var ORD=["","primo","secondo","terzo","quarto"];
+function aVoce(f){var M=MOD[f.m],n=1,r="\""+f.v.charAt(0).toLowerCase()+f.v.slice(1)+"\": verbo "+M.n+", "+(M.d?"transitivo":"intransitivo")+".";
+ if(!f.s)return r+" Non ha bisogno di nessun argomento, nemmeno del soggetto.";
+ r+=" Primo argomento, soggetto: "+f.s+(f.s.charAt(0)==="("?", sottinteso":"")+".";
+ function o(z,nome){var g=giusto(z);n++;r+=" "+ORD[n].charAt(0).toUpperCase()+ORD[n].slice(1)+" argomento, oggetto "+nome+": "+(g.c?g.t+", pronome debole, linea curva":g.p?(g.p+(g.p.slice(-1)==="'"?"":" ")+g.t+", preposizione \""+g.p+"\" nel pallino"):g.t)+"."}
+ if(f.d)o(f.d,"diretto");(f.i||[]).forEach(function(z){o(z,"indiretto")});return r}
+function voce(f){var d=el("div",null,"voce");d.appendChild(el("b","Come lo spieghi al prof: "));d.appendChild(document.createTextNode(aVoce(f)));return d}
+
+MOD.forEach(function(M,n){if(!M)return;var d=el("div");d.appendChild(disegna(n,{},{mini:1}));d.appendChild(document.createTextNode(n+". "+M.n+(M.x?", "+M.x:"")));$("tavola").appendChild(d)});
+
+var fatti={};
+function K(f,q){return"schemi|"+f.id+"|"+q}
+function fatto(f){return fatti[f.id]||!!Scintille.dati().fatti[K(f,"schema")]}
+var cur,st,tess,presa,scelti;
+function esito(t,ok){$("e").className="esito "+(ok?"ok":"no");$("e").textContent=t||""}
+function bott(t,fn,cl){var b=el("button",t,cl);b.onclick=fn;return b}
+function pulisci(){$("zona").innerHTML="";$("az").innerHTML=""}
+function lista(){var L=$("lista"),n=0;L.innerHTML="";GR.forEach(function(g,gi){L.appendChild(el("p",g,"gruppo"));var r=el("div",null,"elenco");F.forEach(function(f){if(f.g!==gi)return;var ok=fatto(f);if(ok)n++;var b=bott((ok?"✓ ":"")+f.f,function(){apri(f);$("lavoro").scrollIntoView({block:"start"})},ok?"ok":"");if(f===cur)b.setAttribute("aria-current","true"),b.style.borderColor="#c4005a";r.appendChild(b)});L.appendChild(r)});$("conta").textContent="Schemi fatti: "+n+" su "+F.length+". Scegli la frase che vuoi."}
+function apri(f){cur=f;esito("");$("fr").textContent=f.f;lista();passoVerbo()}
+function passoVerbo(){pulisci();scelti={};$("passo").textContent="1. Parti dal verbo: tocca tutte le parole che lo formano";
+ var r=el("div",null,"opz"),W=cur.f.replace(/\.$/,"").split(" ");W.forEach(function(w,n){var b=bott(w,function(){scelti[n]=!scelti[n];b.setAttribute("aria-pressed",scelti[n]?"true":"false")});b.setAttribute("aria-pressed","false");r.appendChild(b)});$("zona").appendChild(r);
+ $("az").appendChild(bott("Questo è il verbo",function(){var t=W.filter(function(w,n){return scelti[n]}).join(" ");if(!t){esito("Prima tocca il verbo.",false);return}
+  if(t===cur.v){esito("Giusto, il nucleo è \""+t+"\".",true);passoModello()}else{Scintille.togli(2,"schemi");esito(cur.v.indexOf(" ")>0&&cur.v.split(" ").indexOf(t)>=0?"Quasi: manca un pezzo. L'ausiliare e il participio sono un verbo solo.":"No. Cerca la parola che dice cosa succede, e prendi solo il verbo.",false)}},"p"))}
+function passoModello(){pulisci();$("passo").textContent="2. Di chi ha bisogno \""+cur.v+"\"? Scegli il disegno";
+ var r=el("div",null,"modelli");for(var n=1;n<=7;n++)(function(n){var b=bott(null,function(){if(n===cur.m){Scintille.aggiungi(5,"modello giusto",K(cur,"modello"));esito("Sì, modello "+n+": verbo "+MOD[n].n+(MOD[n].x?", "+MOD[n].x:"")+".",true);if(n===1)finito();else passoParole()}
+   else{Scintille.togli(2,"schemi");var A=MOD[n],B=MOD[cur.m],t=A.s+A.d+A.i<B.s+B.d+B.i?"No, manca qualcuno. Conta anche il soggetto sottinteso e i pronomi piccoli.":A.s+A.d+A.i>B.s+B.d+B.i?"No, ci sono troppi cerchi. Conta solo chi c'è nella frase.":"Il numero è giusto, ma guarda i pallini: c'è un oggetto senza preposizione? Allora è diretto.";esito(t,false)}});b.setAttribute("aria-label","Modello "+n+", "+MOD[n].s+" soggetto, "+MOD[n].d+" oggetti diretti, "+MOD[n].i+" oggetti indiretti");b.appendChild(disegna(n,{},{mini:1}));b.appendChild(document.createTextNode(n));r.appendChild(b)})(n);
+ $("zona").appendChild(r)}
+function passoParole(){st={v:cur.v};posti(cur.m).forEach(function(p){st[p.k]={}});presa=null;
+ var a=[],sol=soluzione(cur);for(var k in sol)if(k!=="v"){a.push(sol[k].t);if(sol[k].p)a.push(sol[k].p)}
+ tess=mischia(a.concat(cur.x||[])).map(function(t){return{t:t,u:false}});mostra()}
+function libera(k,parte){var q=st[k];if(q[parte]!=null){tess[q["_"+parte]].u=false;q[parte]=null}}
+function tocca(k,parte){var q=st[k];if(presa===null){if(q[parte]){libera(k,parte);mostra(null,k+"."+parte)}else esito("Prima tocca una tessera, poi il posto dove va.",false);return}
+ libera(k,parte);q[parte]=tess[presa].t;q["_"+parte]=presa;tess[presa].u=true;presa=null;esito("");mostra(null,k+"."+parte)}
+function mostra(seg,fuoco){pulisci();$("passo").textContent="3. Tocca una tessera, poi il posto dove va";
+ var Z=$("zona"),r=el("div",null,"opz");tess.forEach(function(t,n){if(t.u)return;var b=bott(t.t,function(){presa=presa===n?null:n;mostra()});b.setAttribute("aria-pressed",presa===n?"true":"false");r.appendChild(b)});Z.appendChild(r);
+ Z.appendChild(disegna(cur.m,st,{tocca:tocca,seg:seg,alt:"Schema da completare"}));
+ var li=el("div",null,"linee"),ind=0;posti(cur.m).forEach(function(p){if(p.k==="s")return;var d=el("div"),nome=p.k==="d"?"Diretto":MOD[cur.m].i>1?"Indiretto "+(++ind):"Indiretto";d.appendChild(el("b",nome+":"));
+  [["dritta",false],["curva",true]].forEach(function(z){var b=bott(z[0],function(){st[p.k].c=z[1];if(z[1]&&p.k!=="d")libera(p.k,"p");mostra()});b.setAttribute("aria-pressed",!!st[p.k].c===z[1]?"true":"false");d.appendChild(b)});li.appendChild(d)});Z.appendChild(li);
+ $("az").appendChild(bott("Controlla lo schema",controlla,"p"));
+ if(fuoco){var n=Z.querySelector('[data-k="'+fuoco+'"]');if(n)n.focus({preventScroll:true})}}
+function uguale(a,b){return a.t===b.t&&!!a.c===!!b.c&&(a.p||"")===(b.p||"")}
+function controlla(){var sol=soluzione(cur),vuoti=posti(cur.m).some(function(p){var q=st[p.k];return!q.t||(p.k.charAt(0)==="i"&&!q.c&&!q.p)});
+ if(vuoti){esito("C'è ancora un posto vuoto. Se è un pallino e la preposizione non c'è, forse la linea è curva.",false);return}
+ /* i due indiretti si possono scambiare */
+ if(sol.i1&&(uguale(st.i0,sol.i1)||uguale(st.i1,sol.i0))){var t=sol.i0;sol.i0=sol.i1;sol.i1=t}
+ var seg=[],msg=[];posti(cur.m).forEach(function(p){var a=st[p.k],b=sol[p.k];if(uguale(a,b))return;seg.push(p.k);
+  if(p.k==="s"&&"("+a.t+")"===b.t)msg.push("Il soggetto non è scritto nella frase: è sottinteso e va tra parentesi.");
+  else if(a.t===b.t&&!!a.c!==!!b.c)msg.push(b.c?"Pronome debole: la linea va curva.":"Qui la linea va dritta: la curva serve solo per i pronomi deboli.");
+  else if(b.c&&a.t&&a.t.split(" ")[0]===b.t.split(" ")[0])msg.push(p.k==="d"?"È un oggetto diretto: il significato va senza \"a\".":"Guarda bene cosa significa \""+b.t.split(" ")[0]+"\".");
+  else if(b.p&&a.t===b.p+(b.p.slice(-1)==="'"?"":" ")+b.t)msg.push("La preposizione sta fuori dal cerchio, nel pallino.");
+  else if(!b.c&&b.t.split(" ").length>1&&b.t.split(" ").slice(1).join(" ")===a.t)msg.push("\""+b.t+"\" sta tutto dentro il cerchio: "+(b.t.indexOf("dei ")===0?"\"dei\" qui vuol dire \"alcuni\", non è una preposizione.":"l'articolo va col nome."));
+  else msg.push("Ricontrolla "+(p.k==="s"?"il soggetto: chi fa l'azione, o chi piace?":p.k==="d"?"l'oggetto diretto: è quello senza preposizione.":"l'oggetto indiretto e il suo pallino."))});
+ if(seg.length){Scintille.togli(2,"schemi");esito(msg.filter(function(m,n){return msg.indexOf(m)===n}).join(" "),false);mostra(seg);return}
+ finito()}
+function finito(){fatti[cur.id]=1;pulisci();$("passo").textContent="Schema finito!";Scintille.aggiungi(5,"schema radiale",K(cur,"schema"));
+ var Z=$("zona");Z.appendChild(disegna(cur.m,soluzione(cur),{alt:aVoce(cur)}));Z.appendChild(voce(cur));esito("Perfetto. Adesso dillo a voce, come al prof.",true);lista();
+ if(F.every(function(f){return f.g===3||fatto(f)}))Scintille.medaglia("schemi");
+ $("az").appendChild(bott("Prossima frase",function(){var i=F.indexOf(cur),n=null;for(var j=1;j<=F.length;j++){var f=F[(i+j)%F.length];if(!fatto(f)){n=f;break}}apri(n||F[(i+1)%F.length])},"p"));
+ $("az").appendChild(bott("Rifai questa",function(){apri(cur)},"s"))}
+
+/* su carta */
+var coda=[],cb=0,cr=0,cq;
+function cartaVia(){coda=mischia(F.filter(function(f){return f.g===2})).concat(mischia(F.filter(function(f){return f.g===1})),mischia(F.filter(function(f){return f.g===0})),F.filter(function(f){return f.g===3}));cb=cr=0;cartaNuova()}
+function conta(){$("cc").textContent="Giusti: "+cb+". Da rifare: "+cr+". Frasi rimaste: "+coda.length+"."}
+function cartaNuova(){$("cs").innerHTML="";$("ca").innerHTML="";conta();if(!coda.length){$("cf").textContent="Finite tutte!";$("ca").appendChild(bott("Ricomincia",cartaVia,"p"));return}
+ cq=coda.shift();$("cf").textContent=cq.f;conta();$("ca").appendChild(bott("Mostra lo schema",cartaMostra,"p"));$("ca").appendChild(bott("Salta",function(){coda.push(cq);cartaNuova()},"s"))}
+function cartaMostra(){$("cs").appendChild(disegna(cq.m,soluzione(cq),{alt:aVoce(cq)}));$("cs").appendChild(voce(cq));$("ca").innerHTML="";
+ $("ca").appendChild(bott("Era giusto",function(){cb++;cartaNuova()},"p"));$("ca").appendChild(bott("Da rifare, torna dopo",function(){cr++;coda.splice(Math.min(3,coda.length),0,cq);cartaNuova()},"s"))}
+function modo(c){$("carta").hidden=!c;$("schermo").hidden=c;$("mC").setAttribute("aria-pressed",c?"true":"false");$("mS").setAttribute("aria-pressed",c?"false":"true")}
+$("mS").onclick=function(){modo(false)};$("mC").onclick=function(){modo(true);if(!cq)cartaVia()};
+Scintille.dopoDisegno=function(){if(cur)lista()};
+apri(F.filter(function(f){return!fatto(f)})[0]||F[0]);
+})();
+</script>
+</body>
+</html>
