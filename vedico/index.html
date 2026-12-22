@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione radici vediche</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione radici vediche della Scuola di Bedinburgh: algoritmo vedico per la radice quadrata dei quadrati perfetti spiegato dalla prof di matematica il 22/12, gruppi di due cifre, prima cifra, unità possibili, confronto con il quadrato del numero che finisce in 5; ripasso dei quadrati da 1 a 18 e dei cubi da 1 a 6 per il rientro di gennaio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+<style>
+.domanda{font:400 clamp(24px,5.5vw,40px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.numero{font:400 clamp(44px,10vw,72px)/1 Bangers,Impact,sans-serif;text-align:center;letter-spacing:.06em;margin:6px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px;min-width:64px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.ripasso li{margin:6px 0}
+.passo{font-weight:700;color:#c4005a;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Aritmetica · lezione del 22/12 · interrogazione al rientro</p>
+<h1>Missione <span>radici vediche</span></h1>
+<p>Oggi la prof ha spiegato il trucco vedico per trovare la radice di un quadrato perfetto senza le tavole. Al rientro si interroga sulle radici: qui lo alleni passo passo, poi la raffica dei quadrati da 1 a 18 e dei cubi da 1 a 6.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco" open><summary><b>Il trucco in 4 passi (esempio 961)</b></summary>
+<ol class="ripasso">
+<li><b>Gruppi di due da destra.</b> 9 | 61. Il gruppo a sinistra (9) ti dà la prima cifra, l'ultima cifra (1) ti dà le unità.</li>
+<li><b>Prima cifra.</b> Il quadrato più grande che sta dentro 9 è 3 × 3 = 9, quindi la radice è un 30 e qualcosa. Se il gruppo non è un quadrato perfetto (per esempio 68) prendi quello sotto: 64, cioè 8. È la stima per difetto.</li>
+<li><b>Unità possibili.</b> Quali numeri al quadrato finiscono come il numero? Finisce in 1: 1 o 9. In 4: 2 o 8. In 9: 3 o 7. In 6: 4 o 6. In 5: solo 5. In 0: solo 0. Per 961 le candidate sono 31 e 39.</li>
+<li><b>Il confronto col 5.</b> Fai il quadrato del numero di mezzo che finisce in 5: 35 × 35 = 1225. 961 è più piccolo, quindi la radice è quella più piccola: 31. Se fosse più grande, sarebbe quella più grande.</li>
+</ol>
+<p class="mut">Esempi della prof: 6889 fa 83 (85 × 85 = 7225, più grande), 2304 fa 48 (45 × 45 = 2025, più piccolo), 729 fa 27.</p>
+</details>
+<section class="blocco">
+<h3>Allenatore vedico</h3>
+<p class="mut">Un numero alla volta, un passo alla volta. 8 radici da trovare.</p>
+<div class="numero" id="n"></div>
+<p class="passo" id="p"></p>
+<div class="domanda" id="q"></div>
+<div class="opz" id="o"></div>
+<p class="esito" id="e" aria-live="polite"></p>
+<div class="barra"><div id="bar"></div></div>
+<p><button class="s" id="nuova">Ricomincia</button></p>
+</section>
+<section class="blocco">
+<h3>Raffica: quadrati da 1 a 18, cubi da 1 a 6</h3>
+<p class="mut">Il ripasso chiesto dalla prof per le vacanze. Quando sbagli la domanda torna dopo.</p>
+<div class="domanda" id="q2"></div>
+<div class="opz" id="o2"></div>
+<p class="esito" id="e2" aria-live="polite"></p>
+<div class="barra"><div id="bar2"></div></div>
+<p><button class="s" id="nuova2">Ricomincia</button></p>
+</section>
+</div>
+<footer class="piede"><a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var UNI={0:[0],1:[1,9],4:[2,8],5:[5],6:[4,6],9:[3,7]};
+var GIRI=8,fatti=0,r,N,sin,d,u,errori;
+function bottoni(el,lista,giusta,ok,spiega){
+ var o=$(el);o.innerHTML="";
+ lista.forEach(function(x){var b=document.createElement("button");b.textContent=x;b.onclick=function(){
+  if(String(x)===String(giusta)){ok()}
+  else{errori++;Scintille.togli(2,"aritmetica");$("e").className="esito no";$("e").textContent="No. "+spiega}
+ };o.appendChild(b)});
+}
+function nuovo(){
+ $("bar").style.width=(fatti/GIRI*100)+"%";
+ if(fatti>=GIRI){$("n").textContent="Fatto!";$("p").textContent="";$("q").textContent="8 radici trovate col metodo vedico";$("o").innerHTML="";$("e").className="esito ok";$("e").textContent="Al rientro, se ti interroga sulle radici, sai già come fare.";Scintille.aggiungi(30,"missione radici vediche","vedico-fine");Scintille.medaglia("vedico");return}
+ do{r=11+Math.floor(Math.random()*89)}while(r%10===0&&Math.random()<.7);
+ N=r*r;sin=Math.floor(N/100);d=Math.floor(r/10);u=r%10;errori=0;
+ $("n").textContent=(sin+" | "+String(N%100).padStart(2,"0"));
+ passo1();
+}
+function passo1(){
+ $("p").textContent="Passo 1 di 3";$("q").textContent="Prima cifra: qual è il quadrato più grande che sta dentro "+sin+"?";$("e").textContent="";
+ bottoni("o",[1,2,3,4,5,6,7,8,9],d,function(){$("e").className="esito ok";$("e").textContent="Giusto: "+d+" × "+d+" = "+(d*d)+", sta dentro "+sin+". La radice è un "+(d*10)+" e qualcosa.";setTimeout(passo2,1500)},
+ "Cerca il numero che al quadrato è il più vicino a "+sin+" senza superarlo.");
+}
+function passo2(){
+ var ult=N%10,c=UNI[ult];
+ $("p").textContent="Passo 2 di 3";$("q").textContent="Il numero finisce in "+ult+": quali unità può avere la radice?";$("e").textContent="";
+ var scelte=["1 o 9","2 o 8","3 o 7","4 o 6","solo 5","solo 0"];
+ var giusta=c.length===1?"solo "+c[0]:c[0]+" o "+c[1];
+ bottoni("o",scelte,giusta,function(){$("e").className="esito ok";$("e").textContent="Giusto: le candidate sono "+c.map(function(x){return d*10+x}).join(" e ")+".";setTimeout(c.length===1?fine:passo3,1500)},
+ "Pensa a quali numeri da 0 a 9, moltiplicati per se stessi, finiscono in "+ult+".");
+}
+function passo3(){
+ var m=d*10+5,mq=m*m,c=UNI[N%10],giusta=N<mq?d*10+c[0]:d*10+c[1];
+ $("p").textContent="Passo 3 di 3";$("q").textContent=m+" × "+m+" = "+mq+". Allora la radice di "+N+" è...";$("e").textContent="";
+ bottoni("o",[d*10+c[0],d*10+c[1]],giusta,fine,N<mq?N+" è più piccolo di "+mq+", quindi prendi la candidata più piccola.":N+" è più grande di "+mq+", quindi prendi la candidata più grande.");
+}
+function fine(){
+ fatti++;$("e").className="esito ok";$("e").textContent="Radice di "+N+" = "+r+". Prova: "+r+" × "+r+" = "+N+".";
+ if(errori===0)Scintille.aggiungi(5,"aritmetica","vedico|"+N);
+ setTimeout(nuovo,2000);
+}
+$("nuova").onclick=function(){fatti=0;nuovo()};nuovo();
+
+var D=[];
+for(var i=1;i<=18;i++)D.push([i+" alla seconda",i*i]);
+for(var k=1;k<=6;k++)D.push([k+" alla terza",k*k*k]);
+function sbagliate(v){var s={};while(Object.keys(s).length<2){var x=v+(Math.floor(Math.random()*7)-3)*(v>50?Math.max(1,Math.round(v/40)):1);if(x>0&&x!==v)s[x]=1}return Object.keys(s).map(Number)}
+var coda=[],att,giuste=0;
+function parti(){coda=mischia(D.slice());giuste=0;prossima()}
+function prossima(){$("bar2").style.width=(giuste/D.length*100)+"%";
+ if(!coda.length){$("q2").textContent="Raffica finita!";$("o2").innerHTML="";$("e2").className="esito ok";$("e2").textContent="Quadrati fino a 18 e cubi fino a 6: tutti tuoi.";Scintille.aggiungi(20,"raffica quadrati e cubi","vedico-raffica");return}
+ att=coda.shift();$("q2").textContent=att[0]+" fa...";$("e2").textContent="";var o=$("o2");o.innerHTML="";
+ mischia([att[1]].concat(sbagliate(att[1]))).forEach(function(v){var b=document.createElement("button");b.textContent=v;b.onclick=function(){
+  if(v===att[1]){giuste++;$("e2").className="esito ok";$("e2").textContent="Giusto! "+att[0]+" = "+att[1]+".";Scintille.aggiungi(2,"aritmetica","quadrati18|"+att[0]);setTimeout(prossima,1000)}
+  else{Scintille.togli(2,"aritmetica");$("e2").className="esito no";$("e2").textContent="No, "+att[0]+" = "+att[1]+". Torna fra poco.";coda.splice(Math.min(3,coda.length),0,att);setTimeout(prossima,2200)}
+ };o.appendChild(b)});
+}
+$("nuova2").onclick=parti;parti();
+})();
+</script>
+</body>
+</html>
