@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione baricentro</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione baricentro della Scuola di Bedinburgh: ripasso di scienze della lezione del 23/12, equilibrio dei corpi, risultante e forza equilibrante, baricentro e linee di simmetria, equilibrio stabile, instabile e indifferente, base d'appoggio, corpi omogenei ed eterogenei, pag. 122.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5.5vw,40px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.ripasso li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Scienze · lezione del 23/12 · compiti per il rientro (pag. 122, 134, 137)</p>
+<h1>Missione <span>baricentro</span></h1>
+<p>L'ultima lezione prima di Natale: perché le cose stanno in piedi e perché cadono. Forze che si annullano, il baricentro, i tre tipi di equilibrio e la base d'appoggio. Qui ripassi tutto prima di fare gli esercizi di pagina 137.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco" open><summary><b>Le 6 cose da sapere</b></summary>
+<ol class="ripasso">
+<li><b>Equilibrio.</b> Un corpo è in equilibrio quando sta fermo e resta fermo col passare del tempo. Succede se la somma delle forze che agiscono su di lui è zero: il libro sul tavolo sta fermo perché il tavolo spinge in su (reazione vincolare) quanto il peso tira in giù.</li>
+<li><b>Risultante ed equilibrante.</b> Se due forze tirano un oggetto in due direzioni diverse, la risultante è la diagonale del parallelogramma. Per tenerlo fermo serve una forza uguale e contraria alla risultante: si chiama equilibrante.</li>
+<li><b>Il baricentro.</b> È il punto dove si concentra il peso di tutto il corpo (centro di gravità). In una figura regolare e omogenea sta dove si incrociano le linee di simmetria. In una figura irregolare lo trovi appendendola da punti diversi e tracciando le verticali: dove si incrociano, c'è il baricentro.</li>
+<li><b>Stabile, instabile, indifferente.</b> Stabile: lo sposti un po' e torna com'era (cartoncino appeso sopra il baricentro). Instabile: lo sposti e si allontana ancora di più, cade (appeso sotto il baricentro). Indifferente: resta fermo in qualsiasi nuova posizione (appeso proprio nel baricentro).</li>
+<li><b>Base d'appoggio.</b> Un oggetto sta in piedi finché la verticale del baricentro cade dentro la base d'appoggio (per il tavolo, la figura che unisce le quattro gambe). Se esce, cade: è il trucco della torre inclinata. Allargare la base aiuta.</li>
+<li><b>Omogeneo o eterogeneo.</b> Omogeneo: fatto tutto uguale, il baricentro è al centro. Se una parte pesa di più, il baricentro si sposta verso quella parte: l'acqua nella lattina lo abbassa e la lattina sta inclinata; l'uccellino equilibrista ha i pesi nelle ali. Attenzione: forze a somma zero sono necessarie ma non sempre bastano, il corpo può ruotare.</li>
+</ol></details>
+<section class="blocco">
+<h3>Interrogazione a raffica</h3>
+<p class="mut">20 domande. Quando sbagli ti spiego e la domanda torna dopo.</p>
+<div class="domanda" id="q"></div>
+<div class="opz" id="o"></div>
+<p class="esito" id="e" aria-live="polite"></p>
+<div class="barra"><div id="bar"></div></div>
+<p><button class="s" id="nuova">Ricomincia</button></p>
+</section>
+</div>
+<footer class="piede"><a href="/forze/">Ripassa anche le forze: Missione forze</a> · <a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var D=[
+ ["Un corpo è in equilibrio quando...",["sta fermo e resta fermo nel tempo","si muove piano","cade dritto"],"Fermo e resta fermo col passare del tempo."],
+ ["Perché ci sia equilibrio, la somma delle forze deve essere...",["zero","più grande del peso","uguale al peso"],"Zero: le forze si annullano a vicenda."],
+ ["Il libro sul tavolo sta fermo perché...",["il tavolo spinge in su quanto il peso tira in giù","il libro non ha peso","l'aria lo tiene su"],"È la reazione vincolare del tavolo, uguale e contraria al peso."],
+ ["Due forze tirano una scatola in due direzioni. La risultante è...",["la diagonale del parallelogramma","la forza più grande","la somma delle due lunghezze"],"Si disegna il parallelogramma con le due forze: la diagonale è la risultante."],
+ ["La forza che tiene fermo un oggetto tirato da due forze si chiama...",["equilibrante","risultante","attrito"],"Equilibrante: uguale e contraria alla risultante."],
+ ["Il baricentro è...",["il punto dove si concentra il peso del corpo","il punto più alto del corpo","il punto dove lo tocchi"],"Si chiama anche centro di gravità."],
+ ["In un rettangolo di cartoncino omogeneo il baricentro sta...",["dove si incrociano le linee di simmetria","in un angolo","sul lato più lungo"],"Figura regolare e omogenea: incrocio delle linee di simmetria."],
+ ["Una linea di simmetria divide la figura in...",["due parti uguali e speculari","due parti qualsiasi","tre parti"],"Come guardarsi allo specchio: metà uguale all'altra."],
+ ["Quante linee di simmetria ha un cerchio?",["infinite","due","nessuna"],"Infinite: ogni diametro è una linea di simmetria."],
+ ["Come trovi il baricentro di una figura irregolare?",["la appendi da punti diversi e tracci le verticali","misuri il lato più lungo","la pesi sulla bilancia"],"Dove le verticali si incrociano, c'è il baricentro."],
+ ["Lo sposti di poco e torna com'era: l'equilibrio è...",["stabile","instabile","indifferente"],"Stabile: tende a tornare nella posizione di prima."],
+ ["Lo sposti di poco e si allontana ancora di più: l'equilibrio è...",["instabile","stabile","indifferente"],"Instabile: perde l'equilibrio definitivamente."],
+ ["Lo sposti e resta fermo nella nuova posizione: l'equilibrio è...",["indifferente","stabile","instabile"],"Indifferente: non torna e non si allontana."],
+ ["Il cartoncino appeso proprio nel suo baricentro è in equilibrio...",["indifferente","instabile","stabile"],"In qualsiasi posizione lo metti, resta lì."],
+ ["Un oggetto resta in piedi finché la verticale del baricentro...",["cade dentro la base d'appoggio","tocca il soffitto","esce dalla base d'appoggio"],"Se esce dalla base d'appoggio, l'oggetto cade."],
+ ["La base d'appoggio di un tavolo è...",["la figura che unisce le quattro gambe","solo una gamba","il piano del tavolo"],"Una linea immaginaria che unisce le quattro gambe."],
+ ["Per far stare inclinata la torre senza farla cadere puoi...",["allargare la base","alzarla","toglierle il baricentro"],"Base più larga: la verticale del baricentro resta dentro."],
+ ["Un corpo omogeneo è...",["fatto tutto uguale, senza parti più pesanti","fatto di due materiali","sempre rotondo"],"Se una parte pesa di più è eterogeneo e il baricentro si sposta verso quella parte."],
+ ["Metti un po' d'acqua in fondo alla lattina: il baricentro...",["si abbassa e la lattina è più stabile","si alza","sparisce"],"La massa in basso abbassa il baricentro: la lattina riesce a stare inclinata."],
+ ["Forze a somma zero bastano sempre per l'equilibrio?",["no, il corpo può ruotare","sì, sempre","solo se il corpo è pesante"],"Sono necessarie ma non sempre sufficienti: della rotazione (momento o coppia) si parla nella prossima lezione."]];
+var coda=[],att,giuste=0;
+function parti(){coda=mischia(D.slice());giuste=0;prossima()}
+function prossima(){$("bar").style.width=(giuste/D.length*100)+"%";
+ if(!coda.length){$("q").textContent="Interrogazione finita!";$("o").innerHTML="";$("e").className="esito ok";$("e").textContent="Le hai fatte tutte. Adesso gli esercizi di pagina 137 sono in discesa.";Scintille.aggiungi(30,"missione baricentro","baricentro-fine");Scintille.medaglia("baricentro");return}
+ att=coda.shift();$("q").textContent=att[0];$("e").textContent="";var o=$("o");o.innerHTML="";
+ mischia(att[1].slice()).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){
+  if(r===att[1][0]){giuste++;$("e").className="esito ok";$("e").textContent="Giusto! "+att[2];Scintille.aggiungi(2,"scienze","baricentro|"+att[0]);setTimeout(prossima,1300)}
+  else{Scintille.togli(2,"scienze");$("e").className="esito no";$("e").textContent="No. "+att[2]+" Torna fra poco.";coda.splice(Math.min(3,coda.length),0,att);setTimeout(prossima,2600)}
+ };o.appendChild(b)});
+}
+$("nuova").onclick=parti;parti();
+})();
+</script>
+</body>
+</html>
