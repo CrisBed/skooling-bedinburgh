@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location.hostname)) {
+  location.replace("https://skooling.bedinburgh.net" + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano delle vacanze</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Piano delle vacanze di Natale di Gabriel: 7 mattine dal 28/12/2026 al 5/01/2027, alle 9:30, tre blocchi da mezz'ora con compiti, letture, scrittura ed extra, spunte salvate e Scintille.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.giorno{margin:18px 0}
+.giorno.oggi{outline:4px solid var(--giallo,#ffd400);outline-offset:4px}
+.giorno h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.giorno .stato{font-size:15px;font-weight:700;border-radius:999px;padding:2px 12px;background:#eee}
+.giorno.fatto .stato{background:var(--verde,#3c3);color:#fff}
+.blocco-v{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:2px dashed #ddd}
+.blocco-v:first-of-type{border-top:0}
+.blocco-v input{width:30px;height:30px;flex:none;margin-top:2px;accent-color:#2a2}
+.blocco-v .ora{font-weight:700;display:block}
+.blocco-v.fatto .testo{opacity:.55;text-decoration:line-through}
+.blocco-v a{font-weight:700}
+.legenda li{margin:4px 0}
+.barra{height:16px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="https://bedinburgh.net/">Bedinburgh</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Vacanze di Natale · dal 28/12 al 5/01 · si torna giovedì 7/01</p>
+<h1>Piano delle <span>vacanze</span></h1>
+<p>Sette mattine, alle 9:30. Ogni mattina tre blocchi da mezz'ora, con una pausa di 5 minuti fra uno e l'altro: un compito, poi una lettura o un testo, poi un extra. Spunta ogni blocco quando l'hai finito: vale 5 Scintille. Con tutte e sette le mattine prendi la medaglia Campione delle Vacanze. Domeniche, Capodanno e Befana sono liberi.</p>
+</header>
+<div id="scintille"></div>
+<section class="blocco">
+<h3>A che punto sei</h3>
+<p id="conto" class="mut"></p>
+<div class="barra"><div id="bar"></div></div>
+</section>
+<details class="blocco"><summary><b>Come funziona</b></summary>
+<ol class="legenda">
+<li><b>9:30 a 10:00</b>, primo blocco: il compito che scade prima.</li>
+<li><b>10:05 a 10:35</b>, secondo blocco: inglese, lettura o un testo da scrivere.</li>
+<li><b>10:40 a 11:10</b>, terzo blocco: l'extra o il gioco di ripasso.</li>
+<li>Se un blocco non lo finisci, lo recuperi il giorno dopo prima di cominciare.</li>
+<li>I numeri degli esercizi guardali sempre sul diario: in classe a volte non si sentivano bene.</li>
+<li>Il film e la musica per il Book talk li scegli tu, anche il pomeriggio o la sera.</li>
+</ol></details>
+<div id="giorni"></div>
+</div>
+<footer class="piede"><a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script>
+(function(){
+var P=[
+ ["2026-12-28","Lunedì 28/12",[
+  ["Aritmetica, per giovedì 7/01","Quadrati da 1 a 18 e cubi da 1 a 6: scrivili sul quaderno, poi dilli a voce senza guardare. Finisci con la <a href=\"/vedico/\">Missione radici vediche</a>."],
+  ["Inglese, libro delle vacanze","Con papà entra in Oxford Learners Bookshelf, nella Step Up 1 collection, e scarica The Mystery of Manor Hall. Comincia ad ascoltarlo: 25 minuti."],
+  ["Extra, diario delle vacanze","Scrivi 8 righe sul tuo Natale. Da gennaio il prof vuole testi brevi curati: rileggi e controlla accenti, apostrofi e punti."]]],
+ ["2026-12-29","Martedì 29/12",[
+  ["Aritmetica, per giovedì 7/01","Gli esercizi della prof con il trucco vedico: radice di 784, 3136 e 15376. Poi la prima metà degli esercizi del libro (numeri sul diario)."],
+  ["Tecnologia, per giovedì 7/01","Finisci pagina 225."],
+  ["Book talk, note delle vacanze","Scegli il libro, il film e la musica. Scrivi le 2 righe sul libro. Poi 10 minuti di lettura libera."]]],
+ ["2026-12-30","Mercoledì 30/12",[
+  ["Aritmetica, per giovedì 7/01","La seconda metà degli esercizi del libro. Poi ripassa i trucchi dei quadrati che finiscono in 5 e in 0 con la <a href=\"/erone/\">Missione Erone</a>."],
+  ["Tecnologia, per giovedì 7/01","Finisci pagina 228."],
+  ["Extra, inglese","Continua ad ascoltare The Mystery of Manor Hall. Poi scrivi 6 domande sulle tue vacanze con when, why, where, who, what time e how, con la risposta (Where did you go? I went to...)."]]],
+ ["2026-12-31","Giovedì 31/12",[
+  ["Geometria, per venerdì 8/01","Esercizi sui triangoli sul quaderno, la prima metà (numeri sul diario: si sentivano 35, 160, 187)."],
+  ["Scienze, per la prossima lezione","Gioca la <a href=\"/baricentro/\">Missione baricentro</a>, poi rileggi pagina 122."],
+  ["Book talk e lettura","Scrivi le 2 righe sulla musica che hai scelto. Poi 15 minuti di lettura libera."]]],
+ ["2027-01-02","Sabato 2/01",[
+  ["Geometria, per venerdì 8/01","La seconda metà degli esercizi sui triangoli (si sentivano 195, 216, 224), il gioco 1 di pagina 76 e il Sudoku."],
+  ["Inglese, libro delle vacanze","Finisci di ascoltare The Mystery of Manor Hall e leggi il chapter one."],
+  ["Extra, diario delle vacanze","Scrivi le 3 righe sul film per il Book talk e 8 righe sul tuo Capodanno. Rileggi tutto."]]],
+ ["2027-01-04","Lunedì 4/01",[
+  ["Scienze, per la prossima lezione","Esercizi da 1 a 11 di pagina 137 e quelli di pagina 134 (numeri sul diario)."],
+  ["Antologia, per lunedì 11/01","Il testo di paura: ricopialo in bella, a mano o al computer. Tieni anche la bozza: servono tutte e due per il voto."],
+  ["Arte, per lunedì 11/01","Comincia il Capolettera dipinto ad acrilico."]]],
+ ["2027-01-05","Martedì 5/01",[
+  ["Arte, per lunedì 11/01","Finisci il Capolettera. Poi sottolinea le parti importanti delle due pagine sui monasteri e leggi bene \"A colpo d'occhio\" a pagina 17, la sintesi del romanico."],
+  ["Storia, verifica al rientro","Rileggi la sintesi dei capitoli 4 e 5 e gioca la <a href=\"/seicento/\">Missione Seicento</a>."],
+  ["Si torna giovedì","Disegno tecnico: tavole con nome, cognome e titolo nella cartellina, il logo portato avanti. Zaino per giovedì 7/01: aritmetica e tecnologia. Extra: 5 frasi della <a href=\"/schemi/\">Missione schemi radiali</a>."]]]
+];
+var ORE=["9:30 a 10:00","10:05 a 10:35","10:40 a 11:10"];
+var box=document.getElementById("giorni");
+function fatti(){try{return (window.Scintille&&Scintille.dati().fatti)||{}}catch(e){return {}}}
+function chiave(d,i){return "vacanze|"+d+"|"+i}
+var oggi=new Date(),y=oggi.getFullYear(),m=("0"+(oggi.getMonth()+1)).slice(-2),g=("0"+oggi.getDate()).slice(-2),iso=y+"-"+m+"-"+g;
+function disegna(){
+ var f=fatti(),tot=0,ok=0,giorniOk=0;box.innerHTML="";
+ P.forEach(function(G){
+  var sez=document.createElement("section");sez.className="blocco giorno"+(G[0]===iso?" oggi":"");
+  var nOk=0;G[2].forEach(function(b,i){if(f[chiave(G[0],i)])nOk++});
+  if(nOk===3){sez.className+=" fatto";giorniOk++}
+  tot+=3;ok+=nOk;
+  sez.innerHTML="<h3><span>"+G[1]+(G[0]===iso?" · oggi":"")+"</span><span class=\"stato\">"+(nOk===3?"Fatto!":nOk+" su 3")+"</span></h3>";
+  G[2].forEach(function(b,i){
+   var k=chiave(G[0],i),r=document.createElement("div");r.className="blocco-v"+(f[k]?" fatto":"");
+   r.innerHTML="<input type=\"checkbox\""+(f[k]?" checked disabled":"")+"><span class=\"testo\"><span class=\"ora\">"+ORE[i]+" · "+b[0]+"</span>"+b[1]+"</span>";
+   var c=r.querySelector("input");
+   c.addEventListener("change",function(){if(!c.checked)return;c.disabled=true;
+    if(window.Scintille)Scintille.aggiungi(5,"vacanze, "+G[1],k);
+    setTimeout(function(){var f2=fatti(),tutti=true;P.forEach(function(H){H[2].forEach(function(x,j){if(!f2[chiave(H[0],j)])tutti=false})});
+     if(tutti&&window.Scintille)Scintille.medaglia("vacanze");disegna()},300)});
+   sez.appendChild(r)});
+  box.appendChild(sez)});
+ document.getElementById("conto").textContent=ok+" blocchi su "+tot+" fatti, "+giorniOk+" mattine complete su 7.";
+ document.getElementById("bar").style.width=(ok/tot*100)+"%";
+}
+disegna();
+setTimeout(disegna,2500);
+var q=document.querySelector(".giorno.oggi");if(q)setTimeout(function(){q.scrollIntoView({behavior:"smooth",block:"start"})},400);
+})();
+</script>
+</body>
+</html>
