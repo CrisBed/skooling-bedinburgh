@@ -8,11 +8,11 @@ if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Scintille e la gabbia del furetto · Scuola di Bedinburgh</title>
+<title>Le Scintille e i tuoi traguardi · Scuola di Bedinburgh</title>
 <meta name="robots" content="noindex">
 <script src="/accesso.js"></script>
 <script src="/scintille.js"></script>
-<meta name="description" content="Le Scintille di Gabriel confrontate col prezzo di ogni pezzo della gabbia del furetto. Ogni pezzo si accende quando le Scintille bastano.">
+<meta name="description" content="Le Scintille di Gabriel confrontate col prezzo dei pezzi: gabbia del furetto, bici da rimettere a nuovo e BMX, ognuna col suo punteggio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -52,20 +52,30 @@ li.acceso .barra div{background:#2ECC71}
 .storia{margin:0;padding-left:1.2em;font-size:16px}
 .storia .piu{color:#1a8f5a;font-weight:700}.storia .meno{color:#c0003c;font-weight:700}
 .nota{font-size:15px;color:#444;margin-top:10px}
+.scelte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.scelte button{font:400 24px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em;background:var(--bianco);color:#222;border:var(--bordo);border-radius:16px;box-shadow:4px 4px 0 #222;padding:12px 8px;cursor:pointer;min-height:64px}
+.scelte button[aria-pressed=true]{background:var(--rosa)}
+.scelte small{display:block;font:700 15px "Comic Neue",system-ui,sans-serif;letter-spacing:0;margin-top:4px}
+#attivo button{font:400 22px Bangers,Impact,sans-serif;letter-spacing:.03em;background:var(--verde);color:#222;border:3px solid #222;border-radius:12px;box-shadow:3px 3px 0 #222;padding:8px 16px;cursor:pointer}
+#attivo{margin:4px 0 10px;font-weight:700}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="top"><a href="https://bedinburgh.net/">BEDINBURGH</a><nav><a href="/">Scuola</a><a href="https://bedinburgh.net/carte/">Carte</a></nav></div>
 <main>
-<h1>Le Scintille e la gabbia del furetto</h1>
+<h1>Le Scintille e i tuoi traguardi</h1>
 <div class="conto">
 <div class="grande" id="tot">0 Scintille</div>
-<p><b>Come funziona:</b> 1 euro = 10 Scintille. Ogni pezzo della gabbia si accende quando le tue Scintille arrivano al suo prezzo. Ogni risposta giusta la prima volta: +5 Scintille. Rifatta giusta: 0. Ogni errore: -2. Bonus: 10 giuste nuove di fila senza errori +20, e ogni tanto arriva a sorpresa la Scintilla d'oro, +10. Vale per tutti i giochi. Oltre la scuola (cose che servono nella vita): ogni risposta giusta nuova +10 e lezione finita +30.</p>
+<p><b>Come funziona:</b> hai tre traguardi, ognuno col suo punteggio. Scegli tu per quale giocare. 1 euro = 10 Scintille. Ogni risposta giusta la prima volta: +3. Rifatta giusta: 0. <b>Ogni errore: -5</b>, quindi pensa prima di rispondere. Se il traguardo scelto è vuoto, le Scintille si tolgono dagli altri. Bonus: 10 giuste nuove di fila senza errori +10, e ogni tanto arriva la Scintilla d'oro, +5. Oltre la scuola: ogni risposta giusta nuova +6 e lezione finita +15.</p>
 </div>
 
+<div class="scelte" id="scelte" role="group" aria-label="Traguardi"></div>
 <div class="duo">
-<section class="box" aria-label="Disegno della gabbia del furetto">
-<h2>La gabbia grande</h2>
+<section class="box" aria-label="Disegno del traguardo">
+<h2 id="titolo"></h2>
+<p id="attivo"></p>
+<div data-vista="furetto">
 <svg viewBox="0 0 600 600" role="img" aria-labelledby="titolo-gabbia">
 <title id="titolo-gabbia">Gabbia grande a tre piani per il furetto, con tutti gli accessori. I pezzi raggiunti con le Scintille sono illuminati.</title>
 <!-- pavimento -->
@@ -146,13 +156,53 @@ li.acceso .barra div{background:#2ECC71}
 </g>
 </svg>
 <p class="nota">Disegno della gabbia Ferplast Furet XL (80 x 75 x 86 cm, tre piani) con tutti gli accessori. Si illumina pezzo per pezzo.</p>
+</div>
+<div data-vista="bici" hidden>
+<svg viewBox="0 110 600 490" role="img" aria-label="La bici da rimettere a nuovo. I pezzi raggiunti con le Scintille sono illuminati.">
+<rect x="0" y="500" width="600" height="100" fill="#e9d9a8"/>
+<circle cx="165" cy="400" r="92" fill="none" stroke="#8a8a8a" stroke-width="12"/><path d="M165 400 L242 400 M165 400 L236 430 M165 400 L220 455 M165 400 L195 471 M165 400 L165 477 M165 400 L135 471 M165 400 L110 455 M165 400 L94 430 M165 400 L88 400 M165 400 L94 370 M165 400 L110 345 M165 400 L135 329 M165 400 L165 323 M165 400 L195 329 M165 400 L220 345 M165 400 L236 370 " stroke="#aaa" stroke-width="2"/><circle cx="165" cy="400" r="79" fill="none" stroke="#444" stroke-width="4"/><circle cx="165" cy="400" r="8" fill="#444"/><circle cx="450" cy="400" r="92" fill="none" stroke="#8a8a8a" stroke-width="12"/><path d="M450 400 L527 400 M450 400 L521 430 M450 400 L505 455 M450 400 L480 471 M450 400 L450 477 M450 400 L420 471 M450 400 L395 455 M450 400 L379 430 M450 400 L373 400 M450 400 L379 370 M450 400 L395 345 M450 400 L420 329 M450 400 L450 323 M450 400 L480 329 M450 400 L505 345 M450 400 L521 370 " stroke="#aaa" stroke-width="2"/><circle cx="450" cy="400" r="79" fill="none" stroke="#444" stroke-width="4"/><circle cx="450" cy="400" r="8" fill="#444"/>
+<g class="pezzo" data-id="copertoni"><circle cx="165" cy="400" r="92" fill="none" stroke="#111" stroke-width="15"/><circle cx="165" cy="400" r="99" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="8 7"/><circle cx="450" cy="400" r="92" fill="none" stroke="#111" stroke-width="15"/><circle cx="450" cy="400" r="99" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="8 7"/></g>
+<path d="M165 400 L235 250 L400 235 L290 400 Z M165 400 L290 400 L225 225" fill="none" stroke="#222" stroke-width="20" stroke-linejoin="round"/><path d="M165 400 L235 250 L400 235 L290 400 Z M165 400 L290 400 L225 225" fill="none" stroke="#a9b4c2" stroke-width="13" stroke-linejoin="round"/>
+<path d="M392 195 L408 265 L450 400" fill="none" stroke="#222" stroke-width="18" stroke-linecap="round"/><path d="M392 195 L408 265 L450 400" fill="none" stroke="#c9c9c9" stroke-width="11" stroke-linecap="round"/>
+<g class="pezzo" data-id="vernice"><path d="M165 400 L235 250 L400 235 L290 400 Z M165 400 L290 400 L225 225" fill="none" stroke="#1a1a2e" stroke-width="14" stroke-linejoin="round"/><path d="M165 400 L235 250 M165 400 L290 400" fill="none" stroke="#FF2E88" stroke-width="14" stroke-linecap="round"/><path d="M392 195 L408 265 L450 400" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g>
+<path d="M190 218 H258 Q262 230 240 232 H200 Z" fill="#333" stroke="#222" stroke-width="3"/>
+<path d="M392 195 L386 172 L430 160" fill="none" stroke="#333" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="290" cy="400" r="30" fill="#ddd" stroke="#222" stroke-width="4"/><path d="M290 400 L322 446" stroke="#222" stroke-width="9" stroke-linecap="round"/>
+<g class="pezzo" data-id="catena"><path d="M165 382 L290 370 M165 418 L290 430" stroke="#5a5f66" stroke-width="7" stroke-dasharray="7 3"/></g>
+<g class="pezzo" data-id="pignoni"><circle cx="165" cy="400" r="22" fill="#d6dbe2" stroke="#222" stroke-width="4" stroke-dasharray="6 3"/><circle cx="165" cy="400" r="12" fill="#9aa3ae" stroke="#222" stroke-width="3"/></g>
+<g class="pezzo" data-id="pattini"><rect x="196" y="300" width="28" height="13" rx="4" fill="#ff7a3d" stroke="#222" stroke-width="3" transform="rotate(25 210 306)"/><rect x="410" y="300" width="28" height="13" rx="4" fill="#ff7a3d" stroke="#222" stroke-width="3" transform="rotate(-18 424 306)"/></g>
+<g class="pezzo" data-id="cavi"><path d="M418 164 Q470 190 424 300 M400 170 Q330 190 300 246 Q250 262 212 300" fill="none" stroke="#00A6D6" stroke-width="5" stroke-linecap="round"/></g>
+<g class="pezzo" data-id="extra"><path d="M414 164 L444 156" stroke="#FF2E88" stroke-width="17" stroke-linecap="round"/><rect x="302" y="442" width="46" height="13" rx="4" fill="#FF2E88" stroke="#222" stroke-width="3"/></g>
+<g class="pezzo" data-id="sgrassatore"><rect x="40" y="522" width="44" height="60" rx="8" fill="#2ECC71" stroke="#222" stroke-width="4"/><path d="M50 522 V506 H74 V522 M74 508 H88" fill="none" stroke="#222" stroke-width="5"/></g>
+<g class="pezzo" data-id="primer"><rect x="110" y="516" width="38" height="68" rx="7" fill="#b9c0c9" stroke="#222" stroke-width="4"/><rect x="120" y="502" width="18" height="14" rx="3" fill="#fff" stroke="#222" stroke-width="3"/></g>
+<g class="pezzo" data-id="vernice"><rect x="172" y="516" width="38" height="68" rx="7" fill="#1a1a2e" stroke="#222" stroke-width="4"/><rect x="182" y="502" width="18" height="14" rx="3" fill="#fff" stroke="#222" stroke-width="3"/><rect x="222" y="516" width="38" height="68" rx="7" fill="#FF2E88" stroke="#222" stroke-width="4"/><rect x="232" y="502" width="18" height="14" rx="3" fill="#fff" stroke="#222" stroke-width="3"/></g>
+</svg>
+<p class="nota">La bici presa in magazzino. Ogni pezzo nuovo la cambia, fino a nero e rosa. Prima si controlla se la misura ti va bene.</p>
+</div>
+<div data-vista="bmx" hidden>
+<svg viewBox="0 0 600 600" role="img" aria-label="La BMX con casco e protezioni. I pezzi raggiunti con le Scintille sono illuminati.">
+<rect x="0" y="495" width="600" height="105" fill="#e9d9a8"/>
+<g class="pezzo" data-id="bmx"><circle cx="175" cy="410" r="74" fill="none" stroke="#8a8a8a" stroke-width="12"/><path d="M175 410 L237 410 M175 410 L232 434 M175 410 L219 454 M175 410 L199 467 M175 410 L175 472 M175 410 L151 467 M175 410 L131 454 M175 410 L118 434 M175 410 L113 410 M175 410 L118 386 M175 410 L131 366 M175 410 L151 353 M175 410 L175 348 M175 410 L199 353 M175 410 L219 366 M175 410 L232 386 " stroke="#aaa" stroke-width="2"/><circle cx="175" cy="410" r="64" fill="none" stroke="#444" stroke-width="4"/><circle cx="175" cy="410" r="8" fill="#444"/><circle cx="440" cy="410" r="74" fill="none" stroke="#8a8a8a" stroke-width="12"/><path d="M440 410 L502 410 M440 410 L497 434 M440 410 L484 454 M440 410 L464 467 M440 410 L440 472 M440 410 L416 467 M440 410 L396 454 M440 410 L383 434 M440 410 L378 410 M440 410 L383 386 M440 410 L396 366 M440 410 L416 353 M440 410 L440 348 M440 410 L464 353 M440 410 L484 366 M440 410 L497 386 " stroke="#aaa" stroke-width="2"/><circle cx="440" cy="410" r="64" fill="none" stroke="#444" stroke-width="4"/><circle cx="440" cy="410" r="8" fill="#444"/><circle cx="175" cy="410" r="74" fill="none" stroke="#111" stroke-width="15"/><circle cx="175" cy="410" r="81" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="8 7"/><circle cx="440" cy="410" r="74" fill="none" stroke="#111" stroke-width="15"/><circle cx="440" cy="410" r="81" fill="none" stroke="#111" stroke-width="6" stroke-dasharray="8 7"/>
+<path d="M175 410 L245 320 L385 270 L300 410 Z M175 410 L300 410 L238 300" fill="none" stroke="#222" stroke-width="21" stroke-linejoin="round"/><path d="M175 410 L245 320 L385 270 L300 410 Z M175 410 L300 410 L238 300" fill="none" stroke="#00A6D6" stroke-width="13" stroke-linejoin="round"/>
+<path d="M376 225 L392 290 L440 410" fill="none" stroke="#222" stroke-width="19" stroke-linecap="round"/><path d="M376 225 L392 290 L440 410" fill="none" stroke="#FFD700" stroke-width="11" stroke-linecap="round"/>
+<path d="M208 294 L262 284 L264 298 L214 306 Z" fill="#222"/>
+<path d="M376 225 L352 140 L322 134 M376 225 L402 132 L436 126 M358 172 L392 168" fill="none" stroke="#222" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322 134 L342 138 M418 129 L438 125" stroke="#FF2E88" stroke-width="16" stroke-linecap="round"/>
+<path d="M175 396 L300 384 M175 424 L300 436" stroke="#5a5f66" stroke-width="6" stroke-dasharray="7 3"/>
+<circle cx="300" cy="410" r="27" fill="#ddd" stroke="#222" stroke-width="4"/><path d="M300 410 L340 432" stroke="#222" stroke-width="10" stroke-linecap="round"/><rect x="326" y="430" width="44" height="12" rx="4" fill="#FF2E88" stroke="#222" stroke-width="3"/>
+</g>
+<g class="pezzo" data-id="casco"><path d="M50 170 Q50 70 140 70 Q226 72 226 162 L226 176 Q190 168 172 184 L62 184 Q50 182 50 170 Z" fill="#FF2E88" stroke="#222" stroke-width="5"/><path d="M90 104 h34 M144 104 h34 M84 128 h34 M142 128 h40" stroke="#222" stroke-width="8" stroke-linecap="round"/><path d="M84 184 L124 226 L166 186" fill="none" stroke="#222" stroke-width="6"/></g>
+<g class="pezzo" data-id="protezioni"><rect x="60" y="516" width="62" height="70" rx="16" fill="#1a1a2e" stroke="#222" stroke-width="4"/><ellipse cx="91.0" cy="551.0" rx="22.0" ry="24.0" fill="#2ECC71" stroke="#222" stroke-width="3"/><rect x="134" y="516" width="62" height="70" rx="16" fill="#1a1a2e" stroke="#222" stroke-width="4"/><ellipse cx="165.0" cy="551.0" rx="22.0" ry="24.0" fill="#2ECC71" stroke="#222" stroke-width="3"/><rect x="230" y="524" width="50" height="58" rx="16" fill="#1a1a2e" stroke="#222" stroke-width="4"/><ellipse cx="255.0" cy="553.0" rx="16.0" ry="18.0" fill="#2ECC71" stroke="#222" stroke-width="3"/><rect x="292" y="524" width="50" height="58" rx="16" fill="#1a1a2e" stroke="#222" stroke-width="4"/><ellipse cx="317.0" cy="553.0" rx="16.0" ry="18.0" fill="#2ECC71" stroke="#222" stroke-width="3"/><rect x="376" y="530" width="42" height="50" rx="16" fill="#1a1a2e" stroke="#222" stroke-width="4"/><ellipse cx="397.0" cy="555.0" rx="12.0" ry="14.0" fill="#2ECC71" stroke="#222" stroke-width="3"/><rect x="430" y="530" width="42" height="50" rx="16" fill="#1a1a2e" stroke="#222" stroke-width="4"/><ellipse cx="451.0" cy="555.0" rx="12.0" ry="14.0" fill="#2ECC71" stroke="#222" stroke-width="3"/></g>
+</svg>
+<p class="nota">Prima casco e protezioni, poi la BMX.</p>
+</div>
 </section>
 
 <section class="box" aria-label="Pezzi e prezzi">
 <h2>Pezzo per pezzo</h2>
 <ol class="lista" id="lista"></ol>
 <p class="nota" id="somma"></p>
-<p class="nota">Prezzi indicativi trovati online il 16/12/2026, da ricontrollare prima di comprare. Le Scintille servono a vedere l'impegno: non sostituiscono i puntini del patto del furetto, i premi veri li decidono papà e mamma.</p>
+<p class="nota">Prezzi indicativi di dicembre 2026, da ricontrollare prima di comprare. Le Scintille servono a vedere l'impegno: non sostituiscono i puntini del patto del furetto, i premi veri li decidono papà e mamma.</p>
 </section>
 </div>
 
@@ -166,29 +216,46 @@ li.acceso .barra div{background:#2ECC71}
   function euro(x) { return x.toFixed(2).replace(".", ",") + " €"; }
   function quando(t) { var d = new Date(t); return d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); }
   function testo(el, s) { el.textContent = s; return el; }
+  var vista = null;
   Scintille.dopoDisegno = function (d) {
-    var S = Scintille;
-    testo(document.getElementById("tot"), d.tot + " Scintille");
+    var S = Scintille, attivo = S.traguardo();
+    if (!vista) vista = attivo;
+    var T = S.TRAGUARDI.filter(function (t) { return t.id === vista; })[0], ho = S.punti(T.id);
+    testo(document.getElementById("tot"), T.nome + ": " + ho);
+    testo(document.getElementById("titolo"), T.titolo);
+    var sc = document.getElementById("scelte"); sc.innerHTML = "";
+    S.TRAGUARDI.forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", t.id === T.id);
+      b.appendChild(document.createTextNode(t.nome));
+      b.appendChild(testo(document.createElement("small"), S.punti(t.id) + (t.id === attivo ? ", giochi per questo" : " Scintille")));
+      b.onclick = function () { vista = t.id; S.disegna(); };
+      sc.appendChild(b);
+    });
+    var at = document.getElementById("attivo"); at.innerHTML = "";
+    if (T.id === attivo) at.textContent = "Stai giocando per questo traguardo.";
+    else { var g = document.createElement("button"); g.type = "button"; g.textContent = "Gioca per questo"; g.onclick = function () { S.scegli(T.id); }; at.appendChild(g); }
+    document.querySelectorAll("[data-vista]").forEach(function (v) {
+      v.hidden = v.dataset.vista !== T.id;
+    });
     var lista = document.getElementById("lista"); lista.innerHTML = "";
-    var somma = 0;
-    S.CORREDO.forEach(function (c) {
-      somma += c.costo;
-      var ok = d.tot >= c.costo, li = document.createElement("li");
+    var somma = 0, euroTot = 0;
+    T.pezzi.forEach(function (c) {
+      somma += c.costo; euroTot += c.euro;
+      var ok = ho >= c.soglia, li = document.createElement("li");
       if (ok) li.className = "acceso";
       var riga = document.createElement("div"); riga.className = "riga";
       riga.appendChild(testo(document.createElement("span"), c.nome + ", " + euro(c.euro) + " = " + c.costo + " Scintille"));
-      riga.appendChild(testo(document.createElement("span"), ok ? "Acceso!" : "Mancano " + (c.costo - d.tot))).className = "stato";
+      riga.appendChild(testo(document.createElement("span"), ok ? "Acceso!" : "Mancano " + (c.soglia - ho))).className = "stato";
       li.appendChild(riga);
       li.appendChild(testo(document.createElement("div"), c.dove)).className = "dove";
       var b = document.createElement("div"); b.className = "barra";
-      var f = document.createElement("div"); f.style.width = Math.min(100, Math.round(d.tot / c.costo * 100)) + "%"; b.appendChild(f);
+      var f = document.createElement("div"), da = c.soglia - c.costo;
+      f.style.width = Math.max(0, Math.min(100, Math.round((ho - da) / c.costo * 100))) + "%"; b.appendChild(f);
       li.appendChild(b);
       lista.appendChild(li);
-      var g = document.querySelector('.pezzo[data-id="' + c.id + '"]');
-      if (g) g.classList.toggle("acceso", ok);
+      document.querySelectorAll('[data-vista="' + T.id + '"] .pezzo[data-id="' + c.id + '"]').forEach(function (g) { g.classList.toggle("acceso", ok); });
     });
-    var euroTot = S.CORREDO.reduce(function (a, c) { return a + c.euro; }, 0);
-    testo(document.getElementById("somma"), "Tutta la gabbia con tutti i pezzi: " + euro(euroTot) + " = " + somma + " Scintille. Ne hai " + d.tot + ".");
+    testo(document.getElementById("somma"), "Tutto insieme: " + euro(euroTot) + " = " + somma + " Scintille. Ne hai " + ho + "." + (T.id === "furetto" ? "" : " Qui i pezzi si accendono uno dopo l'altro, in ordine."));
     var st = document.getElementById("storia"); st.innerHTML = "";
     if (!d.storia.length) st.appendChild(testo(document.createElement("li"), "Ancora niente: fai un esercizio e qui compare."));
     d.storia.slice(0, 20).forEach(function (m) {
