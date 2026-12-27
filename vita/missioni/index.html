@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missioni vere</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missioni vere: 25 cose da fare fuori dallo schermo su soldi, casa, persone, testa, mondo e sicurezza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5vw,36px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.vera{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:2px dashed #ddd;cursor:pointer}.vera input{width:30px;height:30px;flex:none;accent-color:#2a2}.vera.ok{opacity:.6;text-decoration:line-through}
+</style>
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/extra/">Cose della vita</a><a href="/missioni/">Missioni</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Cose della vita · si fanno lontano dallo schermo</p>
+<h1>Missioni <span>vere</span></h1>
+<p>25 cose da fare davvero, non da leggere. Pescane una, falla, raccontala. Ogni missione vale 10 Scintille.</p>
+</header>
+<div id="scintille"></div>
+<section class="blocco"><h3>Pesca una missione</h3><p class="mut">Al massimo tre al giorno, così le fai bene. Falle vedere a papà o mamma prima di segnarle.</p><p><button class="p" id="pesca">Pesca!</button></p><p class="domanda" id="pescata"></p></section>
+<p id="conto" class="mut"></p><div class="barra"><div id="bar"></div></div><div id="liste"></div>
+</div>
+<footer class="piede"><a href="/missioni/">Tutte le missioni</a> · <a href="/">Torna alla Scuola</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},M={
+ "Soldi": [
+  "Fai la spesa con 10 euro: scrivi prima la lista, poi controlla quanto resta.",
+  "Confronta tre prodotti uguali al supermercato: quale costa meno al chilo?",
+  "Scegli una cosa che non usi più, fotografala e scrivi un annuncio onesto. Papà lo controlla.",
+  "Tieni per sette giorni un foglio con tutto quello che entra e che esce dalle tue tasche."
+ ],
+ "Casa e autonomia": [
+  "Prepara una colazione per tutta la famiglia, e lascia la cucina pulita.",
+  "Fai partire una lavatrice da solo, con un adulto che guarda.",
+  "Attacca un bottone o ripara una cosa rotta.",
+  "Prepara lo zaino la sera prima per cinque giorni di fila.",
+  "Impara a memoria il numero di telefono di papà e di mamma."
+ ],
+ "Persone": [
+  "Fai a un nonno tre domande sulla sua infanzia e scrivi la risposta più bella.",
+  "Fai un complimento vero a tre persone diverse, in un giorno.",
+  "Usa un Messaggio-Io in una discussione vera. Racconta com'è andata.",
+  "Ringrazia qualcuno con un biglietto scritto a mano.",
+  "Mangia un pasto intero senza telefoni in tavola, tutti."
+ ],
+ "Testa": [
+  "Passa un pomeriggio senza schermi e scrivi che cosa hai fatto al posto loro.",
+  "Impara una cosa nuova in 20 minuti e insegnala a papà in due.",
+  "Fai per prima la cosa che stai rimandando da più tempo.",
+  "Scrivi tre cose belle della giornata, per tre sere."
+ ],
+ "Mondo": [
+  "Leggi una notizia, cercala su un'altra fonte e di' se raccontano la stessa cosa.",
+  "Orientati: vai in un posto a piedi guidando tu, con papà che ti segue in silenzio.",
+  "Trova sulla cartina tre paesi da cui arriva il cibo che hai in cucina.",
+  "Fai un gesto per il tuo quartiere: raccogli, aiuta, sistema."
+ ],
+ "Sicurezza": [
+  "Trova in casa contatore, rubinetto dell'acqua e valvola del gas, con un adulto.",
+  "Prova ad alta voce una telefonata al 112: dove sei, che cosa è successo, chi c'è. Senza chiamare davvero.",
+  "Controlla con papà che i tuoi account abbiano una password lunga e diversa."
+ ]
+},tutte=[];
+Object.keys(M).forEach(function(c){M[c].forEach(function(t){tutte.push([c,t])})});
+function k(x){return "vita|vera|"+x[1].slice(0,40)}
+function f(){return Scintille.dati().fatti}
+function giorno(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function oggi(n){var K="missioni-vere-oggi",v={};try{v=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}if(v.g!==giorno())v={g:giorno(),n:0};if(n){v.n+=n;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}return v.n}
+function disegna(){var box=$("liste"),n=0;box.innerHTML="";var d=f();
+ Object.keys(M).forEach(function(c){var s=document.createElement("section");s.className="blocco";var h=document.createElement("h3");h.textContent=c;s.appendChild(h);
+  M[c].forEach(function(t){var x=[c,t],ok=!!d[k(x)];if(ok)n++;var l=document.createElement("label");l.className="vera"+(ok?" ok":"");var i=document.createElement("input");i.type="checkbox";i.checked=i.disabled=ok;
+   i.onchange=function(){if(oggi()>=3){i.checked=false;$("conto").textContent="Per oggi tre bastano: le altre domani.";$("conto").scrollIntoView({block:"center"});return}oggi(1);Scintille.aggiungiVita("missione vera",k(x));disegna()};
+   l.appendChild(i);l.appendChild(document.createTextNode(t));s.appendChild(l)});box.appendChild(s)});
+ $("conto").textContent=n+" missioni vere su "+tutte.length+".";$("bar").style.width=(n/tutte.length*100)+"%"}
+$("pesca").onclick=function(){var d=f(),r=tutte.filter(function(x){return !d[k(x)]});if(!r.length){$("pescata").textContent="Le hai fatte tutte!";return}var x=r[Math.floor(Math.random()*r.length)];$("pescata").textContent=x[1]};
+disegna();setTimeout(disegna,2500);
+})();
+</script>
+</body>
+</html>

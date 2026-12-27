@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina delle verifiche</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Officina delle verifiche: missione errori, missione risposte in bianco e missione sistemazione per storia, letteratura (Dante), geografia, grammatica, tema, musica, scienze, inglese, aritmetica e geometria, nate dalle verifiche di ottobre, novembre e dicembre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:16px 0}
+.griglia button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;box-shadow:var(--ombra)}
+.griglia b{font:400 27px/1.1 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.griglia small{font-size:16px;font-weight:400;color:#444}
+.griglia .mat{font-size:14px;font-weight:700;color:var(--rosat)}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:8px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
+.tre button[aria-pressed=true]{background:var(--rosa);color:#fff}
+.domanda{font-weight:700;font-size:22px;line-height:1.35;margin:10px 0}
+.sb{background:#fff0f6;border-left:5px solid var(--rosa);border-radius:10px;padding:8px 14px;font-size:20px}
+.opz{display:grid;gap:8px;margin-top:10px}
+.opz button{text-align:left;font-size:19px}
+textarea,.campo{width:100%;font:400 20px/1.5 "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border:var(--bordo);border-radius:12px;background:#fff}
+textarea{min-height:130px}
+.idee{list-style:none;padding:0;margin:8px 0}
+.idee li{padding:4px 0;font-weight:700}
+.idee .si{color:var(--verde)}.idee .no{color:var(--rosat)}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/missioni/">Tutte le missioni</a><a href="/vacanze/">Piano delle vacanze</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Verifiche · missioni per le vacanze</p>
+<h1>Officina delle <span>verifiche</span></h1>
+<p>Un errore è un pezzo da aggiustare, non un brutto voto. Scegli una verifica e completa tre missioni: capisci gli errori, riempi le risposte lasciate in bianco e sistema le frasi storte.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco"><summary><b>Il trucco per non lasciare mai una risposta in bianco</b></summary>
+<ol class="passi">
+<li><b>Sottolinea</b> che cosa chiede: chi, che cosa, dove, quando, perché. Conta quante cose chiede.</li>
+<li><b>Che cos'è?</b> Comincia sempre da lì: "Il Gamelan è un'orchestra".</li>
+<li><b>Aggiungi un pezzo</b> per ogni richiesta: di che cosa è fatto, dove, perché.</li>
+<li><b>Non ti viene?</b> Scrivi quello che sai, anche una frase sola. Una riga può valere un punto, il bianco vale zero.</li>
+<li><b>Rileggi</b> la domanda e poi la risposta. Hai risposto proprio a quella?</li>
+</ol></details>
+<section id="elenco" aria-label="Verifiche"><h2>Scegli la verifica</h2><p id="tot" class="mut"></p><div class="griglia" id="carte"></div></section>
+<section id="banco" class="blocco" hidden>
+<p><button id="torna" type="button">Torna alle verifiche</button></p>
+<p class="mut" id="bm"></p><h2 id="bt" tabindex="-1"></h2>
+<p id="nota" class="es" hidden></p>
+<details id="passi" class="blocco" hidden><summary><b>La bella copia in 8 passi</b></summary><ol class="passi" id="passiL"></ol></details>
+<div class="tre" id="tre"></div>
+<p id="spiega" class="mut"></p>
+<div class="barra"><div id="bar"></div></div>
+<div id="ese"></div>
+</section>
+</div>
+<footer class="piede"><a href="/missioni/">Tutte le missioni</a> · <a href="/">Torna alla Scuola</a></footer>
+<script src="/verifiche/dati.js"></script>
+<script src="/verifiche/motore.js"></script>
+</body>
+</html>

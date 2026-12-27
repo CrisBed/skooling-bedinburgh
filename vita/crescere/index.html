@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conoscersi per crescere</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Conoscersi per crescere: carta d'identità speciale, baule delle risorse, radar dell'empatia, palloncino della rabbia e Messaggio-Io, squadra, timone degli obiettivi, lettera a me stesso. 16 situazioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5vw,36px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.campo-v{display:block;font-weight:700;margin:12px 0}textarea{display:block;width:100%;margin-top:4px;font:400 19px/1.45 'Atkinson Hyperlegible',sans-serif;padding:8px 12px;border:var(--bordo);border-radius:12px;background:#fff}
+</style>
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/extra/">Cose della vita</a><a href="/missioni/">Missioni</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Cose della vita · dagli incontri del mercoledì</p>
+<h1>Conoscersi per <span>crescere</span></h1>
+<p>Gli strumenti dei mercoledì, tutti insieme, per non dimenticarli: capire chi sei, ascoltare, gestire la rabbia, stare in squadra, decidere con la tua testa.</p>
+</header>
+<div id="scintille"></div>
+<section class="blocco"><h3>1. Le sette tappe</h3><p class="mut">Quello che scrivi resta solo in questo dispositivo: non viene mandato a nessuno. Fallo leggere solo se vuoi tu.</p><div id="tappe"></div></section><section class="blocco"><h3>2. E tu che cosa fai?</h3><p class="mut">16 situazioni vere. Qui le Scintille valgono doppio.</p><div class="domanda" id="q"></div><div class="opz" id="o"></div><p class="esito" id="e" aria-live="polite"></p><div class="barra"><div id="bar"></div></div><p><button class="s" id="nuova">Ricomincia</button></p></section>
+</div>
+<footer class="piede"><a href="/missioni/">Tutte le missioni</a> · <a href="/">Torna alla Scuola</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K="crescere-privato-v1",mem={};try{mem=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
+function salva(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
+function raffica(D,pref,vita,finito){
+ var coda=[],att,giuste=0;
+ function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+ function parti(){coda=mischia(D.slice());giuste=0;prossima()}
+ function prossima(){$("bar").style.width=(giuste/D.length*100)+"%";
+  if(!coda.length){$("q").textContent="Finita!";$("o").innerHTML="";$("e").className="esito ok";$("e").textContent="Le hai fatte tutte.";finito();return}
+  att=coda.shift();$("q").textContent=att[0];$("e").textContent="";var o=$("o");o.innerHTML="";
+  mischia(att[1].slice()).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){
+   o.querySelectorAll("button").forEach(function(x){x.disabled=true});
+   var bene=r===att[1][0];$("e").className="esito "+(bene?"ok":"no");$("e").textContent=(bene?"Giusto! ":"Non ancora. ")+att[2]+(bene?"":" Torna fra poco.");
+   if(bene){giuste++;vita?Scintille.aggiungiVita(pref,pref+"|"+att[0]):Scintille.aggiungi(5,pref,pref+"|"+att[0])}else{Scintille.togli(2,pref);coda.splice(Math.min(3,coda.length),0,att)}
+   var n=document.createElement("button");n.className="p";n.textContent="Avanti";n.onclick=prossima;o.appendChild(n);n.focus();
+  };o.appendChild(b)})}
+ $("nuova").onclick=parti;parti();
+}
+var T=[
+ [
+  "carta",
+  "Carta d'identità speciale",
+  "Non quella con la foto: quella che dice come sei fatto dentro. Conoscerti ti aiuta quando qualcuno prova a dirti chi sei.",
+  [
+   "Tre parole che mi descrivono",
+   "Una cosa che mi fa stare bene quando sono stanco o triste",
+   "Un talento che gli altri non sanno"
+  ]
+ ],
+ [
+  "baule",
+  "Il baule delle risorse",
+  "Dentro hai già degli strumenti. Quando qualcosa va storto apri il baule e ne scegli uno.",
+  [
+   "Un successo di cui vado fiero",
+   "Tre punti di forza",
+   "Che cosa posso regalare io al mio gruppo"
+  ]
+ ],
+ [
+  "radar",
+  "Il radar dell'empatia",
+  "I 5 trucchi di chi ascolta bene: guarda negli occhi, non interrompere, ripeti con parole tue, chiedi come e perché, rispetta i silenzi.",
+  [
+   "Chi ho ascoltato oggi davvero",
+   "Che cosa ho capito di lui o di lei che non sapevo"
+  ]
+ ],
+ [
+  "palloncino",
+  "Il palloncino della rabbia",
+  "La rabbia gonfia un palloncino. Il corpo ti avvisa prima: pugni, denti, cuore, faccia calda. Se te ne accorgi puoi sgonfiarlo piano. E poi c'è il Messaggio-Io: quando..., io mi sento..., vorrei che...",
+  [
+   "Il mio segnale del corpo",
+   "La mia valvola per sgonfiare",
+   "Un Messaggio-Io vero: quando..., io mi sento..., vorrei che..."
+  ]
+ ],
+ [
+  "squadra",
+  "La mappa della squadra",
+  "In un gruppo servono ruoli diversi: chi ha le idee, chi costruisce, chi organizza, chi tiene unito il clima. Nessuno è più importante.",
+  [
+   "Il ruolo che mi viene naturale",
+   "Il ruolo che voglio provare la prossima volta",
+   "Una regola d'oro per lavorare insieme"
+  ]
+ ],
+ [
+  "timone",
+  "Il timone",
+  "Un obiettivo funziona se è concreto. Mi comporto bene è troppo largo: non sai quando l'hai fatto. Alzo la mano prima di parlare, invece, si può contare.",
+  [
+   "Il mio obiettivo per gennaio, uno solo e che si possa contare",
+   "Primo passo, già domani",
+   "Che cosa può fermarmi, e il mio piano B"
+  ]
+ ],
+ [
+  "lettera",
+  "La lettera al me di domani",
+  "Scrivi due righe da rileggere in una giornata storta. Parla a te stesso come parleresti a un amico.",
+  [
+   "Caro me, ricordati che..."
+  ]
+ ]
+];
+T.forEach(function(t,n){var d=document.createElement("details");d.className="sch-t";var s=document.createElement("summary");s.textContent=(n+1)+". "+t[1];d.appendChild(s);
+ var p=document.createElement("p");p.textContent=t[2];d.appendChild(p);
+ t[3].forEach(function(c,i){var k=t[0]+i,l=document.createElement("label");l.className="campo-v";l.textContent=c;var a=document.createElement("textarea");a.value=mem[k]||"";a.rows=2;a.oninput=function(){mem[k]=a.value;salva()};l.appendChild(a);d.appendChild(l)});
+ var b=document.createElement("button");b.className="p";b.textContent="Tappa fatta";b.onclick=function(){var vuoti=t[3].filter(function(_,i){return (mem[t[0]+i]||"").trim().length<3}).length;var m=d.querySelector(".esito");if(vuoti){m.className="esito no";m.textContent="Prima scrivi qualcosa in ogni riquadro, anche poco.";return}
+  m.className="esito ok";m.textContent="Fatta. È roba tua.";if(!Scintille.dati().fatti["vita|crescere|tappa|"+t[0]])Scintille.aggiungiVita(t[1],"vita|crescere|tappa|"+t[0])};d.appendChild(b);
+ var m=document.createElement("p");m.className="esito";d.appendChild(m);$("tappe").appendChild(d)});
+raffica([
+ [
+  "Un compagno ti dice: sei scarso. La tua carta d'identità speciale ti serve per...",
+  [
+   "ricordarti chi sei, senza dargli ragione",
+   "rispondergli peggio",
+   "crederci"
+  ],
+  "Quello che dice lui è un'opinione. Quello che sai di te è un fatto."
+ ],
+ [
+  "Hai preso un brutto voto. Che cosa peschi dal baule?",
+  [
+   "un punto di forza che ti aiuta a recuperare",
+   "una scusa",
+   "il silenzio con papà e mamma"
+  ],
+  "Un errore è un'informazione: scegli lo strumento e aggiusta."
+ ],
+ [
+  "Un amico ti racconta una cosa triste. Che cosa fai per primo?",
+  [
+   "lo guardo e lo lascio finire",
+   "gli racconto subito una mia storia",
+   "cambio argomento"
+  ],
+  "Ascoltare fino in fondo è già un aiuto."
+ ],
+ [
+  "Fare da specchio vuol dire...",
+  [
+   "ripetere con parole tue quello che hai capito",
+   "copiare le sue mosse",
+   "guardarti allo specchio"
+  ],
+  "Quindi mi stai dicendo che...: così controlli di aver capito."
+ ],
+ [
+  "Quale domanda è aperta?",
+  [
+   "Come ti sei sentito?",
+   "Ti sei arrabbiato?",
+   "Era ieri?"
+  ],
+  "Come e perché fanno parlare. A sì o no si risponde e basta."
+ ],
+ [
+  "Stringi i pugni e ti batte forte il cuore. Che cosa sta succedendo?",
+  [
+   "il palloncino si sta gonfiando",
+   "niente",
+   "hai sonno"
+  ],
+  "È il momento migliore per fermarsi: prima di scoppiare è facile, dopo no."
+ ],
+ [
+  "Quale valvola sgonfia davvero?",
+  [
+   "respirare piano e fare una pausa",
+   "dare un calcio alla sedia",
+   "insultare"
+  ],
+  "Conta fino a cinque respirando, poi parla."
+ ],
+ [
+  "Qual è un Messaggio-Io?",
+  [
+   "Quando mi prendi in giro io ci resto male, vorrei che smettessi",
+   "Sei un idiota",
+   "Tu mi fai sempre arrabbiare"
+  ],
+  "Parla di te, non attacca l'altro. Per questo l'altro riesce ad ascoltare."
+ ],
+ [
+  "Ma dai, stavo scherzando! Però tu ci sei rimasto male. Che cosa vale?",
+  [
+   "Se uno ci sta male, non è uno scherzo riuscito",
+   "Devi ridere per forza",
+   "Hai torto tu"
+  ],
+  "Uno scherzo fa ridere tutti e due."
+ ],
+ [
+  "Hai fatto una battuta e l'altro ci è rimasto male. Che cosa fai?",
+  [
+   "mi fermo, chiedo scusa e chiedo come sta",
+   "dico che è permaloso",
+   "ne faccio un'altra"
+  ],
+  "Chiedere scusa non ti fa piccolo: ripara."
+ ],
+ [
+  "Se le prese in giro continuano tutti i giorni?",
+  [
+   "ne parlo con un adulto di cui mi fido",
+   "sopporto e zitto",
+   "mi vendico"
+  ],
+  "Chiedere aiuto non è fare la spia: è proteggersi."
+ ],
+ [
+  "In una squadra vuoi fare tutto tu perché hai paura che gli altri sbaglino. Meglio...",
+  [
+   "dividere i compiti e controllare insieme alla fine",
+   "fare tutto da solo",
+   "lasciar perdere"
+  ],
+  "Fidarsi si allena, come un passaggio nel rugby."
+ ],
+ [
+  "Quale obiettivo è concreto?",
+  [
+   "Leggo dieci pagine prima di cena, cinque giorni su sette",
+   "Mi comporto bene",
+   "Divento bravo"
+  ],
+  "Si può contare: alla fine sai se l'hai fatto."
+ ],
+ [
+  "Tre micro-passi buoni per stare più attento in classe:",
+  [
+   "banco vuoto, una domanda a lezione, appunti di tre parole",
+   "sto attento, sto attento, sto attento",
+   "impegnarmi di più"
+  ],
+  "I passi devono essere tre azioni diverse, non la stessa frase tre volte."
+ ],
+ [
+  "Il piano B serve...",
+  [
+   "quando l'ostacolo arriva davvero",
+   "solo a chi non ci crede",
+   "mai"
+  ],
+  "Se succede questo, allora faccio quello. Deciderlo prima è metà del lavoro."
+ ],
+ [
+  "Tutti gli amici fanno una cosa che a te sembra sbagliata. Il timone è...",
+  [
+   "nelle tue mani: puoi dire no, io passo",
+   "del gruppo",
+   "del più forte"
+  ],
+  "Un amico vero resta amico anche se dici no."
+ ]
+],"vita|crescere",true,function(){Scintille.bonusVita("crescere","conoscersi per crescere");Scintille.medaglia("crescere")});
+})();
+</script>
+</body>
+</html>

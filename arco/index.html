@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione arco</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione arco: architrave, arco a tutto sesto, conci, chiave di volta, volta a botte, a crociera e a padiglione. Gioco per costruire un arco e 14 domande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5vw,36px)/1.15 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+
+</style>
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/missioni/">Tutte le missioni</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Arte · dalla dispensa di architettura</p>
+<h1>Missione <span>arco</span></h1>
+<p>Perché un ponte romano sta in piedi da duemila anni senza colla? Costruisci un arco, scopri il trucco e poi mettiti alla prova.</p>
+</header>
+<div id="scintille"></div>
+<section class="blocco"><h3>1. Costruisci l'arco</h3>
+<p class="mut">Tocca i conci nell'ordine giusto: si parte dal basso, da tutti e due i lati. La chiave di volta per ultima. Poi togli la centina.</p>
+<svg id="arco" viewBox="0 0 400 260" role="group" aria-label="Arco da costruire" style="width:100%;max-width:560px;display:block;margin:0 auto;background:#e8fbff;border:3px solid #222;border-radius:14px"></svg>
+<p class="esito" id="ae" aria-live="polite"></p><p class="riga"><button class="p" id="cen">Togli la centina</button><button class="s" id="ric">Ricomincia</button></p></section>
+<details class="blocco" open><summary><b>2. Le 6 cose da sapere</b></summary><ol class="passi">
+<li><b>Architrave.</b> Una trave orizzontale su due appoggi. Semplice, ma se è lunga si spezza in mezzo.</li>
+<li><b>Arco.</b> È fatto di conci a forma di trapezio che si schiacciano uno contro l'altro. Lo chiude la chiave di volta. Permette una luce più grande.</li>
+<li><b>A tutto sesto.</b> È un semicerchio perfetto, fatto con il compasso.</li>
+<li><b>Volta a botte.</b> Un arco allungato in profondità, a mezzo cilindro. Il peso va su due muri.</li>
+<li><b>Volta a crociera.</b> Quattro unghie unite. Il peso va su quattro pilastri: si possono aprire finestre nei muri.</li>
+<li><b>Volta a padiglione.</b> Quattro fusi uniti. Il peso va su tutti i muri intorno.</li></ol>
+<p class="es"><b>Missione vera:</b> esci con papà e trova tre archi a San Donà. Fotografali e di' se sono a tutto sesto.</p></details><section class="blocco"><h3>3. Interrogazione a raffica</h3><p class="mut">14 domande. Quelle sbagliate tornano.</p><div class="domanda" id="q"></div><div class="opz" id="o"></div><p class="esito" id="e" aria-live="polite"></p><div class="barra"><div id="bar"></div></div><p><button class="s" id="nuova">Ricomincia</button></p></section>
+</div>
+<footer class="piede"><a href="/missioni/">Tutte le missioni</a> · <a href="/">Torna alla Scuola</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function raffica(D,pref,vita,finito){
+ var coda=[],att,giuste=0;
+ function mischia(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+ function parti(){coda=mischia(D.slice());giuste=0;prossima()}
+ function prossima(){$("bar").style.width=(giuste/D.length*100)+"%";
+  if(!coda.length){$("q").textContent="Finita!";$("o").innerHTML="";$("e").className="esito ok";$("e").textContent="Le hai fatte tutte.";finito();return}
+  att=coda.shift();$("q").textContent=att[0];$("e").textContent="";var o=$("o");o.innerHTML="";
+  mischia(att[1].slice()).forEach(function(r){var b=document.createElement("button");b.textContent=r;b.onclick=function(){
+   o.querySelectorAll("button").forEach(function(x){x.disabled=true});
+   var bene=r===att[1][0];$("e").className="esito "+(bene?"ok":"no");$("e").textContent=(bene?"Giusto! ":"Non ancora. ")+att[2]+(bene?"":" Torna fra poco.");
+   if(bene){giuste++;vita?Scintille.aggiungiVita(pref,pref+"|"+att[0]):Scintille.aggiungi(5,pref,pref+"|"+att[0])}else{Scintille.togli(2,pref);coda.splice(Math.min(3,coda.length),0,att)}
+   var n=document.createElement("button");n.className="p";n.textContent="Avanti";n.onclick=prossima;o.appendChild(n);n.focus();
+  };o.appendChild(b)})}
+ $("nuova").onclick=parti;parti();
+}
+var N=9,NS="http://www.w3.org/2000/svg",svg=$("arco"),messi,centina;
+function p(r,a){return (200+r*Math.cos(a)).toFixed(1)+","+(190-r*Math.sin(a)).toFixed(1)}
+function s(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function disegna(){svg.innerHTML="";
+ s("rect",{x:60,y:190,width:50,height:60,fill:"#c9b28a",stroke:"#222","stroke-width":3});s("rect",{x:290,y:190,width:50,height:60,fill:"#c9b28a",stroke:"#222","stroke-width":3});
+ if(centina)s("path",{d:"M112,190 A88,88 0 0 1 288,190 Z",fill:"#e0a65a",stroke:"#7a4b12","stroke-width":3,"stroke-dasharray":"8 5"});
+ for(var i=0;i<N;i++){(function(i){var a=Math.PI*i/N,b=Math.PI*(i+1)/N,m=messi[i],ch=i===(N-1)/2;
+  var g=s("polygon",{points:[p(90,a),p(140,a),p(140,b),p(90,b)].join(" "),fill:m?(ch?"#FFD700":"#f4e6c8"):"rgba(255,255,255,.5)",stroke:"#222","stroke-width":m?3:1.5,"stroke-dasharray":m?"none":"5 4",tabindex:0,role:"button","aria-label":(ch?"Chiave di volta":"Concio "+(i+1))+(m?", messo":"")});
+  g.style.cursor="pointer";g.onclick=function(){metti(i)};g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();metti(i)}}})(i)}
+}
+function dico(t,ok){$("ae").className="esito "+(ok?"ok":"no");$("ae").textContent=t}
+function metti(i){if(messi[i])return;var c=(N-1)/2;
+ if(i===c){for(var k=0;k<N;k++)if(k!==c&&!messi[k]){dico("La chiave di volta va per ultima: ora non ha niente su cui spingere.");return}}
+ else{var sotto=i<c?i-1:i+1;if(sotto>=0&&sotto<N&&!messi[sotto]){dico("Quel concio non ha niente sotto: comincia dal basso.");return}}
+ messi[i]=1;disegna();dico(i===c?"Chiave di volta messa! Adesso togli la centina.":"Bene, si appoggia alla centina.",true)}
+$("cen").onclick=function(){if(!centina)return;var n=messi.filter(Boolean).length;if(n<N){dico("Crollo! Senza chiave di volta i conci cadono. Si ricomincia.");messi=[];disegna();return}
+ centina=false;disegna();dico("Sta in piedi da solo! I conci si schiacciano a vicenda: è la compressione.",true);if(!Scintille.dati().fatti["arco|costruito"])Scintille.aggiungi(5,"arco","arco|costruito")};
+$("ric").onclick=function(){messi=[];centina=true;disegna();$("ae").textContent=""};messi=[];centina=true;disegna();
+raffica([
+ [
+  "L'architrave più antico è...",
+  [
+   "il dolmen, o trilite",
+   "l'arco romano",
+   "la volta a crociera"
+  ],
+  "Tre pietre: due in piedi e una sopra. Trilite vuol dire proprio tre pietre."
+ ],
+ [
+  "Qual è il limite dell'architrave?",
+  [
+   "se è troppo lungo può spezzarsi",
+   "è troppo colorato",
+   "non sta in piedi mai"
+  ],
+  "In mezzo si piega verso il basso e la parte sotto viene tirata: la pietra regge male la trazione."
+ ],
+ [
+  "Nell'arco i conci sono sottoposti a...",
+  [
+   "compressione",
+   "trazione",
+   "rotazione"
+  ],
+  "Si schiacciano uno contro l'altro e per questo restano uniti."
+ ],
+ [
+  "I conci hanno la forma di un...",
+  [
+   "trapezio",
+   "cerchio",
+   "triangolo"
+  ],
+  "Più larghi fuori e più stretti dentro: così non possono scivolare giù."
+ ],
+ [
+  "La pietra che chiude l'arco in alto si chiama...",
+  [
+   "chiave di volta",
+   "architrave",
+   "pilastro"
+  ],
+  "È l'ultima che si mette: dopo di lei l'arco sta in piedi da solo."
+ ],
+ [
+  "La distanza tra un pilastro e l'altro si chiama...",
+  [
+   "luce",
+   "sesto",
+   "fuso"
+  ],
+  "Con l'arco la luce può essere più grande che con l'architrave."
+ ],
+ [
+  "Arco a tutto sesto vuol dire che è...",
+  [
+   "un semicerchio perfetto",
+   "appuntito",
+   "quadrato"
+  ],
+  "Sesto è un vecchio nome del compasso: si disegna con il compasso."
+ ],
+ [
+  "Chi usò l'arco prima dei Romani?",
+  [
+   "Sumeri ed Etruschi",
+   "Inglesi e Francesi",
+   "nessuno"
+  ],
+  "I Romani non lo hanno inventato: ne hanno capito la forza e lo hanno usato ovunque."
+ ],
+ [
+  "Quali opere romane usano archi in sequenza?",
+  [
+   "acquedotti, ponti e anfiteatri",
+   "piramidi",
+   "dolmen"
+  ],
+  "Un arco appoggiato all'altro: le spinte si aiutano a vicenda."
+ ],
+ [
+  "La volta a botte è...",
+  [
+   "un arco allungato, a mezzo cilindro",
+   "una cupola",
+   "un muro"
+  ],
+  "È come tanti archi uno dietro l'altro. Scarica il peso su due muri."
+ ],
+ [
+  "Tagliando una volta a botte lungo le diagonali ottieni...",
+  [
+   "unghie e fusi",
+   "conci e chiavi",
+   "luce e sesto"
+  ],
+  "Sono i pezzi con cui si costruiscono le altre volte."
+ ],
+ [
+  "Quattro unghie unite formano una volta...",
+  [
+   "a crociera",
+   "a padiglione",
+   "a botte"
+  ],
+  "Crociera: unghie. È quella tipica delle chiese romaniche."
+ ],
+ [
+  "Quattro fusi uniti formano una volta...",
+  [
+   "a padiglione",
+   "a crociera",
+   "a botte"
+  ],
+  "Padiglione: fusi. Somiglia a una tenda."
+ ],
+ [
+  "Durante la costruzione l'arco è retto da...",
+  [
+   "una struttura di legno chiamata centina",
+   "le corde",
+   "niente"
+  ],
+  "La centina si toglie solo dopo aver messo la chiave di volta."
+ ]
+],"arco",false,function(){Scintille.medaglia("arco")});
+})();
+</script>
+</body>
+</html>
