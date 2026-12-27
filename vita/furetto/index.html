@@ -40,7 +40,7 @@ if (location.protocol === "http:" && /^skooling\.bedinburgh\.net$/.test(location
 <header class="hero">
 <p class="kicker">Oltre la scuola · vita vera · extra bonus</p>
 <h1>Missione <span>furetto</span></h1>
-<p>Il furetto arriva a febbraio se mantieni il patto. Qui impari a curarlo davvero, prima che arrivi. Leggi le 8 schede e premi Ho capito su ognuna. Poi si apre la prova: ogni risposta giusta nuova vale +10 Scintille e se la finisci prendi +30 di extra bonus.</p>
+<p>Il furetto arriva a febbraio se mantieni il patto. Qui impari a curarlo davvero, prima che arrivi. Leggi le 8 schede e premi Ho capito su ognuna. Poi si apre la prova: ogni risposta giusta nuova vale +6 Scintille e se la finisci prendi +15 di extra bonus.</p>
 </header>
 <div id="scintille"></div>
 
@@ -109,7 +109,7 @@ function disegnaSchede(){
  $("contoSchede").textContent="Schede capite: "+quante()+" su "+SCHEDE.length;
  var aperta=quante()===SCHEDE.length,pr=$("prova");
  pr.classList.toggle("chiuso",!aperta);pr.setAttribute("aria-disabled",String(!aperta));
- if(aperta&&!avviata){avviata=true;$("statoProva").textContent="14 domande. Ogni risposta giusta nuova vale +10 Scintille. Quando sbagli ti spiego e la domanda torna dopo.";parti()}
+ if(aperta&&!avviata){avviata=true;$("statoProva").textContent="14 domande. Ogni risposta giusta nuova vale +6 Scintille. Quando sbagli ti spiego e la domanda torna dopo.";parti()}
 }
 var coda=[],att,giuste=0,avviata=false;
 function parti(){coda=mischia(Q.slice());giuste=0;prossima()}
