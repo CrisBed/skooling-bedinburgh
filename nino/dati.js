@@ -165,7 +165,26 @@ g.NINO = [
     ["Il latte UHT sta fuori dal frigo anche dopo che l'hai aperto.", "Solo finché è chiuso. Dopo averlo aperto va in frigo."]],
   vere: [["Per la pasta si usa la semola di grano duro.", "Il grano tenero serve per pane e dolci."], ["La trafilatura dà la forma alla pasta.", "L'impasto passa attraverso i fori della trafila."], ["Nello yogurt il lattosio diventa acido lattico.", "Lo fanno i fermenti lattici."]],
   vita: ["Al supermercato vedi un latte in frigo che scade fra pochi giorni e uno sullo scaffale che dura mesi. Cosa è cambiato?", "Il primo è pastorizzato, scaldato a 75-85 gradi. Il secondo è UHT, a 140 gradi per pochi secondi: chiuso, si conserva fuori dal frigo."],
-  buona: "Dal grano si ottiene la farina. Con il grano tenero si fa il pane: si impasta con acqua, lievito e sale, si lascia lievitare e si cuoce in forno. Con la semola di grano duro si fa la pasta: l'impasto passa nelle trafile, che danno la forma, poi si essicca. Il latte pastorizzato va in frigo. Quello UHT è scaldato a 140 gradi e chiuso sta fuori. Con i fermenti il latte diventa yogurt, con la panna si fa il burro." }
+  buona: "Dal grano si ottiene la farina. Con il grano tenero si fa il pane: si impasta con acqua, lievito e sale, si lascia lievitare e si cuoce in forno. Con la semola di grano duro si fa la pasta: l'impasto passa nelle trafile, che danno la forma, poi si essicca. Il latte pastorizzato va in frigo. Quello UHT è scaldato a 140 gradi e chiuso sta fuori. Con i fermenti il latte diventa yogurt, con la panna si fa il burro." },
+
+{ id: "formaggio", mat: "Tecnologia", t: "Come nasce il formaggio", per: "giovedì 7/01, pagine 225 e 228, dalle lezioni della prof", link: null,
+  chiedi: "Il latte è liquido e il formaggio è solido. Cosa succede in mezzo?",
+  idee: [
+    ["Il caglio", ["caglio"], "Cosa ci metti nel latte per farlo diventare formaggio?"],
+    ["La coagulazione", ["coagul", "solid", "rappr"], "E il latte cosa fa quando arriva il caglio?"],
+    ["Da dove viene il caglio", ["vitello", "stomaco", "muff", "piant", "fico"], "Ma il caglio dove lo trovano?"],
+    ["Si rompe la cagliata", ["cagliata"], "Poi hai un blocco morbido: cosa ne fai?"],
+    ["Pasta molle, semiduri e duri", ["stagion", "molle", "semidur", "duro", "duri"], "Perché lo stracchino è morbido e il Parmigiano no?"]],
+  cantonate: [
+    ["Il caglio serve a dare il colore al formaggio.", "Serve a far coagulare il latte: gli enzimi si agganciano alla caseina, una proteina del latte."],
+    ["Il caglio si trova solo negli animali.", "Può venire dallo stomaco dei vitelli e dei caprini che bevono ancora il latte, dalle muffe o dalle piante, come il fico."],
+    ["Più un formaggio stagiona, più diventa morbido.", "È il contrario: stagionando diventa più duro e più saporito."]],
+  vere: [
+    ["La caseina è una proteina del latte.", "È quella a cui si aggancia il caglio."],
+    ["Lo stracchino è un formaggio a pasta molle.", "Si confeziona subito dopo aver rotto la cagliata."],
+    ["Il Parmigiano Reggiano è un formaggio duro e stagionato.", "È anche più ricco di proteine dei formaggi a pasta molle."]],
+  vita: ["Ti fai un taglietto e dopo un po' il sangue si ferma da solo. Cosa ha in comune con il formaggio?", "La coagulazione: un liquido diventa più solido. Nel sangue c'entrano le piastrine, nel latte il caglio."],
+  buona: "Per fare il formaggio si aggiunge al latte il caglio, che contiene enzimi. Il caglio si aggancia alla caseina e il latte coagula: da liquido diventa solido. Può venire dallo stomaco del vitello, dalle muffe o dalle piante. Poi si rompe la cagliata. I formaggi a pasta molle, come lo stracchino, sono pronti subito. Gli altri si mettono in forma e si lasciano stagionare: diventano semiduri o duri, come il Parmigiano Reggiano." }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = g.NINO;
 })(typeof window !== "undefined" ? window : globalThis);
