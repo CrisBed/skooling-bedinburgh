@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiegalo a Nino</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<meta name="claude:search" content="Spiegalo a Nino: ripasso con la tecnica Feynman e domande socratiche. Otto argomenti per il rientro di gennaio: radici, triangoli, baricentro, archi, monasteri, Seicento, alimenti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:16px 0}
+.griglia button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px}
+.griglia b{font:400 26px/1.1 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.griglia small{font-size:16px;font-weight:400;color:#444}
+.griglia .stato{font-weight:700;color:#222}
+.mat,.etichetta{font-size:15px;font-weight:700;color:#b3125c;margin:0}
+.nino{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.nino .faccia{flex:none;width:52px;height:52px;border:3px solid #222;border-radius:50%;background:#9ee6ff;display:grid;place-items:center;font:400 28px Bangers,Impact,sans-serif}
+.nino p{margin:0;background:#fff;border:3px solid #222;border-radius:16px;padding:12px 16px;font-size:21px;line-height:1.4;outline:none}
+textarea{width:100%;min-height:120px;font:400 20px/1.5 "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border:3px solid #222;border-radius:12px;background:#fff}
+.riga{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.giusta{background:#e6f9ee;border:2px solid #222;border-radius:12px;padding:10px 14px;font-size:19px}
+.aiutino{margin:10px 0}.aiutino summary{cursor:pointer;font-weight:700}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+.due div{background:#fff;border:2px solid #222;border-radius:12px;padding:10px 14px}.due p{margin:6px 0 0}
+.domanda{font-weight:700;font-size:21px;margin:12px 0 0}
+.idee{list-style:none;padding:0}.idee label{display:block;padding:8px 0;font-size:19px}.idee input{width:24px;height:24px;vertical-align:middle}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="/vacanze/">Piano delle vacanze</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Ripasso per il rientro · 5 minuti</p>
+<h1>Spiegalo a <span>Nino</span></h1>
+<p>Nino ha 10 anni, è inventato e ogni tanto capisce male. Il maestro sei tu: spiegagli una cosa, rispondi alla sua domanda e smonta la sua cantonata.</p>
+</header>
+<section id="scelta">
+<div class="blocco"><h2>Cosa gli spieghi oggi?</h2>
+<p class="mut">Niente voti e niente Scintille, né prese né tolte. Uno alla volta basta.</p>
+<div class="griglia" id="argomenti"></div></div>
+<div class="blocco"><h2>Tre domande tranquille</h2><p>Per arrivare pronto a un'interrogazione. Rispondi a voce, senza tempo che scade.</p><p><button class="s" id="tre" type="button">Fammi tre domande</button></p></div>
+<details class="blocco"><summary><b>Dove finiscono le mie risposte?</b></summary><p>Da nessuna parte. Nino non è un'intelligenza artificiale: le sue domande sono già scritte. Quello che scrivi sparisce quando esci. Su questo dispositivo resta solo il giorno in cui ogni argomento torna. Se usi il microfono della tastiera, la dettatura la fa l'iPad.</p><p><button id="svuota" type="button">Ricomincia da zero</button></p></details>
+</section>
+<section id="banco" class="blocco" hidden>
+<p><button id="torna" type="button">Basta per oggi</button></p>
+<p class="mat" id="bm"></p>
+<div id="lavoro"></div>
+</section>
+</div>
+<footer class="piede"><a href="/">Torna alla Scuola</a></footer>
+<script src="/nino/dati.js"></script>
+<script src="/nino/motore.js"></script>
+</body>
+</html>
