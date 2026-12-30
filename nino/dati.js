@@ -19,6 +19,25 @@ g.NINO = [
   vita: ["Prova tu con 3136: che radice ha?", "31 | 36. Dentro 31 ci sta 25, quindi la radice comincia con 5. Finisce in 6: 54 o 56. 55 × 55 = 3025 e 3136 è più grande: 56."],
   buona: "Un numero al quadrato è il numero moltiplicato per se stesso. La radice torna indietro: cerca il numero che al quadrato fa quello. Per 784 divido le cifre a due a due da destra: 7 | 84. Dentro 7 ci sta 4, cioè 2 × 2, quindi la radice è un 20 e qualcosa. 784 finisce in 4: può essere 22 o 28. Faccio 25 × 25 = 625. 784 è più grande, quindi è 28." },
 
+{ id: "radicimente", mat: "Matematica", t: "Radici a mente, il trucco", per: "allenarti sulle radici, anche senza calcolatrice", link: null,
+  chiedi: "Quanto fa la radice di 87? Non è un numero preciso! Come fai a trovarla a mente?",
+  idee: [
+    ["Il quadrato perfetto appena sotto", ["quadrato", "81", "sotto"], "Da che numero parti?"],
+    ["La differenza va sopra la linea", ["differenza", "meno", "avanza", "6"], "E quello che avanza da 81 a 87, dove lo metti?"],
+    ["Il doppio della radice va sotto", ["doppio", "18", "per 2", "per due"], "E sotto la linea di frazione cosa scrivi?"],
+    ["Si sommano", ["somm", "aggiung", "9,33", "più"], "Adesso hai un 9 e una frazione. Che ci fai?"],
+    ["È un valore approssimato", ["approssim", "circa", "quasi", "vicin"], "Ma viene giusta giusta?"]],
+  cantonate: [
+    ["Sotto la linea di frazione metto 9, cioè la radice.", "Ci va il doppio della radice: 9 × 2 = 18."],
+    ["Con il trucco la radice di 87 viene esatta.", "È approssimata: il trucco dà 9,33, il valore vero è circa 9,327."],
+    ["Per la radice di 39 parto da 49.", "Parti dal quadrato appena sotto: 36, che è 6 × 6."]],
+  vere: [
+    ["La radice di 39 è circa 6,25.", "36 è 6 × 6, avanza 3, il doppio di 6 è 12: 3 : 12 = 0,25."],
+    ["La radice di 87 sta tra 9 e 10.", "9 × 9 = 81 e 10 × 10 = 100: 87 sta in mezzo."],
+    ["Con i numeri molto piccoli il trucco sbaglia di più.", "Per la radice di 2 dà 1,5, ma il valore vero è circa 1,41."]],
+  vita: ["Un'aiuola quadrata ha l'area di 30 metri quadrati. Quanto è lungo il lato, a mente?", "25 è 5 × 5, avanza 5, il doppio di 5 è 10: 5 : 10 = 0,5. Il lato è circa 5,5 metri."],
+  buona: "Per la radice di 87 cerco il quadrato perfetto appena sotto: 81, che è 9 × 9. Quindi comincia con 9. Poi faccio la differenza, 87 meno 81, cioè 6, e la metto sopra la linea di frazione. Sotto metto il doppio di 9, cioè 18. 6 : 18 fa circa 0,33. Lo sommo a 9 e trovo 9,33. È un valore approssimato, ma molto vicino a quello vero." },
+
 { id: "triangoli", mat: "Geometria", t: "Area del triangolo ed Erone", per: "venerdì 8/01, esercizi sui triangoli", link: ["/erone/", "Missione Erone"],
   chiedi: "Come trovi quanto è grande un triangolo? E se non sai l'altezza ma hai i tre lati?",
   idee: [
