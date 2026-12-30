@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione settori</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione settori della Scuola di Bedinburgh: settore primario, secondario e terziario, con smistamento dei lavori, filiere da mettere in fila e interrogazione a raffica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<style>
+.domanda{font:400 clamp(24px,5vw,36px)/1.2 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px;max-width:100%}
+.opz button:disabled{opacity:.55;cursor:default}
+.opz button.giusto{opacity:1;background:#d5f5e1;color:#222}
+.esito{text-align:center}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.ripasso li{margin:6px 0}
+.fila{max-width:26em;margin:8px auto;font-weight:700}
+.fila li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="/nino/#settori">Spiegalo a Nino</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Geografia · economia · nuova del 30/12</p>
+<h1>Missione <span>settori</span></h1>
+<p>Primario, secondario, terziario: chi prende, chi trasforma, chi serve. Tre giochi, e quando li finisci tutti arriva la medaglia.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco" open><summary><b>Prima ripassa</b></summary>
+<ol class="ripasso">
+<li><b>Primario:</b> prende le materie prime dalla natura. Agricoltura, allevamento, pesca, boschi.</li>
+<li><b>Secondario:</b> trasforma le materie prime in prodotti. Industria, artigianato, edilizia, energia.</li>
+<li><b>Terziario:</b> offre servizi. Commercio, turismo, trasporti, scuola, sanità.</li>
+<li><b>I rami del secondario:</b> alimentare, tessile, metallurgico, meccanico, chimico, del legno e della carta.</li>
+<li><b>Con la pizza:</b> il contadino coltiva il grano, il mulino fa la farina, la pizzeria te la serve.</li>
+<li><b>Caso dubbio:</b> miniere e cave a scuola stanno spesso nel primario, nelle statistiche nell'industria. Vale il tuo libro.</li>
+</ol>
+<p class="trucco"><b>Trucco:</b> il primario prende, il secondario trasforma, il terziario serve.</p></details>
+<section class="blocco" id="g1">
+<h3>Smista i lavori</h3>
+<p class="mut">17 lavori: in quale settore li metti?</p>
+</section>
+<section class="blocco" id="g2">
+<h3>Metti in fila</h3>
+<p class="mut">Tocca i passaggi nell'ordine giusto, dalla natura fino a te.</p>
+</section>
+<section class="blocco" id="g3">
+<h3>Interrogazione a raffica</h3>
+<p class="mut">12 domande. Se sbagli leggi il perché e la domanda torna dopo.</p>
+</section>
+</div>
+<footer class="piede"><a href="/nino/#settori">Adesso spiegalo a Nino</a> · <a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script src="/giochi.js"></script>
+<script src="/settori/dati.js"></script>
+<script>
+(function(){
+var D=window.SETTORI,M={id:"settori",nome:"settori",giochi:["smista","fila","raffica"]};
+Giochi.quiz(M,"smista","g1",D.smista,["Primario","Secondario","Terziario"]);
+Giochi.fila(M,"fila","g2",D.fila);
+Giochi.quiz(M,"raffica","g3",D.raffica);
+})();
+</script>
+</body>
+</html>
