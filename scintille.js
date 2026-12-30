@@ -72,7 +72,7 @@
   var MEDAGLIE = {
     radici: "Domatore di Radici", stima: "Cacciatore di Tane", dante: "Guida di Dante",
     contrappasso: "Giudice del Contrappasso", terzine: "Voce delle Terzine", serie: "Serie di fuoco",
-    newton: "Allievo di Newton", fune: "Re del Tiro alla fune", verbi: "Maestro dei Verbi", jazz: "Linea del Jazz", rock: "Enciclopedia del Rock", alimenti: "Chef della Tecnologia", francia: "Esploratore di Francia", erone: "Mago di Erone", lampo: "Fulmine dei Quadrati", seicento: "Storico del Seicento", valenze: "Signore delle Valenze", vedico: "Maestro Vedico", schemi: "Architetto delle Frasi", baricentro: "Equilibrista del Baricentro", vacanze: "Campione delle Vacanze", officina: "Aggiustatutto delle Verifiche", arco: "Costruttore di Archi", crescere: "Capitano di Se Stesso"
+    newton: "Allievo di Newton", fune: "Re del Tiro alla fune", verbi: "Maestro dei Verbi", jazz: "Linea del Jazz", rock: "Enciclopedia del Rock", alimenti: "Chef della Tecnologia", francia: "Esploratore di Francia", erone: "Mago di Erone", lampo: "Fulmine dei Quadrati", seicento: "Storico del Seicento", valenze: "Signore delle Valenze", vedico: "Maestro Vedico", schemi: "Architetto delle Frasi", baricentro: "Equilibrista del Baricentro", vacanze: "Campione delle Vacanze", settori: "Capitano dell'Economia", costituzione: "Guardiano della Costituzione", officina: "Aggiustatutto delle Verifiche", arco: "Costruttore di Archi", crescere: "Capitano di Se Stesso"
   };
 
   function vuoto() { return { tot: 0, fatti: {}, record: {}, medaglie: [], storia: [], ver: 0, serie: 0 }; }

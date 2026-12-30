@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script>
+if (location.protocol === "http:" && /^skooling\.(bedinburgh\.net|gabrielbedin\.it)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione Costituzione</title>
+<meta name="robots" content="noindex">
+<script src="/accesso.js"></script>
+<script src="/scintille.js"></script>
+<meta name="claude:search" content="Missione Costituzione della Scuola di Bedinburgh: come è nata e come è fatta la Costituzione italiana, articoli principali, poteri dello Stato, gioco del giudice sulle leggi inventate e interrogazione a raffica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scuola.css">
+<link rel="stylesheet" href="/armonia.css">
+<script src="/armonia.js"></script>
+<style>
+.domanda{font:400 clamp(24px,5vw,36px)/1.2 Bangers,Impact,sans-serif;text-align:center;margin:12px 0}
+.opz{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;justify-content:center}
+.opz button{font-size:19px;max-width:100%}
+.opz button:disabled{opacity:.55;cursor:default}
+.opz button.giusto{opacity:1;background:#d5f5e1;color:#222}
+.esito{text-align:center}
+.barra{height:14px;border:2px solid #222;border-radius:999px;overflow:hidden;background:#fff;margin-top:10px}
+.barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+.ripasso li{margin:6px 0}
+.fila{max-width:26em;margin:8px auto;font-weight:700}
+.fila li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SCUOLA</a><nav><a href="/">Tutte le missioni</a><a href="/nino/#costituzione">Spiegalo a Nino</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Educazione civica · nuova del 30/12</p>
+<h1>Missione <span>Costituzione</span></h1>
+<p>Il regolamento di gioco dell'Italia. Fai il giudice, rimetti in fila la storia e rispondi alla raffica: con tutti e tre i giochi arriva la medaglia.</p>
+</header>
+<div id="scintille"></div>
+<details class="blocco" open><summary><b>Prima ripassa</b></summary>
+<ol class="ripasso">
+<li><b>Cos'è:</b> la legge fondamentale dello Stato. Tutte le altre leggi devono rispettarla.</li>
+<li><b>Come nasce:</b> il 2 giugno 1946 gli italiani scelgono la Repubblica ed eleggono l'Assemblea Costituente, che la approva il 22 dicembre 1947. È in vigore dal <b>1° gennaio 1948</b>.</li>
+<li><b>Come è fatta:</b> 139 articoli. Principi fondamentali (1-12), diritti e doveri dei cittadini (13-54), ordinamento della Repubblica (55-139). In fondo, 18 disposizioni transitorie e finali.</li>
+<li><b>Articoli da sapere:</b> 1 lavoro e sovranità del popolo, 3 uguaglianza, 11 ripudio della guerra, 12 bandiera, 21 libertà di pensiero, 34 scuola aperta a tutti.</li>
+<li><b>I tre poteri:</b> il Parlamento fa le leggi, il Governo le mette in pratica, i giudici le fanno rispettare.</li>
+<li><b>È rigida:</b> per cambiarla serve una procedura più lunga. La Repubblica non si può cambiare.</li>
+<li><b>Il guardiano:</b> la Corte costituzionale annulla le leggi che la violano.</li>
+</ol>
+<p class="trucco"><b>Trucco:</b> è come il regolamento di un gioco. Le leggi sono le mosse, e nessuna mossa può andare contro il regolamento.</p></details>
+<section class="blocco" id="g1">
+<h3>Fai il giudice</h3>
+<p class="mut">13 leggi inventate. Rispettano la Costituzione? Passa o Bocciata, decidi tu.</p>
+</section>
+<section class="blocco" id="g2">
+<h3>Metti in fila</h3>
+<p class="mut">Tocca i passaggi nell'ordine giusto.</p>
+</section>
+<section class="blocco" id="g3">
+<h3>Interrogazione a raffica</h3>
+<p class="mut">19 domande. Se sbagli leggi il perché e la domanda torna dopo.</p>
+</section>
+</div>
+<footer class="piede"><a href="/nino/#costituzione">Adesso spiegalo a Nino</a> · <a href="/">Torna alla Scuola di Bedinburgh</a></footer>
+<script src="/giochi.js"></script>
+<script src="/costituzione/dati.js"></script>
+<script>
+(function(){
+var D=window.COSTITUZIONE,M={id:"costituzione",nome:"Costituzione",giochi:["legge","fila","raffica"]};
+Giochi.quiz(M,"legge","g1",D.legge,["Passa","Bocciata"]);
+Giochi.fila(M,"fila","g2",D.fila);
+Giochi.quiz(M,"raffica","g3",D.raffica);
+})();
+</script>
+</body>
+</html>

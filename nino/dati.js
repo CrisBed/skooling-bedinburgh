@@ -184,7 +184,45 @@ g.NINO = [
     ["Lo stracchino è un formaggio a pasta molle.", "Si confeziona subito dopo aver rotto la cagliata."],
     ["Il Parmigiano Reggiano è un formaggio duro e stagionato.", "È anche più ricco di proteine dei formaggi a pasta molle."]],
   vita: ["Ti fai un taglietto e dopo un po' il sangue si ferma da solo. Cosa ha in comune con il formaggio?", "La coagulazione: un liquido diventa più solido. Nel sangue c'entrano le piastrine, nel latte il caglio."],
-  buona: "Per fare il formaggio si aggiunge al latte il caglio, che contiene enzimi. Il caglio si aggancia alla caseina e il latte coagula: da liquido diventa solido. Può venire dallo stomaco del vitello, dalle muffe o dalle piante. Poi si rompe la cagliata. I formaggi a pasta molle, come lo stracchino, sono pronti subito. Gli altri si mettono in forma e si lasciano stagionare: diventano semiduri o duri, come il Parmigiano Reggiano." }
+  buona: "Per fare il formaggio si aggiunge al latte il caglio, che contiene enzimi. Il caglio si aggancia alla caseina e il latte coagula: da liquido diventa solido. Può venire dallo stomaco del vitello, dalle muffe o dalle piante. Poi si rompe la cagliata. I formaggi a pasta molle, come lo stracchino, sono pronti subito. Gli altri si mettono in forma e si lasciano stagionare: diventano semiduri o duri, come il Parmigiano Reggiano." },
+
+{ id: "settori", mat: "Geografia", t: "I tre settori dell'economia", per: "ripassare quando vuoi", link: ["/settori/", "Missione settori"],
+  chiedi: "Cos'è il settore secondario? E perché secondario, c'è anche un primo?",
+  idee: [
+    ["Il secondario trasforma", ["trasform"], "Ma una fabbrica, alla fine, cosa fa alle cose che le arrivano?"],
+    ["Le materie prime", ["materie prime", "materia prima"], "E le cose da trasformare come si chiamano?"],
+    ["Il primario prende dalla natura", ["primario", "agricoltura", "natura"], "Allora il primo settore qual è?"],
+    ["Il terziario offre servizi", ["terziario", "serviz"], "E la pizzeria e il dottore dove li metto?"],
+    ["Un esempio di industria o artigianato", ["pastificio", "mulino", "fabbrica", "falegname", "caseificio", "acciaieria"], "Mi fai un esempio vero di secondario?"]],
+  cantonate: [
+    ["Il contadino sta nel secondario, perché lavora tanto.", "Sta nel primario: prende il grano dalla terra. Non conta quanto si lavora, ma cosa si fa."],
+    ["La pizzeria è secondario, perché trasforma la farina in pizza.", "Di solito si mette nel terziario: è ristorazione, cioè un servizio al cliente. La fabbrica di pizze surgelate invece è secondario."],
+    ["Il falegname non conta, perché non ha una fabbrica.", "Conta eccome: l'artigianato fa parte del secondario, trasforma il legno in mobili."]],
+  vere: [
+    ["Chi costruisce case lavora nel secondario.", "L'edilizia fa parte del secondario."],
+    ["Il pescatore lavora nel primario.", "Prende i pesci dal mare."],
+    ["Il negozio di scarpe sta nel terziario.", "Vendere è un servizio, il commercio."]],
+  vita: ["Prendi la tua bici: riesci a trovarci tutti e tre i settori?", "Primario: la gomma naturale presa dagli alberi. Secondario: la fabbrica che fa il telaio e la monta. Terziario: il negozio che la vende e chi la ripara."],
+  buona: "Il settore secondario trasforma le materie prime in prodotti. Per esempio il pastificio trasforma la semola in pasta e il falegname trasforma il legno in mobili. Il settore primario viene prima, perché prende le materie prime dalla natura: agricoltura, allevamento e pesca. Il terziario offre servizi: negozi, trasporti, scuola, ospedali." },
+
+{ id: "costituzione", mat: "Educazione civica", t: "La Costituzione italiana", per: "ripassare quando vuoi", link: ["/costituzione/", "Missione Costituzione"],
+  chiedi: "Cos'è la Costituzione? È una legge come le altre?",
+  idee: [
+    ["È la legge fondamentale", ["fondamental", "piu importante", "sopra tutte"], "Se ci sono tante leggi, questa cos'ha di speciale?"],
+    ["Le altre leggi devono rispettarla", ["rispett", "non possono andare contro", "contraria"], "E se fanno una legge che dice il contrario?"],
+    ["La data: 1948", ["1948", "48"], "Quando è cominciata a valere?"],
+    ["Nasce dopo la scelta della Repubblica", ["repubblica", "1946", "costituente"], "E prima? Chi l'ha scritta?"],
+    ["Diritti e doveri", ["diritt", "dover"], "Ma dentro cosa c'è scritto?"]],
+  cantonate: [
+    ["La Costituzione l'ha scritta il re.", "L'ha scritta l'Assemblea Costituente, eletta dagli italiani il 2 giugno 1946, lo stesso giorno in cui hanno scelto la Repubblica."],
+    ["La Costituzione non si può cambiare mai, neanche una parola.", "Si può cambiare, con una procedura più lunga. Quello che non si può cambiare è la forma repubblicana."],
+    ["La Costituzione dice solo cosa è vietato.", "Dice prima di tutto quali diritti hai, per esempio la scuola, la salute e la libertà di pensiero. Poi ci sono anche i doveri."]],
+  vere: [
+    ["Per l'articolo 3 siamo tutti uguali davanti alla legge.", "È il principio di uguaglianza."],
+    ["Per l'articolo 11 l'Italia ripudia la guerra.", "La rifiuta come offesa agli altri popoli e come modo per risolvere le liti."],
+    ["Le leggi le fa il Parlamento.", "Camera e Senato: è il potere legislativo."]],
+  vita: ["In classe decidete un regolamento. Poi uno propone: chi porta gli occhiali non può parlare. Cosa direbbe la Costituzione?", "No: articolo 3, siamo tutti uguali. E articolo 21, tutti possono dire quello che pensano."],
+  buona: "La Costituzione è la legge fondamentale dello Stato: tutte le altre leggi devono rispettarla. Il 2 giugno 1946 gli italiani hanno scelto la Repubblica e hanno eletto l'Assemblea Costituente, che l'ha scritta. È in vigore dal 1° gennaio 1948. Ha 139 articoli: dice quali sono i diritti e i doveri dei cittadini e come funziona lo Stato. Se una legge va contro la Costituzione, la Corte costituzionale la annulla." }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = g.NINO;
 })(typeof window !== "undefined" ? window : globalThis);
