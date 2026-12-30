@@ -7,7 +7,7 @@ await import("../nino/motore.js");
 const N = globalThis.NINO, M = globalThis.NinoMotore;
 test("ogni argomento e completo e la spiegazione buona contiene tutte le idee", () => {
   assert.equal(new Set(N.map((a) => a.id)).size, N.length);
-  N.forEach((a) => { assert.ok(a.idee.length >= 4 && a.cantonate.length >= 3 && a.vita.length === 2, a.id); assert.deepEqual(M.manca(a, a.buona).map((i) => i[0]), [], a.id); assert.equal(M.manca(a, "boh").length, a.idee.length, a.id); });
+  N.forEach((a) => { assert.ok(a.idee.length >= 4 && a.cantonate.length >= 3 && a.vita.length === 2 && a.vere.length >= 3 && a.vere.every((v) => v.length === 2), a.id); assert.deepEqual(M.manca(a, a.buona).map((i) => i[0]), [], a.id); assert.equal(M.manca(a, "boh").length, a.idee.length, a.id); });
 });
 test("ritorni a 1, 3 e 7 giorni, e domani se da rivedere", () => {
   const g = new Date(2026, 11, 30, 12); let s = null;

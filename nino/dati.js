@@ -1,6 +1,6 @@
 /* Spiegalo a Nino: argomenti. Tutto e scritto prima, nessuna IA e nessun invio: le spiegazioni restano sul dispositivo.
    idee: [nome, parole spia (servono solo a scegliere la domanda), domanda di Nino]
-   cantonate: [frase sbagliata di Nino, risposta giusta]  vita: [domanda, risposta]  buona: spiegazione di confronto */
+   cantonate: [frase sbagliata di Nino, risposta giusta]  vere: [frase giusta di Nino, perche]  vita: [domanda, risposta]  buona: spiegazione di confronto */
 (function (g) {
 g.NINO = [
 { id: "radici", mat: "Aritmetica", t: "Quadrati e radici", per: "giovedì 7/01, interrogazione", link: ["/vedico/", "Missione radici vediche"],
@@ -15,6 +15,7 @@ g.NINO = [
     ["Ho capito! 7 al quadrato fa 14, perché è 7 due volte.", "7 al quadrato è 7 × 7 = 49. Con 7 + 7 = 14 hai fatto il doppio, non il quadrato."],
     ["Allora 2 al cubo fa 6, perché 2 per 3 fa 6.", "2 al cubo è 2 × 2 × 2 = 8. Il 3 dice quante volte scrivi il 2, non per quanto lo moltiplichi."],
     ["784 finisce in 4, quindi la radice finisce per forza in 2.", "Può finire in 2 o in 8, perché anche 8 × 8 = 64 finisce in 4. Poi si confronta con 25 × 25 = 625: 784 è più grande, quindi 28."]],
+  vere: [["La radice quadrata di 81 è 9.", "9 × 9 = 81."], ["12 al quadrato fa 144.", "12 × 12 = 144."], ["Un quadrato che finisce in 5 ha la radice che finisce in 5.", "5 è l'unica cifra che al quadrato finisce in 5."]],
   vita: ["Prova tu con 3136: che radice ha?", "31 | 36. Dentro 31 ci sta 25, quindi la radice comincia con 5. Finisce in 6: 54 o 56. 55 × 55 = 3025 e 3136 è più grande: 56."],
   buona: "Un numero al quadrato è il numero moltiplicato per se stesso. La radice torna indietro: cerca il numero che al quadrato fa quello. Per 784 divido le cifre a due a due da destra: 7 | 84. Dentro 7 ci sta 4, cioè 2 × 2, quindi la radice è un 20 e qualcosa. 784 finisce in 4: può essere 22 o 28. Faccio 25 × 25 = 625. 784 è più grande, quindi è 28." },
 
@@ -30,6 +31,7 @@ g.NINO = [
     ["Quindi per l'area del triangolo basta fare base per altezza.", "Manca il diviso 2. Base per altezza è il rettangolo o il parallelogramma: il triangolo è la metà."],
     ["Nella formula di Erone, p è il perimetro intero.", "p è il semiperimetro, cioè metà del perimetro. Lati 6, 8 e 10: il perimetro è 24, p è 12."],
     ["Se ho l'area e la base, l'altezza è area diviso base.", "Prima devi raddoppiare l'area: altezza = area × 2 : base."]],
+  vere: [["Un triangolo con base 10 e altezza 6 ha area 30.", "10 × 6 = 60, diviso 2 fa 30."], ["Con Erone non serve conoscere l'altezza.", "Bastano i tre lati."], ["L'ultimo passo di Erone è la radice quadrata.", "Prima fai il prodotto, poi la radice."]],
   vita: ["Un triangolo ha i lati di 6, 8 e 10 cm. Quanto fa l'area con Erone?", "p = 24 : 2 = 12. Poi 12 × 6 × 4 × 2 = 576. La radice di 576 è 24: l'area è 24 cm²."],
   buona: "L'area del triangolo è base per altezza diviso 2, perché due triangoli uguali formano un parallelogramma. Se ho solo i tre lati uso Erone. Sommo i lati e divido per 2: è il semiperimetro p. Poi faccio p meno ogni lato, moltiplico p per le tre differenze e alla fine faccio la radice quadrata." },
 
@@ -44,6 +46,7 @@ g.NINO = [
     ["Le cose pesanti non cadono mai, perché il peso le tiene giù.", "Conta dove cade la verticale del baricentro. Se esce dalla base d'appoggio, cade anche un armadio pesantissimo."],
     ["Il baricentro è sempre esattamente a metà dell'oggetto.", "Solo se è regolare e fatto tutto uguale. Se una parte pesa di più, il baricentro si sposta verso quella parte."],
     ["Se la torre è storta, vuol dire che non ha il baricentro.", "Il baricentro ce l'hanno tutti gli oggetti. La torre sta in piedi perché la sua verticale cade ancora dentro la base."]],
+  vere: [["Se allargo la base, un oggetto è più stabile.", "La verticale del baricentro resta dentro più facilmente."], ["Un po' d'acqua in fondo alla lattina abbassa il baricentro.", "Il peso sta in basso, quindi il baricentro scende."], ["Un cartoncino appeso nel suo baricentro resta come lo metto.", "È l'equilibrio indifferente."]],
   vita: ["Sei in piedi su un autobus che si muove. Perché con i piedi larghi stai più fermo?", "Allarghi la base d'appoggio. Così la verticale del baricentro resta dentro più facilmente."],
   buona: "Un corpo sta fermo quando le forze si annullano: il libro pesa, il tavolo spinge in su. Il baricentro è il punto dove si concentra il peso di un corpo. Un oggetto sta in piedi se la verticale che scende dal baricentro cade dentro la base d'appoggio. Se esce, cade. La torre inclinata è storta, ma la verticale è ancora dentro. L'equilibrio può essere stabile se torna com'era, instabile se cade, indifferente se resta dove lo metto." },
 
@@ -59,6 +62,7 @@ g.NINO = [
     ["La chiave di volta si mette per prima, così regge tutto il resto.", "Si mette per ultima, in alto. Prima i conci stanno su grazie alla centina di legno."],
     ["La volta a botte appoggia su quattro pilastri.", "La volta a botte appoggia su due muri. Sui quattro pilastri appoggia la volta a crociera."],
     ["Nell'arco le pietre vengono tirate, come una corda.", "Vengono schiacciate una contro l'altra: è la compressione. Per questo l'arco regge."]],
+  vere: [["La centina è una struttura di legno che regge l'arco mentre lo costruisci.", "Si toglie dopo aver messo la chiave di volta."], ["I conci hanno la forma di un trapezio.", "Più larghi fuori e più stretti dentro: così non scivolano giù."], ["La volta a crociera è fatta di quattro unghie.", "Con i quattro fusi si fa quella a padiglione."]],
   vita: ["In una chiesa vuoi aprire grandi finestre nei muri. Scegli la volta a botte o a crociera?", "A crociera: il peso va sui quattro pilastri, quindi nei muri si possono aprire finestre."],
   buona: "L'arco è fatto di conci, pietre a forma di trapezio che si schiacciano una contro l'altra. In alto c'è la chiave di volta, che si mette per ultima. A tutto sesto vuol dire a semicerchio. Se allungo l'arco ottengo la volta a botte, che appoggia su due muri. La volta a crociera scarica il peso su quattro pilastri." },
 
@@ -74,8 +78,28 @@ g.NINO = [
     ["Gli amanuensi erano quelli che facevano i disegni nei libri.", "I disegni li facevano i miniaturisti. Gli amanuensi copiavano il testo a mano. I rilegatori mettevano insieme le pagine e la copertina."],
     ["Il chiostro era la stanza dove si scrivevano i libri.", "Il chiostro è il cortile con intorno il colonnato coperto. I libri si scrivevano nello scriptorium."],
     ["I pellegrinaggi erano gare per vedere chi camminava di più.", "Erano cammini di fede e di penitenza. I monasteri lungo la strada davano riposo e cibo."]],
+  vere: [["L'abate era il capo del monastero.", "Guidava la comunità dei monaci."], ["Nei monasteri si copiavano libri che altrimenti si sarebbero persi.", "È grazie agli amanuensi se leggiamo ancora molti testi antichi."], ["I monasteri potevano ospitare i pellegrini.", "Molti stavano lungo le vie dei pellegrinaggi."]],
   vita: ["Perché lo scriptorium aveva finestre grandi?", "Non c'era la luce elettrica: per copiare e disegnare serviva la luce del giorno."],
   buona: "I monasteri nascono fuori dalle città e sono come piccole città. Ci vivono i monaci, guidati dall'abate. Il cuore è la chiesa, con accanto il chiostro, un cortile con il colonnato coperto. Nello scriptorium gli amanuensi copiano i libri a mano, i miniaturisti li illustrano e i rilegatori li mettono insieme. I monasteri ospitano anche i pellegrini." },
+
+{ id: "romanico", mat: "Arte", t: "Il romanico", per: "lunedì 11/01, pagina 17, poi la verifica", link: null,
+  chiedi: "Cos'è il romanico? Come riconosco una cattedrale romanica quando ci passo davanti?",
+  idee: [
+    ["La cattedrale è l'edificio simbolo", ["cattedral"], "Qual è l'edificio più importante del romanico?"],
+    ["Archi a tutto sesto, volte e pareti spesse", ["tutto sesto", "volta", "volte", "pareti spesse", "muri spessi"], "E com'è fatta? I muri sono sottili o grossi?"],
+    ["Dentro: navate e campate", ["navat", "campat"], "Quando entro, lo spazio com'è diviso?"],
+    ["Wiligelmo e Antelami", ["wiligelmo", "antelami"], "Chi erano gli scultori famosi?"],
+    ["Scultura e pittura insegnano", ["didattic", "insegna", "spiega"], "Perché riempivano le chiese di figure?"]],
+  cantonate: [
+    ["Le chiese romaniche hanno muri sottili e leggeri.", "Hanno pareti spesse, che reggono il peso delle volte."],
+    ["Wiligelmo era un pittore.", "Era uno scultore, come Benedetto Antelami. Il suo stile è semplice ed espressivo."],
+    ["Il romanico è identico in tutta Italia.", "Cambia con le tradizioni e i materiali: loggette e archetti al Nord, fasce di due colori in Toscana, mosaici in Sicilia."]],
+  vere: [
+    ["La volta a crociera si usa nelle cattedrali romaniche.", "È una delle caratteristiche dell'interno, con le navate divise in campate."],
+    ["In Sicilia si vede l'influenza araba e bizantina, soprattutto nei mosaici.", "È la caratteristica del romanico siciliano."],
+    ["Le figure nelle chiese servivano anche a insegnare la fede.", "È la funzione didattica: immagini semplici e grandi, che tutti capivano."]],
+  vita: ["Vedi una chiesa a Pisa con la facciata a strisce chiare e scure. Che indizio è?", "Le fasce di due colori sono tipiche del romanico di Pisa e della Toscana."],
+  buona: "Il romanico è lo stile delle grandi cattedrali costruite intorno all'anno Mille. Riprende dall'architettura romana l'arco a tutto sesto e la volta a botte, usa la volta a crociera e ha pareti spesse. Dentro, lo spazio è diviso in navate, e le navate in campate. Gli scultori più importanti sono Wiligelmo e Benedetto Antelami. Scultura e pittura hanno una funzione didattica: spiegano la fede con immagini semplici." },
 
 { id: "crisi", mat: "Storia", t: "Il Seicento: la crisi", per: "la verifica di storia al rientro", link: ["/seicento/", "Missione Seicento"],
   chiedi: "Perché dicono che il Seicento è stato un secolo di crisi? Cosa succedeva alla gente?",
@@ -88,6 +112,7 @@ g.NINO = [
     ["Con la carestia la gente mangiava poco, però si ammalava di meno.", "Il contrario: chi mangia poco è debole e si ammala più facilmente. Così la carestia aiuta l'epidemia."],
     ["Nel Seicento i soldati contavano solo se erano bravissimi con la spada.", "Con i cannoni e le armi da fuoco conta meno la bravura del singolo. Gli eserciti diventano grandi e costosi."],
     ["Se c'è una crisi, non migliora niente.", "La crisi spinge anche a cambiare: nella seconda metà del secolo migliorano igiene, strade e tecniche agricole."]],
+  vere: [["Gli eserciti in marcia portavano anche le malattie.", "I soldati si spostavano e diffondevano il contagio."], ["Nel Seicento gli eserciti diventano più numerosi e più costosi.", "Servono più soldati, armi e denaro."], ["La crisi ha spinto anche a cambiare.", "Migliorano igiene, strade e agricoltura."]],
   vita: ["Un esercito attraversa un paese. Fai due esempi di come peggiora la vita di chi ci abita.", "Distrugge i campi e prende il cibo, quindi arriva la fame. E i soldati possono portare le malattie da un posto all'altro."],
   buona: "Il Seicento è un secolo di crisi perché arrivano carestie, guerre ed epidemie, e una fa peggiorare l'altra. Chi mangia poco si ammala di più. Gli eserciti distruggono i campi e portano malattie. Le guerre costano di più, perché ci sono cannoni ed eserciti numerosi. Però la crisi spinge anche a migliorare igiene, strade e agricoltura." },
 
@@ -103,8 +128,28 @@ g.NINO = [
     ["Il commercio triangolare si chiama così perché vendevano oggetti a triangolo.", "Il viaggio ha tre lati: merci dall'Europa all'Africa, persone rese schiave dall'Africa all'America, zucchero, tabacco e cotone dall'America all'Europa."],
     ["Nell'economia-mondo le colonie erano la parte più ricca.", "Il centro ricco era l'Europa del Nord. Le colonie erano le periferie povere, che mandavano materie prime."],
     ["Galileo diceva: se una cosa è scritta nei libri antichi, è vera di sicuro.", "Galileo osserva, fa un'ipotesi e la controlla con gli esperimenti."]],
+  vere: [["Newton ha spiegato la gravitazione universale.", "È la forza con cui i corpi si attirano."], ["I padri pellegrini arrivano in America nel 1620.", "Erano puritani inglesi."], ["Le accademie servivano agli scienziati per scambiarsi le scoperte.", "Erano luoghi di incontro."]],
   vita: ["Vuoi scoprire se un pallone cade più in fretta quando è più gonfio. Come faresti, alla maniera di Galileo?", "Faccio un'ipotesi, poi provo: stesso pallone, stessa altezza, più volte, cambiando solo quanto è gonfio. Misuro e confronto."],
   buona: "Nel Seicento nasce l'economia-mondo: l'Europa del Nord è il centro ricco e le colonie sono le periferie povere. In America del Nord arrivano coloni inglesi, olandesi e francesi, che tolgono le terre ai nativi. Con il commercio triangolare gli africani vengono portati come schiavi in America. Galileo usa gli esperimenti e Newton spiega la gravitazione. L'arte barocca vuole stupire." },
+
+{ id: "trentanni", mat: "Storia", t: "La guerra dei Trent'anni", per: "la verifica al rientro, capitolo 5, pagine 134 e 135", link: null,
+  chiedi: "Cos'è stata la guerra dei Trent'anni? Chi ha vinto e cosa è cambiato in Europa?",
+  idee: [
+    ["Dal 1618 al 1648", ["1618", "1648", "trent'anni", "trenta anni"], "Quando comincia e quando finisce?"],
+    ["Prima la religione, poi il potere in Europa", ["cattolic", "protestant", "predominio", "comandare in europa"], "Perché litigavano? Solo per la religione?"],
+    ["La pace di Vestfalia: su la Francia, giù la Spagna", ["vestfalia", "francia"], "Com'è finita? Chi ci ha guadagnato?"],
+    ["Tasse e rivolte, la Fronda", ["tasse", "rivolt", "fronda"], "E la gente era contenta di pagare la guerra?"],
+    ["La Spagna in crisi, l'Olanda in ascesa", ["olanda", "olandes", "paesi bassi", "amsterdam", "rendita"], "Dopo la guerra, chi diventa ricco e chi va in crisi?"]],
+  cantonate: [
+    ["La guerra è finita con la vittoria della Spagna, che è diventata più forte.", "La Spagna perde territori. È la Francia che si ingrandisce e diventa la nuova grande potenza."],
+    ["La Spagna era ricca perché investiva bene l'oro delle colonie.", "La classe dirigente viveva di rendita, senza investire. Quando arrivano meno metalli preziosi, esplode la crisi."],
+    ["Nella Fronda i contadini hanno cacciato il re per sempre.", "La corte deve fuggire, ma poi i nobili temono di perdere i privilegi e fanno finire la rivolta."]],
+  vere: [
+    ["Nel Seicento Amsterdam è al centro dei commerci mondiali.", "Diventa il porto più importante d'Europa, grazie anche ai canali."],
+    ["All'inizio la guerra riguarda gli Stati cattolici e protestanti dell'Impero.", "Poi si allarga e la religione passa in secondo piano."],
+    ["Dal 1639 il Giappone vieta agli stranieri di abitare nel Paese.", "Lo decidono i Tokugawa, la famiglia che ha il potere come shogun."]],
+  vita: ["Un re deve pagare una guerra lunghissima. Da dove prende i soldi, e cosa rischia?", "Aumenta le tasse. I contadini, già in crisi, possono ribellarsi, come succede in Francia, Spagna e Italia meridionale."],
+  buona: "La guerra dei Trent'anni va dal 1618 al 1648. Comincia tra principi cattolici e protestanti dell'Impero, poi diventa una guerra per il predominio in Europa. Finisce con la pace di Vestfalia: la Francia diventa una grande potenza, la Spagna perde territori. Per pagarla i re aumentano le tasse e scoppiano rivolte, come la Fronda. La Spagna va in crisi, mentre i Paesi Bassi diventano ricchi con i commerci." },
 
 { id: "alimenti", mat: "Tecnologia", t: "Pane, pasta e latte", per: "giovedì 7/01, pagine 225 e 228", link: ["/alimenti/", "Missione alimenti"],
   chiedi: "Come si arriva dal grano al pane e alla pasta? E perché certo latte sta fuori dal frigo?",
@@ -118,6 +163,7 @@ g.NINO = [
     ["La farina 00 è quella con più fibre.", "È il contrario: la 00 è la più raffinata. Quella con più fibre è l'integrale."],
     ["DOP e IGP sono la stessa cosa.", "DOP: tutte le fasi si fanno nel territorio d'origine. IGP: basta almeno una fase in quel territorio."],
     ["Il latte UHT sta fuori dal frigo anche dopo che l'hai aperto.", "Solo finché è chiuso. Dopo averlo aperto va in frigo."]],
+  vere: [["Per la pasta si usa la semola di grano duro.", "Il grano tenero serve per pane e dolci."], ["La trafilatura dà la forma alla pasta.", "L'impasto passa attraverso i fori della trafila."], ["Nello yogurt il lattosio diventa acido lattico.", "Lo fanno i fermenti lattici."]],
   vita: ["Al supermercato vedi un latte in frigo che scade fra pochi giorni e uno sullo scaffale che dura mesi. Cosa è cambiato?", "Il primo è pastorizzato, scaldato a 75-85 gradi. Il secondo è UHT, a 140 gradi per pochi secondi: chiuso, si conserva fuori dal frigo."],
   buona: "Dal grano si ottiene la farina. Con il grano tenero si fa il pane: si impasta con acqua, lievito e sale, si lascia lievitare e si cuoce in forno. Con la semola di grano duro si fa la pasta: l'impasto passa nelle trafile, che danno la forma, poi si essicca. Il latte pastorizzato va in frigo. Quello UHT è scaldato a 140 gradi e chiuso sta fuori. Con i fermenti il latte diventa yogurt, con la panna si fa il burro." }
 ];

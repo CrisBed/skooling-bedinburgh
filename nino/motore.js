@@ -80,13 +80,34 @@
     var due2 = el("div", "due");
     [["Prima", uno], ["Dopo", due], ["Una spiegazione buona", a.buona]].forEach(function (x) { if (!x[1]) return; var d = el("div"); d.appendChild(el("b", "", x[0])); d.appendChild(el("p", "", x[1])); due2.appendChild(d); });
     var ul = el("ul", "idee"); a.idee.forEach(function (i) { var li = el("li"), l = el("label"), c = el("input"); c.type = "checkbox"; l.appendChild(c); l.appendChild(document.createTextNode(" " + i[0])); li.appendChild(l); ul.appendChild(li); });
-    function chiudi(bene) { mem[a.id] = Object.assign(mem[a.id] || {}, dopo(mem[a.id], bene)); salva(); fine(a); }
-    pagina(due2, el("p", "domanda", "Quali di queste cose hai detto?"), el("p", "mut", "Decidi tu, nessuno conta i punti."), ul,
-      riga(bot("Adesso la so spiegare", "p", function () { chiudi(true); }), bot("La rivedo domani", "s", function () { chiudi(false); })));
+    pagina(due2, el("p", "domanda", "Quali di queste cose hai detto?"), el("p", "mut", "Questa parte la controlli tu. Subito dopo c'è una prova che si corregge da sola."), ul,
+      riga(bot("Vai alla prova", "p", function () { prova(a); })));
   }
-  function fine(a) {
+  // 5. La prova: cinque frasi di Nino, giuste o sbagliate. Qui la correzione e certa, perche le risposte sono fissate.
+  function prova(a) {
+    var tutte = a.cantonate.map(function (c) { return [c[0], false, c[1]]; }).concat(a.vere.map(function (v) { return [v[0], true, v[1]]; }));
+    var coda = mischia(tutte).slice(0, 5), n = 0, ok = 0, sbagli = [];
+    (function giro() {
+      if (n >= coda.length) { esito(a, ok, coda.length, sbagli); return; }
+      var f = coda[n], e = el("p", "giusta"); e.hidden = true; e.setAttribute("aria-live", "polite");
+      var av = bot("Avanti", "p", function () { n++; giro(); }); av.hidden = true;
+      function risposta(r) {
+        var bene = r === f[1]; if (bene) ok++; else sbagli.push(f);
+        e.className = bene ? "giusta" : "giusta no"; e.textContent = (bene ? "Esatto. " : "No, " + (f[1] ? "era giusta. " : "era sbagliata. ")) + f[2];
+        e.hidden = av.hidden = false; r1.hidden = true; av.focus();
+      }
+      var r1 = riga(bot("Ha ragione", "p", function () { risposta(true); }), bot("Si sbaglia", "s", function () { risposta(false); }));
+      pagina(el("p", "etichetta", "La prova · frase " + (n + 1) + " di " + coda.length), nino(f[0]), el("p", "mut", "Nino ha ragione o si sbaglia?"), r1, e, riga(av));
+    })();
+  }
+  function esito(a, ok, tot, sbagli) {
+    var bene = !sbagli.length; mem[a.id] = Object.assign(mem[a.id] || {}, dopo(mem[a.id], bene)); salva();
+    fine(a, el("p", "domanda", bene ? "Prova superata: " + ok + " su " + tot + "." : ok + " su " + tot + ". Questo argomento torna domani."), sbagli);
+  }
+  function fine(a, voto, sbagli) {
+    var l2 = null; if (sbagli.length) { l2 = el("ul", "idee"); sbagli.forEach(function (f) { l2.appendChild(el("li", "", f[2])); }); }
     var p = el("p", "mut", quando(mem[a.id]) + ". "); if (a.link) { var l = el("a", "", a.link[1]); l.href = a.link[0]; p.appendChild(document.createTextNode("Se vuoi esercitarti: ")); p.appendChild(l); }
-    pagina(nino("Grazie maestro! Ho capito perché me l'hai spiegato tu."), p, el("p", "mut", "In più, se hai voglia: " + a.vita[0]), sfuma("Vedi la risposta", a.vita[1]), riga(bot("Un altro argomento", "p", function () { location.hash = ""; })));
+    pagina(voto, l2 ? el("p", "mut", "Da ripassare:") : null, l2, nino(sbagli.length ? "Domani me lo rispieghi? Queste cose le ho capite a metà." : "Grazie maestro! Ho capito perché me l'hai spiegato tu."), p, el("p", "mut", "In più, se hai voglia: " + a.vita[0]), sfuma("Vedi la risposta", a.vita[1]), riga(bot("Un altro argomento", "p", function () { location.hash = ""; })));
   }
   // Tre domande per arrivare tranquillo: facoltative, senza tempo
   function domande() {
