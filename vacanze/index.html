@@ -113,7 +113,7 @@ function disegna(){
     setTimeout(function(){var f2=fatti(),tutti=true;P.forEach(function(H){H[2].forEach(function(x,j){if(!f2[chiave(H[0],j)])tutti=false})});
      if(tutti&&window.Scintille)Scintille.medaglia("vacanze");disegna()},300)});
    sez.appendChild(r)});
-  var K={"2026-12-30":[["radici","Quadrati e radici"],["alimenti","Pane, pasta e latte"]],"2026-12-31":[["baricentro","Baricentro ed equilibrio"]],"2027-01-02":[["triangoli","Area del triangolo ed Erone"],["archi","Archi e volte"]],"2027-01-04":[["romanico","Il romanico"],["monasteri","I monasteri"]],"2027-01-05":[["crisi","Il Seicento: la crisi"],["mondo","Il Seicento: mondo e scienza"],["trentanni","La guerra dei Trent'anni"]]}[G[0]];
+  var K={"2026-12-30":[["radici","Quadrati e radici"],["alimenti","Pane, pasta e latte"],["formaggio","Come nasce il formaggio"]],"2026-12-31":[["baricentro","Baricentro ed equilibrio"]],"2027-01-02":[["triangoli","Area del triangolo ed Erone"],["archi","Archi e volte"]],"2027-01-04":[["romanico","Il romanico"],["monasteri","I monasteri"]],"2027-01-05":[["crisi","Il Seicento: la crisi"],["mondo","Il Seicento: mondo e scienza"],["trentanni","La guerra dei Trent'anni"]]}[G[0]];
   if(K){var z=document.createElement("p");z.className="es";z.innerHTML="<b>Spiegalo a Nino, 5 minuti:</b> "+K.map(function(k){return "<a href=\"/nino/#"+k[0]+"\">"+k[1]+"</a>"}).join(" oppure ")+". Non conta per la medaglia.";sez.appendChild(z)}
   box.appendChild(sez)});
  document.getElementById("conto").textContent=ok+" blocchi su "+tot+" fatti, "+giorniOk+" mattine complete su 7.";
