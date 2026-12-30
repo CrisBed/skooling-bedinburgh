@@ -205,6 +205,25 @@ g.NINO = [
   vita: ["Ti fai un taglietto e dopo un po' il sangue si ferma da solo. Cosa ha in comune con il formaggio?", "La coagulazione: un liquido diventa più solido. Nel sangue c'entrano le piastrine, nel latte il caglio."],
   buona: "Per fare il formaggio si aggiunge al latte il caglio, che contiene enzimi. Il caglio si aggancia alla caseina e il latte coagula: da liquido diventa solido. Può venire dallo stomaco del vitello, dalle muffe o dalle piante. Poi si rompe la cagliata. I formaggi a pasta molle, come lo stracchino, sono pronti subito. Gli altri si mettono in forma e si lasciano stagionare: diventano semiduri o duri, come il Parmigiano Reggiano." },
 
+{ id: "alberi", mat: "Scienze", t: "Gli alberi sono fatti d'aria", per: "la tua curiosità, scienze", link: null,
+  chiedi: "Un albero pesa tantissimo. Ma tutto quel legno da dove arriva? Lo mangia dalla terra?",
+  idee: [
+    ["L'esperimento di Van Helmont", ["van helmont", "esperimento", "vaso", "pesò", "pesato"], "Come hanno fatto a scoprirlo?"],
+    ["La terra non si consuma", ["terra", "terreno"], "Quindi nel vaso la terra è sparita?"],
+    ["L'anidride carbonica dell'aria", ["anidride", "aria", "co2"], "E allora il legno da cosa è fatto?"],
+    ["La fotosintesi con luce e acqua", ["fotosintesi", "luce", "sole", "acqua"], "E chi gli dà la forza per costruirlo?"],
+    ["Le foglie liberano ossigeno", ["ossigeno"], "E l'albero butta fuori qualcosa?"]],
+  cantonate: [
+    ["L'albero cresce mangiando la terra.", "Dalla terra prende acqua e pochi sali minerali. Il grosso del legno nasce dall'anidride carbonica dell'aria."],
+    ["Van Helmont scoprì che il legno viene dall'aria.", "Lui pensò che venisse solo dall'acqua. Il ruolo dell'aria e della luce si è capito dopo."],
+    ["Con la fotosintesi la pianta consuma ossigeno e produce anidride carbonica.", "È il contrario: usa anidride carbonica e acqua, con la luce, e libera ossigeno."]],
+  vere: [
+    ["In cinque anni l'albero di Van Helmont crebbe di decine di chili, ma la terra calò pochissimo.", "È proprio questo che fece capire che il legno non viene dalla terra."],
+    ["La fotosintesi avviene soprattutto nelle foglie.", "Lì c'è la clorofilla, che cattura la luce."],
+    ["Il legno contiene energia che arriva dal Sole.", "Quando brucia, quell'energia esce come calore e luce."]],
+  vita: ["Accendi il caminetto con un pezzo di legno. Da dove arriva il calore che senti?", "Dalla luce del Sole che l'albero ha catturato con la fotosintesi e messo da parte nel legno."],
+  buona: "Nel Seicento Van Helmont piantò un alberello in un vaso e dopo cinque anni lo pesò: era cresciuto di decine di chili, ma la terra era quasi la stessa. Quindi il legno non viene dalla terra. Viene soprattutto dall'anidride carbonica dell'aria. Con la fotosintesi le foglie usano la luce del Sole, l'acqua e l'anidride carbonica per costruire la pianta, e liberano ossigeno." },
+
 { id: "settori", mat: "Geografia", t: "I tre settori dell'economia", per: "ripassare quando vuoi", link: ["/settori/", "Missione settori"],
   chiedi: "Cos'è il settore secondario? E perché secondario, c'è anche un primo?",
   idee: [
