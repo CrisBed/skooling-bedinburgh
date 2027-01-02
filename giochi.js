@@ -40,7 +40,7 @@
           var bene = r === d[1];
           [].forEach.call(p.o.children, function (b) { b.disabled = true; if (b.textContent === d[1]) b.classList.add("giusto"); });
           if (bene) { fatte++; p.dici(true, "Giusto! " + d[2]); Scintille.aggiungi(0, M.nome, M.id + "|" + gioco + "|" + d[0]); }
-          else { p.dici(false, "No, " + d[1] + ". " + d[2] + " Torna fra poco."); Scintille.togli(0, M.nome); coda.splice(Math.min(3, coda.length), 0, d); }
+          else { p.dici(false, "No, " + d[1] + ". " + d[2] + " Torna fra poco."); Scintille.togli(0, M.nome, M.id + "|" + gioco + "|" + d[0]); coda.splice(Math.min(3, coda.length), 0, d); }
           p.avanti(prossima);
         }));
       });

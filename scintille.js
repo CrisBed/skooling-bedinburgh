@@ -2,6 +2,7 @@
    Regole volute da papà:
    1. Un esercizio giusto dà Scintille solo la prima volta. Se lo rifai giusto prendi 0.
    2. Dal 27/12/2026: ogni risposta giusta nuova vale 3 Scintille (6 nelle missioni Oltre la scuola), ogni errore ne toglie 5 (mai sotto zero), in tutti i giochi.
+      Dal 02/01/2027: nel ripasso, cioè sbagliando una domanda già fatta giusta, l'errore ne toglie 2.
    3. Le Scintille stanno sul server (stesso accesso delle Carte): non spariscono più dall'iPad.
       Nel browser resta solo una copia di appoggio, per quando manca la connessione.
    4. Le Scintille si confrontano col prezzo vero dei pezzi: 1 euro = 10 Scintille.
@@ -13,6 +14,7 @@
   var KEY = "bedin-scintille-v3", VECCHIA = "bedin-scintille-v2", TOKEN = "carte-token";
   var EURO = 10; // Scintille per ogni euro
   var GIUSTA = 3, ERRORE = 5; // deciso da papà il 27/12/2026 (prima +5 e -2)
+  var ERRORE_RIPASSO = 2; // deciso da papà il 02/01/2027: sbagliare una domanda già fatta giusta toglie 2
   // Bonus: serie di 10 risposte giuste nuove senza errori +10; Scintilla d'oro a sorpresa, circa 1 volta su 15, +5.
   var SERIE = 10, BONUS_SERIE = 10, ORO = 15, BONUS_ORO = 5;
   // Extra bonus Oltre la scuola (lezioni di vita vera), deciso il 16/12/2026: risposte che valgono il doppio e un bonus quando finisce la lezione.
@@ -167,9 +169,10 @@
       toast("EXTRA BONUS VITA! +" + BONUS_VITA + " Scintille, " + perche); S.disegna(); return true;
     },
     /* errore: toglie sempre ERRORE Scintille, mai sotto zero */
-    togli: function (n, perche) {
-      n = ERRORE;
-      var d = leggi(), via = meno(d, n);
+    togli: function (n, perche, chiave) {
+      var d = leggi();
+      n = (chiave && d.fatti[chiave]) ? ERRORE_RIPASSO : ERRORE;
+      var via = meno(d, n);
       d.serie = 0; annota(d, -via, perche ? "errore: " + perche : "errore"); scrivi(d);
       toast("Errore: -" + via + " Scintille" + (perche ? ", " + perche : ""), "#ff9ec4"); S.disegna();
     },
